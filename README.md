@@ -4,7 +4,7 @@ Styles that make web pages read like rendered Markdown — plain HTML, IBM Plex 
 
 ## Use
 
-Copy `design.css`, `design.js`, and the `fonts/` folder into your site.
+Copy `design.css`, `design.js`, and the `fonts/` folder from `elements/` into your site.
 
 ```html
 <link rel="stylesheet" href="fonts/fonts.css">

@@ -259,7 +259,7 @@ def can_retry(elapsed_seconds):
 
 흐름·상태 전환은 mermaid 코드 펜스로 그린다. 마크다운 원문에 텍스트로 남고, 지원하지 않는 뷰어에서는 원문이 보이는 우아한 강등.
 
-<!-- 블로그용 SVG: diagrams/0ef3c507090e-light.svg, diagrams/0ef3c507090e-dark.svg. 이름은 펜스 본문(앞뒤 공백 제거)의 sha256 앞 12자리라, 본문을 고치면 SVG를 다시 만들어야 블로그가 그림을 쓴다 — 없으면 원문 코드로 강등된다. 다시 만드는 법: 본문을 d.mmd로 저장하고 npx @mermaid-js/mermaid-cli@11 -i d.mmd -c diagrams/mermaid.json -b transparent -t neutral -o diagrams/0ef3c507090e-light.svg, 같은 명령에 -t dark -o diagrams/0ef3c507090e-dark.svg. -->
+<!-- 블로그용 SVG: elements/examples/0ef3c507090e-light.svg, elements/examples/0ef3c507090e-dark.svg. 이름은 펜스 본문(앞뒤 공백 제거)의 sha256 앞 12자리라, 본문을 고치면 SVG를 다시 만들어야 블로그가 그림을 쓴다 — 없으면 원문 코드로 강등된다. 다시 만드는 법: 본문을 d.mmd로 저장하고 npx @mermaid-js/mermaid-cli@11 -i d.mmd -c elements/mermaid.json -b transparent -t neutral -o elements/examples/0ef3c507090e-light.svg, 같은 명령에 -t dark -o elements/examples/0ef3c507090e-dark.svg. -->
 ```mermaid
 flowchart LR
     A("초안") --> B("검토 중") --> C("승인 대기") --> D("게시")
@@ -276,7 +276,7 @@ flowchart LR
 
 `![설명](경로)`로 넣는다. 본문 폭을 넘으면 줄어들고 비율은 그대로다. 높이는 480px까지이고 가운데에 놓인다. 대체 텍스트는 비우지 않는다.
 
-![토비가 퀼팅 천으로 된 강아지 집의 동그란 문 밖으로 얼굴을 내밀고 있다](images/toby.jpg)
+![토비가 퀼팅 천으로 된 강아지 집의 동그란 문 밖으로 얼굴을 내밀고 있다](elements/examples/toby.jpg)
 
 1. img 표준 매핑으로 채택 — 본문 폭에 맞춰 줄이고(max-width 100%) 비율 유지(height auto)
 2. 캡션은 들이지 않음 — 마크다운 문법에 없다
