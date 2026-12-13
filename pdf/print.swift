@@ -76,7 +76,7 @@ func print(_ webView: WKWebView) async throws {
         await document.fonts.ready;
         await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
         """,
-        arguments: ["designCSS": read(designFolder.appending(path: "design.css")), "pdfCSS": read(pdfFolder.appending(path: "pdf.css"))],
+        arguments: ["designCSS": read(designFolder.appending(path: "elements/design.css")), "pdfCSS": read(pdfFolder.appending(path: "pdf.css"))],
         contentWorld: .page)
     let result = try await webView.callAsyncJavaScript(
         read(pdfFolder.appending(path: "pdf.js")) + "\nreturn composeSheets(isLandscape);",
