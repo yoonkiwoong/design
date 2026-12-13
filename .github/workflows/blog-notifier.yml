@@ -12,7 +12,7 @@ jobs:
     steps:
       # The blog pins this repository as a submodule; the event makes it move the pin and redeploy.
       # The default token cannot reach another repository, so this needs a token scoped to the blog only.
-      - name: Ask the blog to pick up this commit
+      - name: Ask the blog to sync from this commit
         env:
           GH_TOKEN: ${{ secrets.BLOG_DISPATCH_TOKEN }}
         run: |
