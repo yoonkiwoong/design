@@ -1,5 +1,5 @@
 // 뽑은 PDF를 기대값과 견주고, 사람이 볼 그림을 남긴다. 눈으로 보는 확인을 대신하지 않는다.
-// 사용법: swift pdf/check.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>
+// 사용법: swift pdf/CheckPDF.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>
 
 import AppKit
 import PDFKit
@@ -11,7 +11,7 @@ func fail(_ message: String) -> Never {
 
 let arguments = CommandLine.arguments
 guard arguments.count == 5, let expectedPageCount = Int(arguments[2]), ["portrait", "landscape"].contains(arguments[3]) else {
-    fail("사용법: swift pdf/check.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>")
+    fail("사용법: swift pdf/CheckPDF.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>")
 }
 guard let document = PDFDocument(url: URL(fileURLWithPath: arguments[1])) else { fail("열지 못함: \(arguments[1])") }
 let imageFolder = URL(fileURLWithPath: arguments[4])

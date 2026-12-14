@@ -144,7 +144,7 @@ JS는 띠를 만들고, 현재 장을 따라가고, 키와 휠로 넘기는 것�
 
 ### PDF에서 다른 것
 
-HTML 한 벌로 쓰고 macOS WebKit으로 뽑는 A4 문서다. PDF 층은 `pdf/`다 — `pdf.css`가 크기와 간격, `pdf.js`가 쪽 나눔, `print.swift`가 뽑기, `check.swift`가 검사를 맡는다.
+HTML 한 벌로 쓰고 macOS WebKit으로 뽑는 A4 문서다. PDF 층은 `pdf/`다 — `pdf.css`가 크기와 간격, `pdf.js`가 쪽 나눔, `ExportPDF.swift`가 뽑기, `CheckPDF.swift`가 검사를 맡는다.
 
 #### 모양
 
@@ -199,15 +199,15 @@ HTML 한 벌로 쓰고 macOS WebKit으로 뽑는 A4 문서다. PDF 층은 `pdf/`
 #### 뽑기와 검사
 
 ```sh
-swift pdf/print.swift <HTML> <PDF> <portrait|landscape>
-swift pdf/check.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>
+swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
+swift pdf/CheckPDF.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>
 ```
 
-1. `print.swift`는 이 저장소의 `elements/design.css`와 `pdf/pdf.css`를 읽어 입힌다. HTML은 두 파일을 부르지 않아도 되고, 쓰는 저장소는 복사본을 두지 않는다. 문서 하나에서만 쓰는 배치는 그 저장소의 css로 둔다.
+1. `ExportPDF.swift`는 이 저장소의 `elements/design.css`와 `pdf/pdf.css`를 읽어 입힌다. HTML은 두 파일을 부르지 않아도 되고, 쓰는 저장소는 복사본을 두지 않는다. 문서 하나에서만 쓰는 배치는 그 저장소의 css로 둔다.
 2. 간격을 줄이거나 다음 쪽으로 넘긴 자리와 쓴 design 커밋을 출력한다. 결과물을 커밋할 때 이 커밋을 함께 적는다.
 3. 내용이 빠질 수 있으면 PDF를 만들지 않고 그 자리를 알린다 — 한 쪽에 들어가지 않는 내용, 쪽 폭을 넘는 내용, `section` 밖의 내용, 본문에 번호가 없는 각주, 불러오지 못한 그림과 css.
 4. 한 PDF에 들어갈 내용은 HTML 한 벌로 만들어 한 번에 뽑는다. 따로 뽑은 PDF를 합치지 않는다 — 쪽 번호가 다시 1부터 시작한다.
-5. `check.swift`는 쪽 수, 크기와 방향, 글자가 없는 쪽을 보고, 쪽마다 전체 그림과 오른쪽 끝 4배 확대 그림을 남긴다. 그림은 사람이 모든 쪽을 본다 — 쪽 나눔이 어색한지는 기계가 알 수 없다.
+5. `CheckPDF.swift`는 쪽 수, 크기와 방향, 글자가 없는 쪽을 보고, 쪽마다 전체 그림과 오른쪽 끝 4배 확대 그림을 남긴다. 그림은 사람이 모든 쪽을 본다 — 쪽 나눔이 어색한지는 기계가 알 수 없다.
 
 기각: Chrome의 `--print-to-pdf` — Apple SD Gothic Neo의 글자를 낱말 중간에서 끊어 넣어 PDF에서 낱말을 찾을 수 없다. WebKit의 인쇄 기능(`printOperation`) — 두 단을 한 단으로 바꾸고, 넘친 내용을 오류 없이 버린다.
 
