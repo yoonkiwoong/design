@@ -119,8 +119,9 @@ html { scroll-padding-top: 90px; }
 
     /* 종이에서는 옆으로 스크롤할 수 없다. */
     pre { white-space: pre-wrap; }
+    figure.diagram { overflow: visible; }
 
-    pre, table, blockquote, picture, img, .cards article { break-inside: avoid; }
+    pre, table, blockquote, picture, img, figure.diagram, .cards article { break-inside: avoid; }
 
     /* 제목만 쪽 끝에 남지 않게 한다. 사파리는 break-after: avoid를 따르지 않아서, 제목이 아래 두세 줄 자리까지 차지한 것으로 만든다.
        음수 여백이 그 자리를 되돌려서 간격은 그대로다. Chrome은 이것만으로는 긴 코드 앞의 제목을 남겨서 둘 다 둔다. */

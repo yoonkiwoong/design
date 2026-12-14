@@ -257,20 +257,16 @@ def can_retry(elapsed_seconds):
 
 ### Diagram
 
-흐름·상태 전환은 mermaid 코드 펜스로 그린다. 마크다운 원문에 텍스트로 남고, 지원하지 않는 뷰어에서는 원문이 보이는 우아한 강등.
+흐름·상태 전환은 SVG에 칸, 선, 글자의 위치를 직접 적어 그린다. 실물은 [elements/examples/diagram.html](elements/examples/diagram.html)이고, 다 그리면 `swift elements/CheckDiagram.swift <파일>`로 겹친 글자를 찾는다.
 
-<!-- 블로그용 SVG: elements/examples/0ef3c507090e-light.svg, elements/examples/0ef3c507090e-dark.svg. 이름은 펜스 본문(앞뒤 공백 제거)의 sha256 앞 12자리라, 본문을 고치면 SVG를 다시 만들어야 블로그가 그림을 쓴다 — 없으면 원문 코드로 강등된다. 다시 만드는 법: 본문을 d.mmd로 저장하고 npx @mermaid-js/mermaid-cli@11 -i d.mmd -c elements/mermaid.json -b transparent -t neutral -o elements/examples/0ef3c507090e-light.svg, 같은 명령에 -t dark -o elements/examples/0ef3c507090e-dark.svg. -->
-```mermaid
-flowchart LR
-    A("초안") --> B("검토 중") --> C("승인 대기") --> D("게시")
-```
-
-1. mermaid 펜스 채택 — 코어 표준은 아니지만 GitHub·GitLab·Notion·Obsidian이 지원하는 사실상 표준
-2. 블로그에는 mermaid 렌더러(JS 라이브러리)를 반입하지 않는다 — 필요하면 정적 SVG나 원문 코드 블록으로
-3. 블로그도 mermaid로 그리는 것으로 갱신 — 단 렌더러 반입이 아니라 빌드 시점 정적 SVG 렌더. mermaid는 사이트 의존성이 아니라 빌드 도구가 되고(폰트 서브셋 생성과 같은 패턴), 사이트 런타임 JS 0 유지. 라이트/다크 대응은 구현 시 결정
-4. 렌더는 배포 빌드가 아니라 로컬에서 하고 SVG를 커밋 — 배포 빌드에 Node·헤드리스 브라우저를 들이지 않고, 빌드가 네트워크에 기대지 않게
-5. 라이트/다크는 두 벌 렌더 — neutral과 dark 테마 SVG를 picture가 시스템 테마로 고른다.
-6. 칸은 둥근 칸 `A("초안")`으로 — 설정 없이 모든 매체에서 같은 모양. 곡률은 mermaid 기본 5px이고, 설정으로 바꾸는 안은 아티팩트와 GitHub에 닿지 않아 기각. 시스템 곡률을 이 값에 맞춤
+1. mermaid 펜스 채택 — 원문이 텍스트로 남는 사실상 표준
+2. 블로그는 렌더러(JS 라이브러리) 대신 정적 SVG 두 벌(neutral, dark)로
+3. 칸은 둥근 칸으로, 시스템 곡률을 mermaid 기본값 5px에 맞춤
+4. PDF만 SVG에 직접 — mermaid는 줄과 열이 맞지 않는다
+5. 모든 매체를 SVG 직접 그리기로 바꾸고 mermaid 기각 — 되돌아가는 선이 휘고 엇갈리며, 블로그는 배포할 때 브라우저로 그리고 글꼴까지 넣어야 했다
+6. 페이지 안에 넣고 색은 토큰으로 — 한 벌로 라이트와 다크, 페이지의 글꼴까지 따른다
+7. 좁은 화면에서는 옆으로 스크롤 — 폭에 맞춰 줄이면 휴대폰에서 글자를 읽을 수 없다
+8. 그려 주는 도구 대신 검사 도구 — 손으로 적은 좌표에서 생기는 겹침만 기계가 찾는다
 
 ### Image
 

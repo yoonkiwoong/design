@@ -52,6 +52,7 @@ code, kbd { font-family: ui-monospace, 'Apple SD Gothic Neo', monospace !importa
 .pdf-flow small, .pdf-flow .timeline li { font-size: 11px !important; line-height: 17px !important; }
 /* 종이에서는 옆으로 스크롤할 수 없다. */
 .pdf-flow pre { white-space: pre-wrap; overflow: visible; }
+.pdf-flow figure.diagram { overflow: visible; }
 
 /* 표 */
 .pdf-flow table { margin: 8px 0 12px !important; }
