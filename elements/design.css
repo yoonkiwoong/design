@@ -81,7 +81,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
 /* 본문 폭을 넘는 이미지가 좁은 화면에서 페이지를 옆으로 밀지 않게 줄이고, 비율은 지킨다. */
 img { max-width: 100%; height: auto; }
 /* 문단 속 사진은 높이 480px까지 — 세로 사진이 한 화면을 다 차지하지 않게. 줄어든 만큼 가운데로 모여 좌우 여백이 생긴다.
-   p 안으로 한정한다: 블로그의 다이어그램(picture 안의 img)까지 줄이면 넓은 흐름도의 글자가 작아진다. */
+   p 안으로 한정한다: picture로 부른 그림까지 줄이면 넓은 흐름도의 글자가 작아진다. */
 p > img { display: block; max-height: 480px; width: auto; margin: 0.5em auto; border-radius: 5px; }
 
 small { color: var(--muted); }
@@ -315,6 +315,22 @@ progress::-moz-progress-bar { background-color: var(--cat-blue); border-radius: 
     .timeline { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
     .timeline li:nth-child(even)::before { display: none; }
 }
+
+/* 다이어그램: 위치는 SVG가, 색과 글자는 여기서 정한다. 줄이면 글자를 읽을 수 없어서 좁은 화면에서는 표처럼 옆으로 민다. */
+figure.diagram { margin: 15px 0; overflow-x: auto; }
+figure.diagram svg { display: block; margin: 0 auto; }
+figure.diagram rect { rx: 5px; stroke-width: 1; }
+figure.diagram .step { fill: var(--bg); stroke: var(--border); }
+figure.diagram .reference { fill: var(--quote-bg); stroke: var(--quote-border); }
+figure.diagram .group { fill: none; stroke: var(--border); stroke-dasharray: 4 3; }
+figure.diagram .flow, figure.diagram .side-flow { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+figure.diagram .side-flow { stroke-dasharray: 4 3; }
+figure.diagram marker { fill: var(--muted); }
+figure.diagram text { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+figure.diagram .name { font-size: 12px; font-weight: 700; fill: var(--text); }
+figure.diagram .group-name { text-anchor: start; }
+/* 글자 둘레를 바탕색으로 먼저 칠해 뒤의 선을 끊는다 — 가리는 사각형을 따로 그리면 글자를 고칠 때마다 너비를 맞춰야 한다. */
+figure.diagram .line-text { paint-order: stroke; stroke: var(--bg); stroke-width: 8px; stroke-linejoin: round; }
 
 details {
     border: 1px solid var(--border);
