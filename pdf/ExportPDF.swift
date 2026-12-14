@@ -1,5 +1,5 @@
 // HTML 한 벌을 A4 PDF 하나로 뽑는다. 규칙은 DESIGN.md 'PDF에서 다른 것', 쪽을 나누는 일은 pdf.js.
-// 사용법: swift pdf/print.swift <HTML> <PDF> <portrait|landscape>
+// 사용법: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
 
 import AppKit
 import PDFKit
@@ -31,7 +31,7 @@ func fail(_ message: String) -> Never {
 
 let arguments = CommandLine.arguments
 guard arguments.count == 4, ["portrait", "landscape"].contains(arguments[3]) else {
-    fail("사용법: swift pdf/print.swift <HTML> <PDF> <portrait|landscape>")
+    fail("사용법: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>")
 }
 let htmlURL = URL(fileURLWithPath: arguments[1])
 let pdfURL = URL(fileURLWithPath: arguments[2])
@@ -63,7 +63,7 @@ func designCommit() -> String {
 }
 
 @MainActor
-func print(_ webView: WKWebView) async throws {
+func exportPDF(from webView: WKWebView) async throws {
     _ = try await webView.callAsyncJavaScript("""
         const addStyle = (css, place) => {
             const style = document.createElement("style");
@@ -83,7 +83,7 @@ func print(_ webView: WKWebView) async throws {
         arguments: ["isLandscape": isLandscape], contentWorld: .page)
     let composition = try JSONDecoder().decode(Composition.self, from: Data((result as! String).utf8))
 
-    composition.adjustments.forEach { Swift.print($0) }
+    composition.adjustments.forEach { print($0) }
     guard composition.failures.isEmpty, let pages = composition.pages else {
         fail(composition.failures.joined(separator: "\n") + "\nPDF를 만들지 않음")
     }
@@ -120,13 +120,13 @@ func print(_ webView: WKWebView) async throws {
         }
     }
     guard document.write(to: pdfURL) else { fail("쓰지 못함: \(pdfURL.path)") }
-    Swift.print("\(pages.count)쪽, design \(designCommit())")
+    print("\(pages.count)쪽, design \(designCommit())")
 }
 
-final class Printer: NSObject, WKNavigationDelegate {
+final class PDFExporter: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         Task { @MainActor in
-            do { try await print(webView) } catch { fail("뽑지 못함: \(error)") }
+            do { try await exportPDF(from: webView) } catch { fail("뽑지 못함: \(error)") }
             exit(0)
         }
     }
@@ -139,8 +139,8 @@ let application = NSApplication.shared
 application.setActivationPolicy(.prohibited)
 let frame = CGRect(x: 0, y: 0, width: (paperSize.width / pointsPerPixel).rounded(.up), height: (paperSize.height / pointsPerPixel).rounded(.up))
 let webView = WKWebView(frame: frame)
-let printer = Printer()
-webView.navigationDelegate = printer
+let exporter = PDFExporter()
+webView.navigationDelegate = exporter
 // 시스템이 다크 테마여도 밝은 색과 밝은 다이어그램으로 찍는다.
 webView.appearance = NSAppearance(named: .aqua)
 webView.mediaType = "print"
