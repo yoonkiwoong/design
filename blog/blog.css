@@ -108,3 +108,25 @@ html { scroll-padding-top: 90px; }
 .footer {
     text-align: center;
 }
+
+/* 인쇄: 화면과 같은 인상으로 찍는다. 밝은 색은 정하지 않는다 — 다크 테마에서도 브라우저가 밝게 찍는다. */
+@media print {
+    /* 브라우저는 기본으로 바탕색을 빼고 찍는다. */
+    :root { print-color-adjust: exact; }
+
+    /* 눌러야 쓰는 것과 그 사이 선은 종이에서 쓸모가 없다. article > footer에는 이전·다음 글 링크만 있다. */
+    body > header, body > hr, body > footer, article > footer, .anchor-link { display: none; }
+
+    /* 종이에서는 옆으로 스크롤할 수 없다. */
+    pre { white-space: pre-wrap; }
+
+    pre, table, blockquote, picture, img, .cards article { break-inside: avoid; }
+
+    /* 제목만 쪽 끝에 남지 않게 한다. 사파리는 break-after: avoid를 따르지 않아서, 제목이 아래 두세 줄 자리까지 차지한 것으로 만든다.
+       음수 여백이 그 자리를 되돌려서 간격은 그대로다. Chrome은 이것만으로는 긴 코드 앞의 제목을 남겨서 둘 다 둔다. */
+    h2, h3 { break-inside: avoid; break-after: avoid; }
+    h2::after, h3::after { content: ""; display: block; height: 5rem; margin-bottom: -5rem; }
+
+    /* 사이트 안의 링크는 /로 시작해서 걸리지 않는다. */
+    main a[href^="http"]::after { content: " (" attr(href) ")"; }
+}
