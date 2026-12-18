@@ -37,6 +37,8 @@ code, kbd { font-family: ui-monospace, 'Apple SD Gothic Neo', monospace !importa
 }
 .pdf-flow > section + section { margin-top: 24px !important; }
 .pdf-flow > section.pdf-columns { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* 두 단 밖의 것은 줄어들지 않게 한다. 줄어들면 .table-scroll 같은 스크롤 상자가 넘친 내용을 안에 감춰 pdf.js가 넘침을 알지 못하고, 잘린 PDF가 만들어진다. */
+.pdf-flow > section.pdf-columns > :not(.pdf-column-flow) { flex: none; }
 .pdf-columns > .pdf-column-flow { flex: 1; min-height: 0; column-fill: auto; }
 .pdf-flow > section > :first-child, .pdf-column-flow > :first-child { margin-top: 0 !important; }
 
