@@ -35,7 +35,7 @@ A done item is the rendering of GFM strikethrough `~~done~~`: it maps to the sta
 
 Inline code such as `verify_email_token()` has a background color only, and a block has a background color and a 1px border. Highlighting colors four tokens only (keywords, strings, numbers, comments), and the language label comes from the info string of the fence and shows at the top right.
 
-The highlighting in this document is not spans planted by hand: a small script at the end of the document (about 40 lines, no outside library) adds it when the page runs. The source has only `data-lang` and plain code. With JavaScript off, the code falls back to one color.
+The live highlighting shows in the artifact made from this document. `elements/design.js` adds it when the page runs, with no outside library. The source has only `data-lang` and plain code. With JavaScript off, the code falls back to one color.
 
 ```python
 # Retry threshold: the spec says "about 2 minutes", the code default is 60 seconds (R-007)
@@ -267,7 +267,7 @@ Fold long appendices, logs and sources with `<details>`. It is a standard HTML e
 
 ### Floating TOC
 
-On wide screens a table of contents of h2 and h3 stays to the right of the body (widen the window on this document to see the live example). The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text and Link: all reused, so there is no new color.
+On wide screens a table of contents of h2 and h3 stays to the right of the body. The live example shows in the artifact made from this document, in a wide window: `artifact/artifact.js` makes it and `artifact/artifact.css` places it. The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text and Link: all reused, so there is no new color.
 
 - It shows only on screens 1200px wide or wider
 - JavaScript makes it from h2 and h3. Without JavaScript there is no table of contents, and the body stays whole
@@ -304,7 +304,7 @@ A list of every wiki page. On wide screens it stands to the left of the body, a 
 
 ### Heading Anchor
 
-The h2 and h3 of this document are the live example. Hovering over a heading shows an icon (a real link), and clicking or tapping anywhere on the heading goes to that section.
+The live example is the h2 and h3 of the artifact made from this document, where `elements/design.js` adds the behavior. Hovering over a heading shows an icon (a real link), and clicking or tapping anywhere on the heading goes to that section.
 
 - Hybrid: the real link carries the standard path (keyboard, screen readers, right-click copy), and the heading carries the large click target (a JavaScript enhancement). The heading is not wrapped in a link, because Reader mode would render the heading as a link
 - The icon is an inline SVG, not a CDN icon
