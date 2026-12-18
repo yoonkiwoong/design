@@ -17,19 +17,19 @@ Elements that make up text, used inside sentences and paragraphs.
 
 Ordered lists go decimal → lower-alpha → lower-roman, and unordered lists go disc → circle → square. Nested lists indent 16px, the 1em that a marker and its gap take: the safe lower limit. The top level sets its 40px too, so that the markers still show where a host page resets list styles. Use at most three levels. When a fourth level seems needed, the structure is the problem: make the top items headings, or rebuild it as a table.
 
-- 가입 흐름 검증
-  - 이메일 인증
-    - 인증 링크 만료 경계 시각
-  - 소셜 로그인
-- 결제 상태 전환 검증
+- Sign-up flow checks
+  - Email verification
+    - Boundary time when the verification link expires
+  - Social login
+- Payment state change checks
 
 ### Checklist
 
-A done item is the rendering of GFM strikethrough `~~완료~~`: it maps to the standard `del` element and takes the muted color. An open item stays plain. Rejected: the native widget of a GFM checkbox (`- [ ]`). The OS draws it, so it does not match the type of the document.
+A done item is the rendering of GFM strikethrough `~~done~~`: it maps to the standard `del` element and takes the muted color. An open item stays plain. Rejected: the native widget of a GFM checkbox (`- [ ]`). The OS draws it, so it does not match the type of the document.
 
-- ~~스테이징 배포 확인~~
-- ~~검수 계정 8종 준비~~
-- 해외 IP 접속 수단 확보
+- ~~Check the staging deploy~~
+- ~~Prepare eight test accounts~~
+- Find a way to connect from an overseas IP
 
 ### Code
 
@@ -38,7 +38,7 @@ Inline code such as `verify_email_token()` has a background color only, and a bl
 The highlighting in this document is not spans planted by hand: a small script at the end of the document (about 40 lines, no outside library) adds it when the page runs. The source has only `data-lang` and plain code. With JavaScript off, the code falls back to one color.
 
 ```python
-# 재시도 임계값: spec 문구는 "약 2분", 코드 기본값은 60초 (R-007)
+# Retry threshold: the spec says "about 2 minutes", the code default is 60 seconds (R-007)
 RETRY_THRESHOLD_SECONDS = 60
 
 def can_retry(elapsed_seconds):
@@ -54,15 +54,15 @@ def can_retry(elapsed_seconds):
 
 A background color and a 4px line on the left. Three uses are allowed: quoting a source (its real meaning), a callout (the version in a meaning color), and the meta block at the top of a document (facts from other documents, such as the source spec or the code it is based on). Do not use it to stress your own sentence (a pull quote): that breaks the meaning of the element, "another source". Stress belongs to `strong`, Highlight and Callout.
 
-> spec 4.2절 — "결제 실패 시 사용자는 동일 화면에서 다른 수단으로 3회까지 재시도할 수 있다."
+> Spec 4.2 — "When a payment fails, the user can retry with another method up to three times on the same screen."
 
 ### Callout
 
 Use it to give a state by putting a meaning-color line on the blockquote shape. It is a kind of blockquote, not a new shape.
 
 > [!WARNING]
-> **확인 필요: 재시도 허용 횟수**
-> spec은 3회, 구현은 2회. 기획 변경인지 구현 누락인지 확인 대기 중.
+> **Needs a check: allowed retries**
+> The spec says 3, the code allows 2. Waiting to learn whether the plan changed or the code missed it.
 
 - Only the left line takes a meaning color. There are four types: Success, Warning, Fail and Info (blue)
 - The markup is `blockquote`. It matches both the rule that a callout is a kind of blockquote and the structure of GFM alerts (`> [!WARNING]`)
@@ -86,14 +86,14 @@ Move sources and long side notes into footnotes.[^1] The form has the same struc
 
 ### Label
 
-Use it when the text names something seen in the UI, such as a key, a button or a menu: <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>알림 켜기</kbd>.
+Use it when the text names something seen in the UI, such as a key, a button or a menu: <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>Turn On Notifications</kbd>.
 
 - It is the standard `kbd` element, with its definition widened to every UI label: a button on screen is, like a key cap, "the name of a thing you press". In Korean, write "라벨", not "레이블"
 - Corners of 5px, the one radius of the system
 
 ### Highlight
 
-Use it to point at a phrase in a source, with the `mark` element, as in <mark>만료 24시간 전 이메일 발송</mark>. The background is systemYellow (both themes), and the text is black. A highlighter carries stress through lightness, not hue, so it shows fully for color vision differences too.
+Use it to point at a phrase in a source, with the `mark` element, as in <mark>send an email 24 hours before expiry</mark>. The background is systemYellow (both themes), and the text is black. A highlighter carries stress through lightness, not hue, so it shows fully for color vision differences too.
 
 - Rejected: pastel yellow #FFE373. Its lightness contrast with white was 1.24:1, faint for everyone. Reusing the system color #FFCC00 also leaves one less derived value
 
@@ -115,11 +115,11 @@ Elements that show information that reads faster as a shape than as a sentence, 
 
 The element used most. 1px cell borders, the header row in the quote background, and 5px outer corners.
 
-| 케이스 | 플랫폼 | 결과 | 비고 |
+| Case | Platform | Result | Note |
 |---|---|---|---|
-| 회원 가입 — 이메일 인증 | <span class="chip tag">iOS</span> <span class="chip tag">Android</span> | <span class="chip ok">PASS</span> | — |
-| 비로그인 진입 시 노출 화면 | <span class="chip tag">Web</span> | <span class="chip warn">확인 필요</span> | spec 1-4와 2-5 서술 충돌 (G-009) |
-| 정기 결제 전환 영수증 | <span class="chip tag">qa</span> | <span class="chip fail">FAIL</span> | `receipt_id` null |
+| Sign-up — email verification | <span class="chip tag">iOS</span> <span class="chip tag">Android</span> | <span class="chip ok">PASS</span> | — |
+| Screen shown when entering without login | <span class="chip tag">Web</span> | <span class="chip warn">Needs check</span> | Spec 1-4 and 2-5 disagree (G-009) |
+| Receipt for the switch to a subscription | <span class="chip tag">qa</span> | <span class="chip fail">FAIL</span> | `receipt_id` null |
 
 - Cell padding is 8–12px
 - Wrap a wide table in `table-scroll` so that it does not go past the body width
@@ -129,9 +129,9 @@ The element used most. 1px cell borders, the header row in the quote background,
 
 A state chip has text in a meaning color with a border in the same color, and a category chip (tag, platform, environment, version) is gray. It is the only body element with no matching standard HTML element.
 
-상태: <span class="chip ok">PASS</span> <span class="chip warn">확인 필요</span> <span class="chip fail">FAIL</span> <span class="chip info">참고</span>
+State: <span class="chip ok">PASS</span> <span class="chip warn">Needs check</span> <span class="chip fail">FAIL</span> <span class="chip info">Note</span>
 
-분류: <span class="chip tag">iOS</span> <span class="chip tag">Android</span> <span class="chip tag">Web</span> <span class="chip tag">qa</span> <span class="chip tag">v5.2.0</span>
+Category: <span class="chip tag">iOS</span> <span class="chip tag">Android</span> <span class="chip tag">Web</span> <span class="chip tag">qa</span> <span class="chip tag">v5.2.0</span>
 
 - There are two kinds, state and category. The state chip is a pill, as in the state chips of Jira
 - Rejected: colored text alone. The text already carries the meaning, but it does not match how team tools show states
@@ -142,10 +142,10 @@ A state chip has text in a meaning color with a border in the same color, and a 
 Write summary numbers as a tile grid. The markup is `dl` (the standard element for label and value pairs), in a box with the quote background.
 
 <dl class="stat-tiles">
-<div><dt>TC 합계</dt><dd>86</dd></div>
+<div><dt>Total TCs</dt><dd>86</dd></div>
 <div><dt>P0</dt><dd>15</dd></div>
 <div><dt>Gap</dt><dd>25</dd></div>
-<div><dt>커버리지</dt><dd>100%</dd></div>
+<div><dt>Coverage</dt><dd>100%</dd></div>
 </dl>
 
 - Rejected: a line of numbers in the text with no box. Side by side, the tile grid was easier to see
@@ -157,19 +157,19 @@ For independent units of content side by side. It maps to `article`. Data where 
 
 <div class="cards">
 <article>
-<p class="card-title"><strong>가입</strong></p>
-<p>이메일, 소셜 로그인, 초대 링크</p>
+<p class="card-title"><strong>Sign-up</strong></p>
+<p>Email, social login, invite link</p>
 <p><span class="chip ok">PASS</span></p>
 </article>
 <article>
-<p class="card-title"><strong>결제</strong></p>
-<p>카드 등록, 재시도, 영수증 발급</p>
-<p><span class="chip warn">확인 필요</span></p>
+<p class="card-title"><strong>Payment</strong></p>
+<p>Adding a card, retry, receipts</p>
+<p><span class="chip warn">Needs check</span></p>
 </article>
 <article>
-<p class="card-title"><strong>알림</strong></p>
-<p>수신 동의, 야간 발송 제한</p>
-<p><span class="chip fail">차단</span></p>
+<p class="card-title"><strong>Notifications</strong></p>
+<p>Opt-in, no sending at night</p>
+<p><span class="chip fail">Blocked</span></p>
 </article>
 </div>
 
@@ -180,7 +180,7 @@ For independent units of content side by side. It maps to `article`. Data where 
 
 The progress of one value. It is the standard `progress` element itself, and it always shows the number next to it.
 
-<p class="progress-line"><progress value="42" max="86"></progress> <span>42/86 실행 <small>(49%)</small></span></p>
+<p class="progress-line"><progress value="42" max="86"></progress> <span>42/86 run <small>(49%)</small></span></p>
 
 - Strip the native widget look and paint it with system tokens. The vendor pseudo-elements are not standard, but they are the only way to keep the standard element
 - Put the bar and the number in one flex line, so that the number does not wrap on a phone
@@ -191,7 +191,7 @@ The progress of one value. It is the standard `progress` element itself, and it 
 
 A chart is a set of progress bars. Each row is "label + bar + number", and the bar length is the ratio to the largest value. The markup is `dl`, and grid only lines up the columns.
 
-**우선순위별 TC 수** <small>단위: 개</small>
+**TCs by priority** <small>unit: count</small>
 
 <dl class="chart">
 <dt>P0</dt><dd><progress value="15" max="63"></progress></dd><dd>15</dd>
@@ -201,16 +201,16 @@ A chart is a set of progress bars. Each row is "label + bar + number", and the b
 
 When the rows are different series, use the Color Cycle in its order. Below, all seven cycle colors are used. Bars for the categories of one measure, like P0, P1 and P2 above, use one color by default. Coloring each bar differently is the "rainbow bar" mistake, where color adds no information: split the colors only when each row is a series of its own.
 
-**플랫폼별 검수 처리** <small>단위: 건</small>
+**QA work by platform** <small>unit: items</small>
 
 <dl class="chart">
 <dt>iOS</dt><dd><progress value="32" max="32"></progress></dd><dd>32</dd>
 <dt>Android</dt><dd><progress class="s2" value="27" max="32"></progress></dd><dd>27</dd>
-<dt>웹</dt><dd><progress class="s3" value="21" max="32"></progress></dd><dd>21</dd>
-<dt>데스크톱</dt><dd><progress class="s4" value="17" max="32"></progress></dd><dd>17</dd>
+<dt>Web</dt><dd><progress class="s3" value="21" max="32"></progress></dd><dd>21</dd>
+<dt>Desktop</dt><dd><progress class="s4" value="17" max="32"></progress></dd><dd>17</dd>
 <dt>API</dt><dd><progress class="s5" value="12" max="32"></progress></dd><dd>12</dd>
-<dt>어드민</dt><dd><progress class="s6" value="9" max="32"></progress></dd><dd>9</dd>
-<dt>인프라</dt><dd><progress class="s7" value="5" max="32"></progress></dd><dd>5</dd>
+<dt>Admin</dt><dd><progress class="s6" value="9" max="32"></progress></dd><dd>9</dd>
+<dt>Infra</dt><dd><progress class="s7" value="5" max="32"></progress></dd><dd>5</dd>
 </dl>
 
 - Several series take the Color Cycle in its order, with a legend. Trend lines and pies are outside the scope
@@ -222,10 +222,10 @@ When the rows are different series, use the Color Cycle in its order. Below, all
 Points or periods in order, laid out across. It is an ordered list (`ol`) with `time` elements. The body width is split equally by the number of items, with a dot at the left end of each cell. The line runs only from the first dot to the last.
 
 <ol class="timeline">
-<li><time datetime="2026-10">2026.10</time>기획 확정</li>
-<li><time datetime="2026-11">2026.11</time>기능 동결</li>
-<li><time datetime="2026-12">2026.12</time>QA·베타 공개</li>
-<li><time datetime="2027-01">2027.01</time>정식 출시</li>
+<li><time datetime="2026-10">2026.10</time>Plan fixed</li>
+<li><time datetime="2026-11">2026.11</time>Feature freeze</li>
+<li><time datetime="2026-12">2026.12</time>QA and beta release</li>
+<li><time datetime="2027-01">2027.01</time>Launch</li>
 </ol>
 
 - Rejected: a vertical timeline. It holds the same information as an ordered list and is only longer. A horizontal timeline holds the same information too, but folds the whole flow into one line seen at a glance
@@ -246,7 +246,7 @@ Draw flows and state changes by writing the positions of boxes, lines and text d
 
 Insert it with `![description](path)`. When it is wider than the body, it shrinks and keeps its ratio. The height is at most 480px, in the center. Do not leave the alt text empty.
 
-![토비가 퀼팅 천으로 된 강아지 집의 동그란 문 밖으로 얼굴을 내밀고 있다](../elements/examples/toby.jpg)
+![Toby looks out through the round door of a quilted dog house](../elements/examples/toby.jpg)
 
 - It is the standard `img` mapping (`max-width: 100%`, `height: auto`)
 - No caption: Markdown syntax has none
@@ -261,8 +261,8 @@ Elements that let the reader move inside the document or choose how much to read
 Fold long appendices, logs and sources with `<details>`. It is a standard HTML element, so it works without JavaScript, and a viewer that does not support it shows it open.
 
 <details>
-<summary>Gap 리포트 25건 중 우선 항목</summary>
-<p><strong>G-020</strong> <span class="chip fail">필요 (우선)</span> — 비밀번호 재설정 세 갈래가 "이메일 링크 접근 시" 항목 아래에 묶여 있다. 일반 로그인 경로의 인증 시점을 테스트 착수 전에 확정해야 한다.</p>
+<summary>First items among the 25 in the gap report</summary>
+<p><strong>G-020</strong> <span class="chip fail">Needed (first)</span> — The three password reset paths sit under the item "when opening the email link". The verification point of the normal login path must be fixed before testing starts.</p>
 </details>
 
 ### Floating TOC
@@ -280,15 +280,15 @@ On wide screens a table of contents of h2 and h3 stays to the right of the body 
 A list of every wiki page. On wide screens it stands to the left of the body, a mirror of the Floating TOC, and on narrow screens it moves under the body as a closed Details. The page you are on is marked. It looks like the Floating TOC, so there is no new color. It exists only in the wiki, so this document has no live example.
 
 ```html
-<nav class="sidebar" aria-label="위키 페이지">
+<nav class="sidebar" aria-label="Wiki pages">
   <details>
-    <summary>위키 페이지</summary>
+    <summary>Wiki pages</summary>
     <ul>
-      <li><a href="/">처음</a></li>
-      <li><span>검수</span>
+      <li><a href="/">Home</a></li>
+      <li><span>QA</span>
         <ul>
-          <li><a href="/qa/login/">로그인</a></li>
-          <li><a href="/qa/payment/" aria-current="page">결제 상태 전환</a></li>
+          <li><a href="/qa/login/">Login</a></li>
+          <li><a href="/qa/payment/" aria-current="page">Payment state changes</a></li>
         </ul>
       </li>
     </ul>
@@ -369,4 +369,4 @@ Seven soft tones that tell series apart in charts and diagrams. The order of use
 - The soft tones spread lightness and saturation with colors outside the rainbow (Teal, Pink, Amber), as industry palettes do, and pass every check in light and dark. Color names are written in English
 - Rejected: pastels made of each primary with 45% white, and seven rainbow colors in an order of opposite colors. Both failed the checker: green and orange were ΔE 6.1 apart for red-green color blindness, red and purple ΔE 14.4 for normal vision, and all had less than 3:1 contrast on white. A rainbow uses only the hue axis, so it is weak for color vision differences
 
-[^1]: 커버리지 100%는 "추출한 조건은 모두 덮었다"는 뜻이지 spec 전체를 덮었다는 보증이 아니다.
+[^1]: Coverage of 100% means that every extracted condition is covered, not that the whole spec is covered.

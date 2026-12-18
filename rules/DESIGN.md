@@ -107,7 +107,7 @@
 ### Label
 
 - Use `kbd` when the text names something seen in the UI, such as a key, a button or a menu
-- The standard meaning of `kbd` is "user input from a keyboard". This system widens it to every UI label, because a [알림 켜기] button on screen is, like a key cap, "the name of a thing you press"
+- The standard meaning of `kbd` is "user input from a keyboard". This system widens it to every UI label, because a [Turn On Notifications] button on screen is, like a key cap, "the name of a thing you press"
 - In Korean, write "라벨", not "레이블"
 
 ### Highlight
@@ -168,7 +168,7 @@
 - Points or periods in order, laid out across, as an ordered list (`ol`) with `time` elements
 - Split the body width equally by the number of items, and put a dot in soft tone Blue at the left end of each cell. It is the same blue as the default fill of Progress Bar and Chart. Do not use the link blue: it makes the dot look like something to press
 - Under the dot, write the date in bold (year, year.month, or a full date), and under that a short text
-- Draw the line only from the first dot to the last. Both ends must be closed, so that the first dot reads as the start and the last as the end. Say that something is still going in words (2023.08–현재)
+- Draw the line only from the first dot to the last. Both ends must be closed, so that the first dot reads as the start and the last as the end. Say that something is still going in words (2023.08–present)
 - The spacing is equal, not to scale. The order of cells reads as the order of time, so do not put overlapping periods in one line
 - Keep the date to one line and the text to what fits in two lines. When it overflows, split the line at a company or a period
 - On a narrow screen, fold the cells two to a row
