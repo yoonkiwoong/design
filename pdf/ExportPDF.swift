@@ -1,4 +1,4 @@
-// HTML 한 벌을 A4 PDF 하나로 뽑는다. 규칙은 DESIGN.md 'PDF에서 다른 것', 쪽을 나누는 일은 pdf.js.
+// HTML 한 벌을 A4 PDF 하나로 뽑는다. 규칙은 rules/DESIGN.md 'PDF', 쪽을 나누는 일은 pdf.js.
 // 사용법: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
 
 import AppKit

@@ -1,4 +1,4 @@
-/* PDF 층 — design.css 뒤, 문서의 css보다도 뒤에 싣는다. DESIGN.md 'PDF에서 다른 것'.
+/* PDF 층 — design.css 뒤, 문서의 css보다도 뒤에 싣는다. rules/DESIGN.md 'PDF'.
    글자 크기와 간격은 모든 PDF에서 같아야 해서 !important로 문서의 css를 이긴다.
    --line, --row, --cell은 한두 줄이 넘칠 때 pdf.js가 꼭지마다 1px씩 줄이는 값이다. */
 

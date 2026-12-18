@@ -1,4 +1,4 @@
-// 파일에 든 다이어그램(<figure class="diagram">)에서 겹친 글자를 찾는다. 규칙은 DESIGN.md 문서 요소 15.
+// 파일에 든 다이어그램(<figure class="diagram">)에서 겹친 글자를 찾는다. 규칙은 rules/DESIGN.md 'Document elements'의 'Diagram'.
 // 정렬과 선의 길은 보지 않는다. 눈으로 보는 확인을 대신하지 않는다.
 // 사용법: swift elements/CheckDiagram.swift <HTML 또는 Markdown>
 

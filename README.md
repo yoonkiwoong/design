@@ -14,4 +14,4 @@ Copy `design.css`, `design.js`, and the `fonts/` folder from `elements/` into yo
 <script src="design.js"></script>
 ```
 
-Most elements are plain HTML. Chips, callouts, tiles, cards, and charts use a few classes shown in `ELEMENTS.md`. Code blocks are highlighted when marked as `<pre data-lang="python">`. Pages still read well without JavaScript.
+Most elements are plain HTML. Chips, callouts, tiles, cards, and charts use a few classes shown in `rules/ELEMENTS.md`. Code blocks are highlighted when marked as `<pre data-lang="python">`. Pages still read well without JavaScript.

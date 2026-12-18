@@ -1,4 +1,4 @@
-// PDF 층 스크립트 — ExportPDF.swift가 WebKit 안에서 부른다. 꼭지를 A4 쪽에 나눠 담는다. DESIGN.md 'PDF에서 다른 것'.
+// PDF 층 스크립트 — ExportPDF.swift가 WebKit 안에서 부른다. 꼭지를 A4 쪽에 나눠 담는다. rules/DESIGN.md 'PDF'.
 // WebKit의 인쇄 기능에 쪽 나눔을 맡기지 않는 이유: 두 단을 한 단으로 바꾸고, 넘친 내용을 오류 없이 버린다.
 // 요소는 복제하지 않고 옮긴다 — 복제한 그림은 다시 불러오는 동안 높이가 0이라 쪽을 잘못 나눈다.
 
