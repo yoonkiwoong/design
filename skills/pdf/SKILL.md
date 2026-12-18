@@ -13,7 +13,7 @@ Run the tools from `~/Developer/design`, not from the plugin folder. The plugin 
 
 ### Read the rules
 
-- Read `~/Developer/design/DESIGN.md` to the end. "PDF에서 다른 것" holds the rules for the HTML and the pages
+- Read `~/Developer/design/rules/DESIGN.md` to the end. "PDF" holds the rules for the HTML and the pages
 
 ### Make the PDF
 

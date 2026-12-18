@@ -11,7 +11,7 @@ Draws one diagram in an HTML or Markdown file, then checks it. The file and what
 
 ### Read the rules
 
-- Read `~/Developer/design/DESIGN.md` to the end. "문서 요소" 15 holds the rules for every diagram, and "PDF에서 다른 것" the width in a PDF
+- Read `~/Developer/design/rules/DESIGN.md` to the end. "Diagram" under "Document elements" holds the rules for every diagram, and "Diagrams" under "PDF" the width in a PDF
 - Read `~/Developer/design/elements/examples/diagram.html` for the markup
 
 ### Draw the diagram
