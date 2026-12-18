@@ -1,18 +1,21 @@
 # Elements
 
-아티팩트에서 쓰는 모든 표현 요소 · 요소마다 결정 기록 포함 · 2026-08-31
+- Every element that blog posts, artifacts, wiki pages and PDF documents use, with a live example of each
 
-규칙 전문은 [DESIGN.md](DESIGN.md)에 있다.
+## Principles
 
-아티팩트를 만들 때 쓰는 요소 전부를 하는 일에 따라 세 묶음(Text, Information, Navigation)으로 나누고, 묶음 안에서는 아티팩트에서 자주 쓰는 순서로 하나씩 보여준다. Colors는 모든 요소가 쓰는 바탕이라 묶음 밖 마지막에 둔다. 원칙은 둘 — 마크다운 문법에 있는 것은 표준 HTML 매핑으로, 마크다운에 없는 것은 의미가 같은 표준 HTML 요소로. 각 요소 아래의 번호 목록은 그 요소가 지금 형태에 이른 결정의 순서다.
+- Show what Markdown syntax has with its standard HTML mapping
+- Show what Markdown lacks with a standard HTML element of the same meaning
+- Elements are in three groups by what they do: Text, Information and Navigation. Within a group, put elements in the order artifacts use them most
+- Colors come last, outside the groups, because every element uses them
 
 ## Text
 
-글을 이루는 요소. 문장과 문단 안에서 쓴다.
+Elements that make up text, used inside sentences and paragraphs.
 
 ### List
 
-순서 리스트는 decimal → lower-alpha → lower-roman, 비순서는 disc → circle → square. 중첩 들여쓰기는 16px, 최대 3단.
+Ordered lists go decimal → lower-alpha → lower-roman, and unordered lists go disc → circle → square. Nested lists indent 16px, the 1em that a marker and its gap take: the safe lower limit. The top level sets its 40px too, so that the markers still show where a host page resets list styles. Use at most three levels. When a fourth level seems needed, the structure is the problem: make the top items headings, or rebuild it as a table.
 
 - 가입 흐름 검증
   - 이메일 인증
@@ -20,27 +23,19 @@
   - 소셜 로그인
 - 결제 상태 전환 검증
 
-1. 블로그 원형: 마커 단계 구분 + 중첩 들여쓰기는 기본(40px)의 절반인 20px
-2. 임베드 환경의 리셋 대비로 최상위 40px도 명시
-3. 중첩 16px로 확정 — 마커+간격이 차지하는 1em과 같은 안전 하한
-4. 최대 3단 — 4단이 필요해 보이면 구조의 문제, 소제목 승격이나 표로 재구성
-
 ### Checklist
 
-완료 항목은 GFM 취소선 `~~완료~~`의 렌더링 — 매핑은 표준 요소 `del`이고 보조 텍스트 색을 물린다. 미완료는 맨 항목.
+A done item is the rendering of GFM strikethrough `~~완료~~`: it maps to the standard `del` element and takes the muted color. An open item stays plain. Rejected: the native widget of a GFM checkbox (`- [ ]`). The OS draws it, so it does not match the type of the document.
 
 - ~~스테이징 배포 확인~~
 - ~~검수 계정 8종 준비~~
 - 해외 IP 접속 수단 확보
 
-1. GFM 체크박스(`- [ ]`)의 네이티브 위젯으로 도입
-2. OS 위젯이 문서 활자와 겉돌아 기각 — 취소선(del) + muted 색으로 대체
-
 ### Code
 
-인라인은 `verify_email_token()`처럼 배경색만, 블록은 배경색 + 1px 테두리. 하이라이트는 4토큰(키워드·문자열·숫자·주석)만, 언어 라벨은 펜스의 info string에서 얻어 오른쪽 위에 표시한다.
+Inline code such as `verify_email_token()` has a background color only, and a block has a background color and a 1px border. Highlighting colors four tokens only (keywords, strings, numbers, comments), and the language label comes from the info string of the fence and shows at the top right.
 
-이 문서의 하이라이트는 손으로 심은 span이 아니라, 문서 끝의 최소 스크립트(40줄 남짓, 외부 라이브러리 없음)가 실행 시점에 입힌 것이다. 원문에는 `data-lang`과 맨 코드만 있다. JS가 꺼지면 단색 코드로 강등된다.
+The highlighting in this document is not spans planted by hand: a small script at the end of the document (about 40 lines, no outside library) adds it when the page runs. The source has only `data-lang` and plain code. With JavaScript off, the code falls back to one color.
 
 ```python
 # 재시도 임계값: spec 문구는 "약 2분", 코드 기본값은 60초 (R-007)
@@ -50,81 +45,75 @@ def can_retry(elapsed_seconds):
     return elapsed_seconds >= RETRY_THRESHOLD_SECONDS
 ```
 
-1. 단색 유지로 시작 — 하이라이터가 최대 의존성이 된다는 근거
-2. 4토큰 하이라이트 시안 — 색은 전부 애플 표준(systemPurple·Red·Blue·Gray), 언어 무관 동일 팔레트
-3. 작성 시점 span 방식으로 채택 — 의존성 근거가 해소됨
-4. 직접 작성한 최소 JS 방식으로 전환 — 원문이 깨끗해지고, JS가 없으면 초기 규칙(단색)으로 강등
-5. 언어 라벨 채택(CommonMark info string) — 라벨 자리는 상단 여백으로 확보(첫 줄 겹침 방지)
+- Every token color is an Apple standard color (systemPurple, Red, Blue, Gray), with the same palette for every language
+- An outside highlighter would be the biggest dependency, so the script is written by hand. The source stays clean, and without JavaScript the code falls back to one color
+- Rejected: spans written into the source by hand. They clutter the source
+- The language label follows the CommonMark info string. The top padding of the block makes room for it, so it does not cover the first line
 
 ### Blockquote
 
-배경색 + 왼쪽 4px 세로선. 허용 용법은 셋 — 원문 인용(본래 의미), 콜아웃(의미 색 변형), 문서 머리의 메타 블록(근거 spec·기준 코드처럼 다른 문서에서 온 사실의 묶음). 자기 문장을 강조하려고 넣는 것(풀 인용)은 금지 — "다른 출처"라는 요소의 의미를 어긴다. 강조는 strong·Highlight·Callout의 몫.
+A background color and a 4px line on the left. Three uses are allowed: quoting a source (its real meaning), a callout (the version in a meaning color), and the meta block at the top of a document (facts from other documents, such as the source spec or the code it is based on). Do not use it to stress your own sentence (a pull quote): that breaks the meaning of the element, "another source". Stress belongs to `strong`, Highlight and Callout.
 
 > spec 4.2절 — "결제 실패 시 사용자는 동일 화면에서 다른 수단으로 3회까지 재시도할 수 있다."
 
-1. 블로그 style.css 원형을 그대로 계승
-2. 파생 용법 정리 — 콜아웃과 문서 머리 메타 블록은 허용(다른 출처에서 온 내용), 자기 문장 강조용 풀 인용은 금지
-
 ### Callout
 
-인용문 형태에 의미 색 선을 입혀 상태를 전할 때 쓴다. 새 형태를 만들지 않은 인용문의 변형이다.
+Use it to give a state by putting a meaning-color line on the blockquote shape. It is a kind of blockquote, not a new shape.
 
 > [!WARNING]
 > **확인 필요: 재시도 허용 횟수**
 > spec은 3회, 구현은 2회. 기획 변경인지 구현 누락인지 확인 대기 중.
 
-1. 인용문의 변형으로 도입 — 왼쪽 선만 의미 색으로
-2. 성공·경고·실패에 정보(파랑) 추가 — 4종 체계
-3. 마크업을 div에서 blockquote로 재매핑 — 규칙("인용문의 변형")과 GFM alerts(`> [!WARNING]`) 구조에 일치
-4. div 복귀안(GitHub의 렌더링 방식) 검토 후 기각 — `>` 문법의 표준 매핑이 blockquote이므로 원칙 (1)이 우선. 콜아웃의 내용이 자기 문장이어도 남용이 아닌 이유는 `[!TYPE]` 표지가 의미를 선언하는 방언 구조라서다
-5. 색 정의 확정 — 전용 색 없이 의미 색 재사용, GFM 매핑(NOTE·TIP→정보, WARNING·IMPORTANT→경고, CAUTION→실패), 다섯째 유형(보라 자리)은 만들지 않음(4색까지가 만국 공통, 색 최소 원칙). 사용 지침: 아껴 쓴다 — 많아지면 전부 본문이 된 것
+- Only the left line takes a meaning color. There are four types: Success, Warning, Fail and Info (blue)
+- The markup is `blockquote`. It matches both the rule that a callout is a kind of blockquote and the structure of GFM alerts (`> [!WARNING]`)
+- Rejected: going back to a `div`, as GitHub renders it. The standard mapping of the `>` syntax is blockquote, so the first principle wins. A callout may hold your own sentences without misuse, because the `[!TYPE]` marker declares the meaning in a dialect structure
+- There are no colors only for callouts: they reuse the meaning colors. GFM mapping: NOTE and TIP → Info, WARNING and IMPORTANT → Warning, CAUTION → Fail
+- Do not make a fifth type (the place of purple). Four colors is the common practice everywhere, and colors stay minimal
+- Use them sparingly. When they multiply, they have all become body text
 
 ### Muted
 
-읽어도 되고 건너뛰어도 되는 정보는 한 층 물린다. 문서 메타 줄은 렌더러가 입히고, 본문 중간에서는 <small>이렇게 small 요소로 쓴다 — HTML 표준의 부가 설명 요소다.</small>
+Information that you may read or skip steps back one level. The renderer adds it to the document meta line, and in the middle of the text you write it with the `small` element, <small>like this: the HTML standard element for side comments.</small>
 
-1. muted 색 도입 — 처음엔 임의 근사값
-2. systemGray #8E8E93로 교체(라이트/다크 공용) — "파스텔 제외 전부 애플 표준 색" 규칙 확정과 함께
-3. 본문 중간의 부연은 small 매핑 — 표현 원칙 (2)의 정석 사례
+- The color is systemGray #8E8E93 in both themes, because every color except the soft tones is an Apple standard color
+- A side note in the text maps to `small`: the clearest case of the second principle
 
 ### Footnote
 
-출처나 긴 부연은 각주로 내린다.[^1] 표기는 GFM 확장 문법 `[^1]`과 같은 구조(위첨자 링크 + 문서 끝 목록)다.
+Move sources and long side notes into footnotes.[^1] The form has the same structure as the GFM extension syntax `[^1]`: a superscript link and a list at the end of the document.
 
-1. GFM footnotes 확장의 렌더링 구조(sup + 링크 + 하단 목록) 채택 — 코어 표준은 아니지만 GFM·Pandoc·Obsidian이 합의한 표기
+- It follows how GFM footnotes render (`sup`, a link and a list at the bottom). It is not core Markdown, but GFM, Pandoc and Obsidian agree on it
 
 ### Label
 
-키·버튼·메뉴처럼 UI에 보이는 글자를 본문에서 지칭할 때 — <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>알림 켜기</kbd>.
+Use it when the text names something seen in the UI, such as a key, a button or a menu: <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>알림 켜기</kbd>.
 
-1. kbd 표준 요소로 채택 — 키 입력 표기
-2. 정의를 UI 라벨 전반으로 확장 — 화면의 버튼도 키캡과 같은 "누르는 것의 이름". 표기는 "레이블"이 아니라 "라벨"
-3. 곡률 4px → 5px — 다이어그램 칸(mermaid 기본값)에 맞춰 시스템 곡률을 하나로
+- It is the standard `kbd` element, with its definition widened to every UI label: a button on screen is, like a key cap, "the name of a thing you press". In Korean, write "라벨", not "레이블"
+- Corners of 5px, the one radius of the system
 
 ### Highlight
 
-원문에서 특정 구절을 짚을 때 — <mark>만료 24시간 전 이메일 발송</mark>처럼 mark 요소를 쓴다. 배경은 systemYellow 원색(두 테마 공용), 글자는 검정. 형광펜의 강조는 색상이 아니라 명도로 전달되어 색각 이상에도 온전히 보인다.
+Use it to point at a phrase in a source, with the `mark` element, as in <mark>만료 24시간 전 이메일 발송</mark>. The background is systemYellow (both themes), and the text is black. A highlighter carries stress through lightness, not hue, so it shows fully for color vision differences too.
 
-1. mark 표준 요소로 채택 — 배경은 파스텔 노랑, 두 테마 공용(글자는 검정)
-2. 색각 이상 관점 재검토로 systemYellow 원색 #FFCC00으로 교체 — 이전 파스텔 노랑(#FFE373)은 흰 배경과 명도차 1.24:1로 모두에게 희미해 기각. 원색 재사용이라 파생값도 하나 줄었다
+- Rejected: pastel yellow #FFE373. Its lightness contrast with white was 1.24:1, faint for everyone. Reusing the system color #FFCC00 also leaves one less derived value
 
 ### Divider
 
-긴 글에서 맥락이 바뀌는 자리에 `---`로 긋는다. 1px 경계선 색, 위아래 여백 2em. 아래 선이 실물이다.
+Draw it with `---` where the context changes in a long text. 1px in the border color, with 2em of space above and below. The line below is the live example.
 
 ---
 
-1. hr 표준 매핑으로 채택 — CSS에는 먼저 들어와 있었고 문서 기록이 늦었다
-2. 정보 사이에 경계가 꼭 필요할 때만 — 리스트 항목 사이에는 쓰지 않는다. 항목이 이미 정보를 나눈다
-3. h2 밑줄을 없앰 — GitHub에서 따라 들어온 선이었다. 절은 위 여백으로 나뉘고, 선은 구분선만 맡는다
+- It is the standard `hr` mapping
+- Use it only where a boundary between pieces of information is really needed. Do not use it between list items: the items already split the information
+- No line under h2. Sections are split by the space above them, and only the divider draws lines
 
 ## Information
 
-숫자·상태·흐름처럼 문장보다 모양으로 더 빨리 읽히는 정보를 보여주는 요소.
+Elements that show information that reads faster as a shape than as a sentence, such as numbers, states and flows.
 
 ### Table
 
-가장 많이 쓰는 요소. 셀 1px 테두리, 헤더 행은 인용 배경색, 바깥 모서리 5px.
+The element used most. 1px cell borders, the header row in the quote background, and 5px outer corners.
 
 | 케이스 | 플랫폼 | 결과 | 비고 |
 |---|---|---|---|
@@ -132,26 +121,25 @@ def can_retry(elapsed_seconds):
 | 비로그인 진입 시 노출 화면 | <span class="chip tag">Web</span> | <span class="chip warn">확인 필요</span> | spec 1-4와 2-5 서술 충돌 (G-009) |
 | 정기 결제 전환 영수증 | <span class="chip tag">qa</span> | <span class="chip fail">FAIL</span> | `receipt_id` null |
 
-1. 블로그 CSS에 표 규칙이 없어 신설 — 셀 1px 테두리, 헤더는 인용 배경, 패딩 8~12px
-2. 넓은 표는 table-scroll로 감싸 본문 폭을 넘지 않게
-3. 바깥 모서리 5px — Information 묶음의 곡률 규칙. collapse는 곡률을 무시해서 separate로 바꾸고, 안쪽 선은 셀의 오른쪽·아래만 긋는다
+- Cell padding is 8–12px
+- Wrap a wide table in `table-scroll` so that it does not go past the body width
+- The outer corners follow the radius rule of the Information group. `border-collapse: collapse` ignores the radius, so the table uses `separate`, and the inner lines are drawn only on the right and bottom of each cell
 
 ### Chip
 
-상태 칩은 의미 색 글자 + 같은 색 테두리, 분류 칩(태그·플랫폼·환경·버전)은 무채색. 대응하는 표준 HTML 요소가 없는 유일한 본문 요소다.
+A state chip has text in a meaning color with a border in the same color, and a category chip (tag, platform, environment, version) is gray. It is the only body element with no matching standard HTML element.
 
 상태: <span class="chip ok">PASS</span> <span class="chip warn">확인 필요</span> <span class="chip fail">FAIL</span> <span class="chip info">참고</span>
 
 분류: <span class="chip tag">iOS</span> <span class="chip tag">Android</span> <span class="chip tag">Web</span> <span class="chip tag">qa</span> <span class="chip tag">v5.2.0</span>
 
-1. 상태 표시용 알약 칩으로 도입
-2. "글자가 이미 의미를 담는다"는 근거로 색 글자만으로 격하
-3. 지라의 상태 칩 관례에 맞춰 복원 — 상태/분류 2종 체계로 확정
-4. 좁은 화면에서 여러 줄로 감길 때 위아래가 붙지 않게 세로 여백 2px
+- There are two kinds, state and category. The state chip is a pill, as in the state chips of Jira
+- Rejected: colored text alone. The text already carries the meaning, but it does not match how team tools show states
+- 2px of vertical margin, so that chips that wrap onto several lines on a narrow screen do not touch
 
 ### Tile Grid
 
-요약 숫자는 타일 그리드로 쓴다. 마크업은 dl(라벨-값 쌍의 표준 요소), 인용 배경 상자.
+Write summary numbers as a tile grid. The markup is `dl` (the standard element for label and value pairs), in a box with the quote background.
 
 <dl class="stat-tiles">
 <div><dt>TC 합계</dt><dd>86</dd></div>
@@ -160,15 +148,12 @@ def can_retry(elapsed_seconds):
 <div><dt>커버리지</dt><dd>100%</dd></div>
 </dl>
 
-1. KPI 타일은 대시보드 장식으로 금지
-2. 상자 없는 인라인 요약 숫자를 대안으로 채택
-3. 실물 비교 후 뒤집힘 — 타일 그리드가 가시성이 높아 정식 채택, 인라인 숫자열 기각
-4. 용어를 "타일 그리드"로 확정, dl 매핑
-5. 곡률 10px → 5px — 다이어그램 칸(mermaid 기본값)에 맞춰 시스템 곡률을 하나로
+- Rejected: a line of numbers in the text with no box. Side by side, the tile grid was easier to see
+- Corners of 5px, the one radius of the system
 
 ### Card Grid
 
-독립된 콘텐츠 단위를 나란히 보여줄 때. article 매핑. 열 정렬이 의미 있는 데이터는 카드가 아니라 표로 쓴다.
+For independent units of content side by side. It maps to `article`. Data where column alignment matters goes in a table, not in cards.
 
 <div class="cards">
 <article>
@@ -188,26 +173,23 @@ def can_retry(elapsed_seconds):
 </article>
 </div>
 
-1. 대시보드 장식으로 금지 — 소제목과 표가 대신
-2. 심판대 실물 렌더링 후 채택 — article이라는 정당한 표준 매핑이 있고, 표와 역할이 갈림
-3. 곡률 10px → 5px — 다이어그램 칸(mermaid 기본값)에 맞춰 시스템 곡률을 하나로
+- `article` is a proper standard mapping, and the role of a card is different from that of a table
+- Corners of 5px, the one radius of the system
 
 ### Progress Bar
 
-단일 값의 진척. progress 표준 요소 그 자체이고, 항상 숫자를 병기한다.
+The progress of one value. It is the standard `progress` element itself, and it always shows the number next to it.
 
 <p class="progress-line"><progress value="42" max="86"></progress> <span>42/86 실행 <small>(49%)</small></span></p>
 
-1. 진행 바는 대시보드 장식으로 금지 — 숫자로 대신
-2. progress가 매핑이 아니라 표준 요소 그 자체임이 확인돼 채택, 숫자 병기 규칙과 함께
-3. 네이티브 위젯 껍데기를 벗기고 시스템 토큰으로 재도색 — 벤더 의사요소는 비표준이지만 표준 요소를 유지하는 유일한 길
-4. 바 + 숫자를 flex 한 줄로 — 모바일에서 숫자가 감기던 문제
-5. 차트와 같이 본문 폭을 꽉 채우게 — 막대가 길수록 비율이 잘 읽힘
-6. 곡률 4px → 5px — 다이어그램 칸(mermaid 기본값)에 맞춰 시스템 곡률을 하나로
+- Strip the native widget look and paint it with system tokens. The vendor pseudo-elements are not standard, but they are the only way to keep the standard element
+- Put the bar and the number in one flex line, so that the number does not wrap on a phone
+- The bar fills the body width, as a chart does: the longer the bar, the easier the ratio is to read
+- Corners of 5px, the one radius of the system
 
 ### Chart
 
-차트의 정의: 진행 바를 모은 것. 한 행이 "라벨 + 막대 + 숫자", 막대 길이는 최댓값 기준 비율. 마크업은 dl이고 grid로 열만 정렬한다.
+A chart is a set of progress bars. Each row is "label + bar + number", and the bar length is the ratio to the largest value. The markup is `dl`, and grid only lines up the columns.
 
 **우선순위별 TC 수** <small>단위: 개</small>
 
@@ -217,7 +199,7 @@ def can_retry(elapsed_seconds):
 <dt>P2</dt><dd><progress value="8" max="63"></progress></dd><dd>8</dd>
 </dl>
 
-행이 서로 다른 시리즈일 때는 Color Cycle을 배정 순서대로 쓴다. 아래는 순환색 7개가 전부 쓰인 형태다. 주의: 같은 지표의 범주 막대(위의 P0·P1·P2 같은)는 한 색이 기본이다 — 막대마다 색을 갈라 칠하는 것은 색이 정보를 더하지 않는 "무지개 막대" 안티패턴이고, 색 분화는 행이 각자 독립된 시리즈일 때만 한다.
+When the rows are different series, use the Color Cycle in its order. Below, all seven cycle colors are used. Bars for the categories of one measure, like P0, P1 and P2 above, use one color by default. Coloring each bar differently is the "rainbow bar" mistake, where color adds no information: split the colors only when each row is a series of its own.
 
 **플랫폼별 검수 처리** <small>단위: 건</small>
 
@@ -231,16 +213,13 @@ def can_retry(elapsed_seconds):
 <dt>인프라</dt><dd><progress class="s7" value="5" max="32"></progress></dd><dd>5</dd>
 </dl>
 
-1. 작성 시점에 손으로 그리는 인라인 SVG로 시작 — 단일 지표는 한 색, 값 직접 표기
-2. 표 + 진행 바 대체안 검토 — 표준 요소만으로 같은 정보
-3. 차트용 표는 격자선·헤더 배경 제거 — 격자는 막대 길이 비교를 방해
-4. "진행 바를 모은 것"으로 정의 확정 — dl + grid, 표도 SVG도 기각. meter는 브라우저가 초록·노랑을 자동으로 칠해 의미 색과 충돌해 기각
-5. 여러 시리즈는 Color Cycle의 배정 순서 + 범례, 추세선·파이는 범위 밖 — 채움색의 이력과 확정값은 Color Cycle 절 참조
-6. 순환색 7개 전부의 형태 시연 추가 — 단 같은 지표의 범주 막대는 한 색이 기본이고, 색 분화는 행이 독립된 시리즈일 때만("무지개 막대" 안티패턴 경계)
+- Several series take the Color Cycle in its order, with a legend. Trend lines and pies are outside the scope
+- Rejected: inline SVG drawn by hand, and a table. Grid lines get in the way of comparing bar lengths, and standard elements carry the same information
+- Rejected: `meter`. Browsers paint it green and yellow on their own, which clashes with the meaning colors
 
 ### Timeline
 
-시점이나 기간을 순서대로 가로로 늘어놓는다. 순서 리스트(ol)와 time 요소이고, 항목 수만큼 본문 폭을 똑같이 나눠 칸 왼쪽 끝에 점을 찍는다. 선은 첫 점에서 마지막 점까지만.
+Points or periods in order, laid out across. It is an ordered list (`ol`) with `time` elements. The body width is split equally by the number of items, with a dot at the left end of each cell. The line runs only from the first dot to the last.
 
 <ol class="timeline">
 <li><time datetime="2026-10">2026.10</time>기획 확정</li>
@@ -249,62 +228,56 @@ def can_retry(elapsed_seconds):
 <li><time datetime="2027-01">2027.01</time>정식 출시</li>
 </ol>
 
-1. 세로 타임라인은 기각 — 순서 리스트와 정보량이 같고 길이만 늘어난다
-2. 포트폴리오에서 가로 타임라인을 실제로 쓰고 채택 — 정보량은 순서 리스트와 같지만 흐름 전체가 한 줄로 접혀 한눈에 들어온다
-3. 칸은 항목 수로 grid가 나눈다 — 칸 수를 인라인 style로 적지 않아 GitHub에서 잃는 것이 없다
-4. 양 끝을 닫음 — 왼쪽이 열리면 없는 앞부분이, 오른쪽이 열리면 진행 중이 읽힌다. 진행 중은 글로 쓴다
-5. 점은 소프트 톤 Blue — Progress Bar·Chart와 같은 파랑. 링크 파랑은 점이 눌러지는 것처럼 보여 기각
+- Rejected: a vertical timeline. It holds the same information as an ordered list and is only longer. A horizontal timeline holds the same information too, but folds the whole flow into one line seen at a glance
+- Grid splits the cells by the number of items. The count is not written in an inline style, so nothing is lost on GitHub
+- Both ends are closed. An open left end reads as a missing earlier part, and an open right end as still going. Write in words that something is still going
+- The dot is soft tone Blue, the same blue as Progress Bar and Chart. Rejected: the link blue, which makes the dot look like something to press
 
 ### Diagram
 
-흐름·상태 전환은 SVG에 칸, 선, 글자의 위치를 직접 적어 그린다. 실물은 [elements/examples/diagram.html](elements/examples/diagram.html)이고, 다 그리면 `swift elements/CheckDiagram.swift <파일>`로 겹친 글자를 찾는다.
+Draw flows and state changes by writing the positions of boxes, lines and text directly in SVG. The live example is [elements/examples/diagram.html](../elements/examples/diagram.html). When you finish drawing, run `swift elements/CheckDiagram.swift <file>` to find overlapping text.
 
-1. mermaid 펜스 채택 — 원문이 텍스트로 남는 사실상 표준
-2. 블로그는 렌더러(JS 라이브러리) 대신 정적 SVG 두 벌(neutral, dark)로
-3. 칸은 둥근 칸으로, 시스템 곡률을 mermaid 기본값 5px에 맞춤
-4. PDF만 SVG에 직접 — mermaid는 줄과 열이 맞지 않는다
-5. 모든 매체를 SVG 직접 그리기로 바꾸고 mermaid 기각 — 되돌아가는 선이 휘고 엇갈리며, 블로그는 배포할 때 브라우저로 그리고 글꼴까지 넣어야 했다
-6. 페이지 안에 넣고 색은 토큰으로 — 한 벌로 라이트와 다크, 페이지의 글꼴까지 따른다
-7. 좁은 화면에서는 옆으로 스크롤 — 폭에 맞춰 줄이면 휴대폰에서 글자를 읽을 수 없다
-8. 그려 주는 도구 대신 검사 도구 — 손으로 적은 좌표에서 생기는 겹침만 기계가 찾는다
+- Put it inside the page and take the colors from tokens: one copy serves light and dark, and it follows the fonts of the page
+- On a narrow screen it scrolls sideways. Shrunk to fit the width, its text cannot be read on a phone
+- Rejected: mermaid. Lines that go back curve and cross, and the blog had to draw it in a browser at deploy time and embed the fonts
+- Rejected: a tool that draws for you. A check tool finds only the overlaps that come from coordinates written by hand
 
 ### Image
 
-`![설명](경로)`로 넣는다. 본문 폭을 넘으면 줄어들고 비율은 그대로다. 높이는 480px까지이고 가운데에 놓인다. 대체 텍스트는 비우지 않는다.
+Insert it with `![description](path)`. When it is wider than the body, it shrinks and keeps its ratio. The height is at most 480px, in the center. Do not leave the alt text empty.
 
-![토비가 퀼팅 천으로 된 강아지 집의 동그란 문 밖으로 얼굴을 내밀고 있다](elements/examples/toby.jpg)
+![토비가 퀼팅 천으로 된 강아지 집의 동그란 문 밖으로 얼굴을 내밀고 있다](../elements/examples/toby.jpg)
 
-1. img 표준 매핑으로 채택 — 본문 폭에 맞춰 줄이고(max-width 100%) 비율 유지(height auto)
-2. 캡션은 들이지 않음 — 마크다운 문법에 없다
-3. 높이 480px까지, 가운데 정렬, 곡률 5px — 세로 사진이 한 화면을 다 차지하던 문제. 줄어든 만큼 좌우 여백이 생긴다
+- It is the standard `img` mapping (`max-width: 100%`, `height: auto`)
+- No caption: Markdown syntax has none
+- The 480px limit keeps a tall photo from taking a whole screen. Space opens on both sides as it shrinks. Corners of 5px
 
 ## Navigation
 
-읽는 사람이 문서 안에서 움직이거나 읽을 양을 고르는 요소.
+Elements that let the reader move inside the document or choose how much to read.
 
 ### Details
 
-긴 부록·로그·원문은 `<details>`로 접는다. HTML 표준 요소라 JS 없이 동작하고, 미지원 뷰어에서는 펼쳐진 채 보인다.
+Fold long appendices, logs and sources with `<details>`. It is a standard HTML element, so it works without JavaScript, and a viewer that does not support it shows it open.
 
 <details>
 <summary>Gap 리포트 25건 중 우선 항목</summary>
 <p><strong>G-020</strong> <span class="chip fail">필요 (우선)</span> — 비밀번호 재설정 세 갈래가 "이메일 링크 접근 시" 항목 아래에 묶여 있다. 일반 로그인 경로의 인증 시점을 테스트 착수 전에 확정해야 한다.</p>
 </details>
 
-1. details/summary 표준 요소로 채택 — 표현 원칙 (2)에 정면 부합
-
 ### Floating TOC
 
-넓은 화면에서 본문 오른쪽에 h2·h3 목차가 상시 노출된다(이 문서에서 창을 넓혀 보면 실물이 보인다). 현재 읽고 있는 절이 강조되고, 항목을 누르면 그 절로 이동한다. 글자는 Muted, 선은 Border, 강조는 Text·Link — 전부 재사용이라 새 색이 없다.
+On wide screens a table of contents of h2 and h3 stays to the right of the body (widen the window on this document to see the live example). The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text and Link: all reused, so there is no new color.
 
-1. 아티팩트 한정으로 채택 — 화면 폭 1200px 이상에서만 노출
-2. JS가 h2·h3에서 생성(강등: 목차 없음, 본문은 온전) — 현재 절 강조는 IntersectionObserver(표준 API)
-3. 본문 상단의 링크 목차는 제거 — 이중 목차가 미관을 해침. 좁은 화면·JS 없음에서는 목차 없이 스크롤
-4. 현재 절을 "읽는 선을 지난 마지막 제목"으로 바꾸고 IntersectionObserver는 기각 — 화면 위쪽 1/4 구간에 들어온 순서만 알려 줘서, h2를 누르면 함께 들어온 바로 아래 h3가 강조됐고, 키 큰 화면에서는 끝까지 내려도 마지막 제목이 강조되지 않았다. 읽는 선은 화면 맨 위에서 `scroll-padding-top`만큼 아래라 머리가 붙어 있는 블로그에서도 맞는다. 페이지 끝에 닿으면 마지막 제목을, 그 사이 제목을 눌렀으면 누른 제목을 강조한다. 맨 위로 돌아오면 강조가 없다
+- It shows only on screens 1200px wide or wider
+- JavaScript makes it from h2 and h3. Without JavaScript there is no table of contents, and the body stays whole
+- There is no table of links at the top of the body: two tables of contents spoil the look. On a narrow screen or without JavaScript, the reader scrolls with no table of contents
+- The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the last heading is marked, and when a heading in between was pressed, that heading is marked. Back at the top, nothing is marked
+- Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it, and on a tall screen the last heading was never marked, even at the end
 
 ### Sidebar
 
-위키 전체 페이지 목록. 넓은 화면에서는 본문 왼쪽에 Floating TOC와 좌우 대칭으로 서고, 좁은 화면에서는 본문 아래에 닫힌 Details로 내려간다. 지금 보는 페이지가 강조된다. 모양은 Floating TOC와 같아서 새 색이 없다. 위키에만 있어서 이 문서에는 실물이 없다.
+A list of every wiki page. On wide screens it stands to the left of the body, a mirror of the Floating TOC, and on narrow screens it moves under the body as a closed Details. The page you are on is marked. It looks like the Floating TOC, so there is no new color. It exists only in the wiki, so this document has no live example.
 
 ```html
 <nav class="sidebar" aria-label="위키 페이지">
@@ -323,66 +296,65 @@ def can_retry(elapsed_seconds):
 </nav>
 ```
 
-1. 위키 한정으로 채택 — 빌드할 때 폴더 구조에서 정적 HTML로 만들어 JS가 없다. 페이지는 링크, 폴더는 이름(span), 지금 보는 페이지는 `aria-current="page"`
-2. 화면 폭 1200px 이상에서 본문 왼쪽에 고정 — Floating TOC와 같은 기준이라 두 열이 함께 나타나고 함께 빠진다
-3. 좁은 화면에서는 본문 아래로 — 위에 두면 페이지가 늘수록 매번 목록을 지나야 본문이 나온다. 접기 버튼은 두지 않음
-4. 폴더는 3단까지 — List와 같은 기준
-5. 본문 아래에서는 닫힌 Details로 접음 — 3번의 "접기 버튼은 두지 않음"을 바꿈. 넓은 화면에서는 제목 줄을 숨기고 `::details-content`로 펼쳐 보인다. 이를 지원하지 않는 브라우저는 넓은 화면에서도 닫힌 Details로 남지만 눌러서 펼칠 수 있다
+- It is built at build time as static HTML from the folder structure, so there is no JavaScript. Pages are links, folders are names (`span`), and the page you are on has `aria-current="page"`
+- It is fixed to the left of the body at 1200px and wider, the same breakpoint as the Floating TOC, so both columns appear and go together
+- On narrow screens it goes under the body. Above the body, every visit would pass a list that grows with the pages before reaching the body
+- Folders go at most three levels deep, the same limit as List
+- Under the body it is a closed Details. On wide screens the summary line is hidden and `::details-content` shows the list open. A browser that does not support it keeps a closed Details on wide screens too, and a click opens it
 
 ### Heading Anchor
 
-이 문서의 h2·h3가 실물이다. 제목에 마우스를 올리면 아이콘(진짜 링크)이 나타나고, 제목 아무 곳이나 클릭/탭해도 그 절로 이동한다.
+The h2 and h3 of this document are the live example. Hovering over a heading shows an icon (a real link), and clicking or tapping anywhere on the heading goes to that section.
 
-1. 블로그 script.js의 호버/터치 앵커 이식 — 아이콘은 CDN(ionicons) 대신 인라인 SVG
-2. 호버 때 넣었다 빼면 밑줄이 흔들려서, 상시 DOM + opacity 노출로 수정
-3. 아이콘을 없애고 제목 클릭으로 대체 — 이동 용도라면 제목이 더 큰 목표라는 판단
-4. 표준 감사 + 리더 모드 근거로 하이브리드 복원 — 표준 경로(키보드·스크린리더·우클릭 복사)는 진짜 링크가, 큰 클릭 목표는 제목(JS 향상)이 담당. 제목을 링크로 감싸지 않는 이유는 리더 모드가 제목을 링크로 렌더링해서
-5. 호버 노출을 `@media (hover: hover)`로 한정 — 터치 기기(iOS WebKit)가 첫 탭을 호버로 소비해 두 번 탭해야 하던 문제
-6. 아이콘을 누르면 이동과 함께 그 절의 주소를 클립보드에 복사 — 복사되면 1.5초 동안 원 안의 체크(Lucide circle-check)로 바뀌고 색은 Success, 스크린리더에는 "링크 복사됨"을 읽어 준다. 네모 체크는 폼 체크박스로 읽혀 기각. 애플의 SF Symbols는 라이선스가 애플 플랫폼용이라 웹에 못 써서 모양만 참고
-7. 제목을 누르면 이동과 함께 그 제목의 아이콘을 계속 보이게 둠 — 모바일도 두 번째 탭으로 복사할 수 있게 해서 PC와 동작을 맞춘다. 호버 규칙이 아니라 누른 제목에 붙이는 표시라 5번의 두 번 탭 문제가 다시 생기지 않는다
-8. 체크의 초록을 빼고 아이콘 색(Muted) 그대로 — 모양 변화만으로 복사가 전해진다. 호버 파랑은 `@media (hover: hover)`로 한정 — 터치 기기가 탭한 뒤 :hover를 붙잡아 체크가 사라진 뒤에도 아이콘이 파랗게 남던 문제
-9. 호버 파랑을 없애고 제목 글자에 밑줄 — 아이콘은 어떤 상태에서도 Muted 한 색, 초점 테두리도 아이콘 색. 누를 수 있다는 표시는 제목이 진다. 제목 자체가 큰 클릭 목표이고, SVG 아이콘에는 글자 밑줄이 그려지지 않는다
+- Hybrid: the real link carries the standard path (keyboard, screen readers, right-click copy), and the heading carries the large click target (a JavaScript enhancement). The heading is not wrapped in a link, because Reader mode would render the heading as a link
+- The icon is an inline SVG, not a CDN icon
+- The icon is always in the DOM and shows by opacity. Adding and removing it on hover shook the underline
+- Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first tap as a hover and needed two taps
+- Pressing the icon goes to the section and copies its address to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "링크 복사됨". The color stays the icon color: the change of shape alone says it was copied
+- Rejected: a square check, which reads as a form checkbox. Apple's SF Symbols are licensed for Apple platforms only and cannot be used on the web, so only their shape was a reference
+- Pressing a heading goes to it and keeps its icon visible, so a second tap copies on a phone too, as on a computer. It is a mark on the pressed heading, not a hover rule, so the two-tap problem does not come back
+- The icon is one Muted color in every state, and the focus ring takes the icon color too. The underline on the heading text shows that it can be pressed: the heading itself is the large click target, and an SVG icon gets no text underline
 
 ## Colors
 
-색은 최소한으로 쓴다 — 새 용도가 생기면 새 색이 아니라 아래 층들의 토큰을 재사용하고, 팔레트 확장은 마지막 수단이다. 구조는 네 층: 바탕, 회색 4역할, 애플 원색 6, 소프트 톤 7(유일한 파생층).
+Use as few colors as you can. For a new use, reuse a token from the layers below instead of adding a color. Adding to the palette is the last resort. There are four layers: the base, four gray roles, six Apple primaries, and seven soft tones, the only derived layer.
 
 ### Base
 
-| 이름 | 라이트 | 다크 |
+| Name | Light | Dark |
 |---|---|---|
 | Background | `#FFFFFF` | `#000000` |
 | Text | `#000000` | `#FFFFFF` |
 
 ### Grays
 
-역할 4개 — 면/선/글자라는 직무와 놓이는 바닥이 달라서 하나로 합칠 수 없다. 글자 회색은 읽혀야 해서 가장 진하고, 면은 배경과 간신히 구분될 만큼 연하며, 선은 바닥(흰 배경 위인가, 회색 면 위인가)에 따라 두 단계다.
+There are four roles. Surface, line and text are different jobs on different grounds, so they cannot be one gray. The text gray must be read, so it is the darkest. The surface is just light enough to tell from the background. Lines have two steps, by their ground: on the white background, or on a gray surface.
 
-| 이름 | 직무 | 라이트 | 다크 |
+| Name | Job | Light | Dark |
 |---|---|---|---|
-| Muted | 보조 글자 (메타·목차·분류 칩·완료 표시) | `#8E8E93` | `#8E8E93` |
-| Border | 바탕 위의 선 (hr·표 셀) | `#C6C6C8` | `#38383A` |
-| Fill | 면 (인용·코드·콜아웃·타일) | `#F2F2F7` | `#1C1C1E` |
-| Fill Border | 면 위의 선 | `#D1D1D6` | `#3A3A3C` |
+| Muted | secondary text (meta, table of contents, category chips, done items) | `#8E8E93` | `#8E8E93` |
+| Border | line on the background (hr, table cells) | `#C6C6C8` | `#38383A` |
+| Fill | surface (quote, code, callout, tile) | `#F2F2F7` | `#1C1C1E` |
+| Fill Border | line on a surface | `#D1D1D6` | `#3A3A3C` |
 
 ### Primaries
 
-애플 표준 색상표의 원색 6개와 각각이 맡는 상태·역할. 새 역할이 생기면 이 여섯에서 재사용한다.
+The six primaries of Apple's standard colors, and the state or role each one takes. A new role reuses one of these six.
 
-| 색 | 상태·역할 | 라이트 | 다크 |
+| Color | State or role | Light | Dark |
 |---|---|---|---|
-| Blue | Link · Info · 코드 숫자 | `#007AFF` | `#0A84FF` |
-| Purple | 방문 링크 · 코드 키워드 | `#AF52DE` | `#BF5AF2` |
+| Blue | Link, Info, code numbers | `#007AFF` | `#0A84FF` |
+| Purple | visited link, code keywords | `#AF52DE` | `#BF5AF2` |
 | Green | Success | `#34C759` | `#30D158` |
 | Orange | Warning | `#FF9500` | `#FF9F0A` |
-| Red | Fail · 코드 문자열 | `#FF3B30` | `#FF453A` |
+| Red | Fail, code strings | `#FF3B30` | `#FF453A` |
 | Yellow | Highlight | `#FFCC00` | `#FFCC00` |
 
 ### Color Cycle
 
-차트·다이어그램에서 시리즈를 구분하는 소프트 톤 7. 배정 순서는 시각 대비 사이클 — Blue에서 시작해 매번 이미 쓴 색들과 색상환에서 가장 먼 색이다. 애플 원색에서 출발해 검증기(색각 분리·명도 대역·배경 대비)로 조정한 고정값이고, 다크는 같은 색상을 어두운 명도 대역으로 밟은 변형이다.
+Seven soft tones that tell series apart in charts and diagrams. The order of use is a visual contrast cycle: start from Blue, then each time take the color farthest on the color wheel from the colors already used. They are fixed values that start from Apple's primaries and were adjusted with a checker for color vision separation, lightness band and background contrast. Dark is the same hue moved into a darker lightness band.
 
-| 순서 | 색 | 라이트 | 다크 |
+| Order | Color | Light | Dark |
 |---|---|---|---|
 | 1 | Blue | `#2689FF` | `#2689FF` |
 | 2 | Orange | `#E68600` | `#D47B00` |
@@ -392,11 +364,9 @@ def can_retry(elapsed_seconds):
 | 6 | Pink | `#FF5F7E` | `#EB5774` |
 | 7 | Amber | `#D9AD00` | `#B08C00` |
 
-<small>흰 배경 대비가 3:1에 못 미치므로 보이는 라벨(숫자 병기)이 필수 짝이다. 7을 넘으면 Blue부터 순환하되, 그 전에 묶기·표 재구성을 먼저 검토한다. 상태를 나타내는 차트는 이 순환 대신 의미 색으로 직접 매핑한다.</small>
+<small>On a white background they have less than 3:1 contrast, so a visible label (the number next to it) must go with them. Past seven, start again from Blue, but first try grouping or rebuilding as a table. A chart that shows states maps straight to the meaning colors instead of this cycle.</small>
 
-1. 원색에 흰색 45%를 섞은 파스텔 8색으로 시작 — 8은 근거 없는 관성이었다
-2. 무지개 7색 + 보색 대비 순서로 재편 (틸 기각)
-3. 검증기 계산에서 두 안 모두 탈락 — 초록↔주황 적록색약 ΔE 6.1, 빨강↔보라 정상 시각 ΔE 14.4, 흰 배경 대비 전부 3:1 미만. 무지개는 색상 축 하나만 쓰는 접근이라 색각 이상에 약하다
-4. 소프트 톤 7 채택 — 업계 팔레트처럼 무지개 밖 색(Teal·Pink·Amber)으로 명도·채도 축을 벌리고, 라이트·다크 각각 검증 전 항목 통과. 색 이름은 영어로 표기
+- The soft tones spread lightness and saturation with colors outside the rainbow (Teal, Pink, Amber), as industry palettes do, and pass every check in light and dark. Color names are written in English
+- Rejected: pastels made of each primary with 45% white, and seven rainbow colors in an order of opposite colors. Both failed the checker: green and orange were ΔE 6.1 apart for red-green color blindness, red and purple ΔE 14.4 for normal vision, and all had less than 3:1 contrast on white. A rainbow uses only the hue axis, so it is weak for color vision differences
 
 [^1]: 커버리지 100%는 "추출한 조건은 모두 덮었다"는 뜻이지 spec 전체를 덮었다는 보증이 아니다.
