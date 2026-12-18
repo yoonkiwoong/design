@@ -1,215 +1,324 @@
 # Design
 
-블로그, Claude Code 아티팩트, 위키, PDF가 함께 쓰는 시각 규칙. 넷 모두에 걸리는 것은 매체 절 앞에 두고, 매체마다 달라지는 것은 매체 절에 둔다. 구현도 같은 경계를 따른다 — 요소를 만드는 `elements/`가 공통 층이고, 매체가 더하는 것은 매체마다 폴더를 따로 둔다(블로그는 `blog/`, 아티팩트는 `artifact/`, 위키는 `wiki/`, PDF는 `pdf/`). 기준은 하나다 — 마크다운으로 렌더링한 문서처럼 보인다. 장식은 그 자체가 정보일 때만 허용하고, 브라우저 기본값을 오버라이드할 때는 근거를 남긴다.
+- Visual rules that the blog, artifacts, the wiki and PDF documents share
 
-## 기조
+## Principles
 
-1. 최소 HTML — 표준 요소에 매핑되는 것만 쓴다.
-2. 최소 CSS — 실제로 쓰는 문서가 생긴 요소만 들인다(지연 도입).
-3. 최소 JS — 직접 작성한 최소한의 스크립트만 쓴다(외부 라이브러리·CDN 금지). JS가 없어도 문서가 온전해야 한다(우아한 강등).
-4. 표준 준수 — 기능은 HTML 표준 계층이 담당한다. 의미 확장과 예외는 근거와 함께 기록하고, 사파리 리더 모드에서 본문이 깨끗하게 살아남아야 한다.
+- A page looks like a document rendered from Markdown. Use decoration only when it is information itself. When you override a browser default, write down the reason
+- Minimal HTML: use only what maps to a standard element
+- Minimal CSS: add an element only when a real document uses it
+- Minimal JavaScript: use only small scripts written by hand. Do not use outside libraries or a CDN. A document must stay whole without JavaScript, losing only the extras
+- Standards: the HTML standard carries the features. Write down every widened meaning and every exception with its reason. The body must come through clean in Safari Reader
 
-## 레이아웃
+## Terms
 
-1. 본문 최대 폭 700px, 패딩 20px, 가운데 정렬. 한 줄이 눈으로 따라가기 좋은 폭(대략 65자)을 넘지 않게 하기 위해서다.
-2. 그라데이션과 히어로 헤더는 쓰지 않는다 — 담는 정보가 h1 + 메타 줄과 같아서, 첫인상의 무게만 더한다. 세로 타임라인도 기각 — 순서 리스트와 정보량이 같고 길이만 늘어난다. 가로 타임라인(문서 요소 19)은 정보량은 같지만 흐름 전체를 한 줄로 접어 한눈에 보여 줘서 들인다.
-3. 모서리 곡률은 Information 묶음(용어 절)에만 준다 — 따로 떼어 보는 정보가 글과 구분되게. Text와 Navigation 묶음은 직각으로 둔다 — 글은 종이처럼 반듯하게. 값은 5px 하나이고, 다이어그램의 칸도 같다. 예외 둘: Chip은 알약 — 모양 자체가 상태 표시라는 뜻을 가진다. Label은 Text 묶음이지만 5px — 키캡 모양을 흉내 내서, 곡률이 "누르는 것"이라는 뜻을 가진다.
+- Write element names in English in documents. Korean names live only here: a name table in every document would make copies that drift from the source
+- Elements are in three groups by what they do:
+  - Text 글: List 리스트, Checklist 체크리스트, Code 코드, Blockquote 인용문, Callout 콜아웃, Muted 보조 텍스트, Footnote 각주, Label 라벨, Highlight 형광펜, Divider 구분선
+  - Information 정보: Table 표, Chip 칩, Tile Grid 타일 그리드, Card Grid 카드 그리드, Progress Bar 진행 바, Chart 차트, Timeline 타임라인, Diagram 다이어그램, Image 이미지
+  - Navigation 탐색: Details 접기, Floating TOC 상시 목차, Sidebar 사이드바, Heading Anchor 제목 앵커
+- Outside the groups: Colors 색 (Base 바탕, Grays 회색, Primaries 원색, Color Cycle 순환색), the base that every element uses
+- Names used only in Briefing are kept apart. They are not in the base layer, so they have no place in the blog, the wiki or GitHub: Briefing 브리핑, Deck 덱, Slide 슬라이드, Eyebrow 장 머리 줄, Deck Bar 아래 띠, Segment 칸, Page Number 쪽수
 
-## 색
+## Layout
 
-색은 최소한으로 쓴다 — 새 용도가 생기면 새 색이 아니라 기존 토큰을 재사용한다(정보=링크 파랑, 코드 토큰 4색=방문 링크·실패·링크·보조 텍스트 재사용, 플로팅 목차=보조 텍스트). 팔레트 확장은 마지막 수단이다.
+- The body is at most 700px wide, with 20px padding, in the center. This keeps a line near 65 characters, a width the eye can follow
+- Do not use gradients or hero headers. They hold the same information as the h1 and the meta line, and only add weight to the first look
+- Do not use a vertical timeline. It holds the same information as an ordered list and is only longer. A horizontal timeline holds the same information too, but it folds the whole flow into one line that you see at a glance, so it is in
+- Round the corners only in the Information group, so that information you look at on its own stands apart from the text. Keep the Text and Navigation groups square, so that text sits straight as on paper. The radius has one value, 5px, and diagram boxes use it too
+  - Exception: a Chip is a pill. The shape itself says that it shows a state
+  - Exception: a Label is in the Text group but has 5px. It copies the shape of a key cap, so the round corner means "a thing you press"
 
-1. 팔레트는 iOS 시스템 컬러에서 고른다. 라이트/다크 쌍이 이미 검증돼 있고, Apple 기기의 시스템 UI와 나란히 놓여도 이질감이 없다.
-2. 테마는 시스템 설정(prefers-color-scheme)을 따른다. 수동 토글을 두는지는 매체마다 다르다.
-3. 기본 색 (라이트/다크):
-   - 배경 #FFFFFF/#000000, 글자 #000000/#FFFFFF
-   - 링크 #007AFF/#0A84FF, 방문 링크 #AF52DE/#BF5AF2
-   - 경계선 #C6C6C8/#38383A, 인용·코드 배경 #F2F2F7/#1C1C1E, 인용·코드 테두리 #D1D1D6/#3A3A3C
-   - 보조 텍스트 #8E8E93 (systemGray, 라이트/다크 공용).
-   - 파생색인 범주 색(아래 5)을 제외한 모든 색은 애플 표준 색상표의 값이어야 한다.
-4. 의미 색 (라이트/다크): Green=Success #34C759/#30D158, Orange=Warning #FF9500/#FF9F0A, Red=Fail #FF3B30/#FF453A, Blue=Info #007AFF/#0A84FF. 시스템 컬러 원색 그대로이고, 상태를 뜻할 때만 쓴다. Info는 링크와 같은 파랑이다 — 링크도 "더 볼 것이 있다"는 신호라서 의미가 충돌하지 않는다. 색 이름과 상태 이름은 영어로 표기한다.
-5. 범주 색(소프트 톤 7) — 차트·다이어그램의 시리즈 구분용. 팔레트에서 유일한 파생층으로, 애플 원색에서 출발해 검증기(색각 분리·명도 대역·배경 대비)로 조정한 고정값이다.
-   - 배정 순서는 시각 대비 사이클(파랑에서 시작해 매번 이미 쓴 색들과 가장 먼 색). 라이트/다크: Blue #2689FF(공용) → Orange #E68600/#D47B00 → Purple #C27CE6/#B372D4 → Green #44CB66/#35AC52 → Teal #4DBBCF/#279CB8 → Pink #FF5F7E/#EB5774 → Amber #D9AD00/#B08C00. 다크는 같은 색상을 어두운 배경의 명도 대역으로 밟은 변형이다.
-   - 흰 배경에서는 대비가 3:1에 못 미치므로 보이는 라벨이 필수 짝이다 — 진행 바·차트의 숫자 병기 규칙이 그 구제책이다.
-   - 7개를 넘으면 Blue부터 순환하되, 그 전에 시리즈를 묶거나 표로 재구성하는 것을 먼저 검토한다 — 색만으로 8개 이상은 어차피 안 읽힌다.
-   - 기각 기록: 원색+흰색 45% 파스텔(8색, 이후 무지개 7색 재편안 포함)은 검증에서 탈락했다 — 초록↔주황이 적록색약에게 ΔE 6.1로 사실상 같은 색, 빨강↔보라는 정상 시각에도 ΔE 14.4로 기준 미달, 흰 배경 대비 전부 3:1 미만. 무지개는 색상 축 하나만 쓰는 접근이라 색각 이상에 약하다. 업계 팔레트(Tableau 등)처럼 무지개 밖 색(Teal·Pink·Amber)을 넣어 명도·채도 축을 함께 벌린 것이 현행이다. 8색이던 것도 근거 없는 관성이었다.
-   - 의미 색과의 구분: 상태는 의미 색 원색, 범주는 소프트 톤. 상태를 나타내는 차트는 순환 대신 의미 색으로 직접 매핑한다.
+## Color
 
-## 타이포그래피
+- Use as few colors as you can. For a new use, reuse a token instead of adding a color: Info uses the link blue, the four code token colors reuse the visited link, fail, link and muted colors, and the Floating TOC uses the muted color. Adding to the palette is the last resort
+- Take the palette from the iOS system colors. Their light and dark pairs are already tested, and they look at home next to the system UI on Apple devices
+- The theme follows the system setting (`prefers-color-scheme`). Each medium decides whether to add a manual switch
+- Base colors, light/dark:
+  - Background #FFFFFF/#000000, text #000000/#FFFFFF
+  - Link #007AFF/#0A84FF, visited link #AF52DE/#BF5AF2
+  - Border #C6C6C8/#38383A, quote and code background #F2F2F7/#1C1C1E, quote and code border #D1D1D6/#3A3A3C
+  - Muted text #8E8E93 (systemGray, the same in light and dark)
+  - Every color except the category colors, which are derived, must be a value from Apple's standard colors
+- Meaning colors, light/dark: Green = Success #34C759/#30D158, Orange = Warning #FF9500/#FF9F0A, Red = Fail #FF3B30/#FF453A, Blue = Info #007AFF/#0A84FF
+  - They are the system colors as they are, and they mean a state only
+  - Info is the same blue as links. A link also signals "there is more to see", so the meanings do not clash
+  - Write color names and state names in English
+- Category colors are seven soft tones that tell series apart in charts and diagrams. They are the only derived layer in the palette: fixed values that start from Apple's colors and were adjusted with a checker for color vision separation, lightness band and contrast with the background
+  - The order of use is a visual contrast cycle: start from Blue, then each time take the color farthest from the colors already used. Light/dark: Blue #2689FF (both) → Orange #E68600/#D47B00 → Purple #C27CE6/#B372D4 → Green #44CB66/#35AC52 → Teal #4DBBCF/#279CB8 → Pink #FF5F7E/#EB5774 → Amber #D9AD00/#B08C00. Dark is the same hue moved into the lightness band of a dark background
+  - On white they have less than 3:1 contrast, so a visible label must go with them. The rule to always show the number next to a progress bar or a chart is the fix
+  - Past seven, start again from Blue. Before that, first try to group the series or turn them into a table: with color alone, eight or more series do not read anyway
+  - Rejected: pastels made of each system color with 45% white, and a plan to rebuild them as seven rainbow colors. Both failed the checker: green and orange were nearly the same color for red-green color blindness (ΔE 6.1), red and purple fell short even for normal vision (ΔE 14.4), and every color had less than 3:1 contrast on white. A rainbow uses only the hue axis, so it is weak for color vision differences. The current set adds colors outside the rainbow (Teal, Pink, Amber), as industry palettes such as Tableau do, to spread lightness and saturation as well
+  - States use the meaning colors, and categories use the soft tones. A chart that shows states maps straight to the meaning colors instead of the cycle
 
-1. IBM Plex Sans, IBM Plex Sans KR (본문) / IBM Plex Mono (코드). 폰트를 불러오는 방식은 매체마다 다르고, PDF만 다른 글꼴을 쓴다.
-2. 코드 하이라이트는 4토큰만 칠한다 — 키워드 systemPurple(#AF52DE/#BF5AF2), 문자열 systemRed(#FF3B30/#FF453A), 숫자 systemBlue(#007AFF/#0A84FF), 주석 systemGray(#8E8E93). 함수명·타입명은 칠하지 않는다(색 노이즈 방지). 토큰 색은 언어와 무관하게 동일하다 — 범주별 색 고정이 하이라이터의 표준 관례다.
-   - 방식: 직접 작성한 최소 스크립트(약 40줄, 외부 라이브러리 없음)가 `pre[data-lang]`을 찾아 실행 시점에 span을 입힌다. JS가 없으면 단색 코드로 강등된다 — 초기 규칙(단색)이 강등 형태로 보존된다.
-3. 코드 블록에는 언어 라벨을 단다 — 마크다운 펜스의 info string(```python)에서 얻어 블록 오른쪽 위에 보조 텍스트 색으로 표시한다. 어떤 문법으로 읽어야 하는지 알려주는 정보라 장식이 아니다. 라벨은 절대 위치라 코드 첫 줄과 겹치므로, pre 상단 여백(padding-top)으로 라벨 자리를 확보한다.
-4. 줄바꿈: 본문에 `word-break: keep-all`을 걸어 한글이 음절 단위로 갈리지 않게 한다. 브라우저 기본값은 한글의 음절 하나하나를 줄바꿈 지점으로 보는데, 한 자가 한 낱말인 한자·가나에서 온 규칙이라 한글에는 맞지 않는다 — "문서"가 문과 서로 갈린다.
-   - 짝으로 `overflow-wrap: break-word`를 함께 건다. keep-all만 두면 띄어쓰기 없이 긴 것이 본문 폭을 넘어간다 — 인라인 코드의 식별자나 URL이 그렇다. 이 속성이 다른 방법이 없을 때만 끊는 일을 맡는다. 코드 블록은 가로 스크롤이라 해당 없다.
-   - 대가는 더 들쭉날쭉해진 오른쪽 끝이다. 낱말을 안 깨면 따라오는 결과이고, 한글 본문에서는 이쪽이 읽기 쉽다.
-   - 기각: `text-wrap: pretty`. 줄 배분이 나아지지만 사파리 지원이 늦어 브라우저마다 다르게 보인다.
+## Typography
 
-## 문서 요소
+- IBM Plex Sans and IBM Plex Sans KR for text, IBM Plex Mono for code. Each medium loads the fonts in its own way, and only PDF uses other fonts
+- Code highlighting colors four tokens only: keywords systemPurple (#AF52DE/#BF5AF2), strings systemRed (#FF3B30/#FF453A), numbers systemBlue (#007AFF/#0A84FF), comments systemGray (#8E8E93). Do not color function or type names, to keep color noise down. Token colors are the same in every language: a fixed color for each category is the usual way of highlighters
+  - A small script written by hand (about 40 lines, no outside library) finds `pre[data-lang]` and adds the spans when the page runs. Without JavaScript the code shows in one color
+- Give a code block a language label. Take it from the info string of the Markdown fence (```python) and show it at the top right in the muted color. It tells which syntax to read, so it is information, not decoration. The label has an absolute position and would cover the first line of code, so `padding-top` on `pre` makes room for it
+- Line breaks: set `word-break: keep-all` on the body so that Korean does not break between syllables. By default the browser treats every Korean syllable as a break point. That rule comes from Chinese and Japanese, where one character is one word, and it does not fit Korean: "문서" breaks into 문 and 서
+  - Pair it with `overflow-wrap: break-word`. With keep-all alone, a long run with no spaces goes past the body width, such as an identifier in inline code or a URL. This property breaks only when there is no other way. Code blocks scroll sideways, so it does not apply to them
+  - The cost is a more uneven right edge. It comes with not breaking words, and for Korean text it is easier to read
+  - Rejected: `text-wrap: pretty`. It shares out lines better, but Safari added it late, so it looks different from browser to browser
 
-표현의 원칙 둘. (1) 마크다운 문법에 있는 것은 그 표준 HTML 매핑으로 표현한다. (2) 마크다운에 없지만 필요한 표현은 의미가 같은 표준 HTML 요소에 매핑한다 — 임의 class보다 표준 요소를 우선한다. 표준 요소는 다른 마크다운 뷰어에서도 의미가 유지되기 때문이다.
+## Document elements
 
-1. 인용문: 배경색 + 왼쪽 4px 세로선. 허용 용법은 셋 — 원문 인용(본래 의미), 콜아웃(아래 4), 문서 머리의 메타 블록(근거 spec·기준 코드처럼 다른 문서에서 온 사실의 묶음). 자기 문장을 강조하려고 넣는 풀 인용은 금지 — blockquote의 의미("다른 출처에서 온 내용")를 어긴다. 강조는 strong·형광펜·콜아웃의 몫.
-2. 코드: 인라인은 배경색만, 블록은 배경색 + 1px 테두리.
-3. 표: 셀 1px 테두리(--border), 헤더 행은 인용 배경색, 셀 패딩 8~12px, 바깥 모서리 5px(레이아웃 3). 병합 셀(colspan)은 가운데 정렬 — 걸친 열들의 한쪽에 붙어 있으면 그 열의 값처럼 오독된다.
-4. 콜아웃(강조 상자): 인용문과 같은 형태에서 왼쪽 선만 의미 색으로 바꾼 것. 새 형태를 만들지 않고 인용문의 변형으로 유지하며, 마크업도 blockquote를 쓴다 — `> [!WARNING]`(GFM alerts)의 `>` 문법이 마크다운에서 blockquote로 매핑되므로 원칙 (1)을 따른 것이다. GitHub처럼 렌더링을 div로 바꾸는 안은 기각 — HTML 의미론 결벽보다 마크다운 문법의 매핑이 우선. 콜아웃의 내용이 자기 문장이어도 풀 인용 금지에 걸리지 않는 이유는 `[!TYPE]` 표지가 의미를 선언하는 방언 구조라서다.
-   - 색: 배경·본문은 인용문과 동일하고 왼쪽 4px 선만 의미 색 — 성공(해소·확인 완료), 경고(주의·확인 대기), 실패(재현된 결함·차단), 정보(판정과 무관한 배경·일정·전제). 콜아웃 전용 색은 만들지 않는다.
-   - GFM alerts 매핑: `[!NOTE]`·`[!TIP]`→정보, `[!WARNING]`·`[!IMPORTANT]`→경고, `[!CAUTION]`→실패. 성공은 GFM에 없는 고유 유형(검수 문서의 "해소됨" 기록용). 다섯째 유형(보라 자리)은 만들지 않는다 — 신호등+파랑 4색까지가 만국 공통 관례이고, 그 너머는 생태계도 합의가 없다.
-   - 아껴 쓴다 — 연속으로 쌓지 않고, 훑는 독자가 멈춰야 할 내용에만. 콜아웃이 많아지면 전부 본문이 된 것이다.
-5. 칩: 두 용도. 상태 칩(pass/fail 등)은 의미 색 글자 + 같은 색 1px 테두리의 알약 — 색 글자만으로도 정보는 같지만, 지라 등 협업 도구의 상태 표기 관례와 맞춘다. 분류 칩(태그·플랫폼·환경·버전)은 경계선 테두리 + 보조 텍스트 색 글자로, 의미 색을 쓰지 않아 상태와 혼동되지 않는다. 대응하는 표준 HTML 요소가 없어 위 원칙 (2)의 예외다. 좁은 화면에서 여러 줄로 감길 때 위아래가 붙지 않도록 세로 여백 2px을 둔다.
-6. 보조 텍스트: 문서 메타(날짜·상태 줄), 부연, 각주는 보조 텍스트 색(#8E8E93)으로 한 층 물린다. 위치가 정해진 것(메타 줄)은 렌더러가 입히고, 본문 중간의 부연은 `<small>`로 쓴다 — HTML 표준에서 부가 설명을 뜻하는 요소라 위 원칙 (2)에 맞는다.
-7. 타일 그리드(요약 숫자): dl(라벨-값 쌍의 표준 요소)로 매핑하고, 인용 배경 + 인용 테두리의 상자에 담는다. 상자 없는 인라인 숫자열도 검토했으나 가시성이 낮아 기각.
-8. 리스트: ol은 decimal→lower-alpha→lower-roman, ul은 disc→circle→square. 중첩 들여쓰기는 16px — 마커+간격이 차지하는 1em과 같은 안전 하한이라, 구조는 보이면서 본문 폭을 가장 덜 먹는다. 더 좁히면 마커가 상위 열을 침범한다. 최대 3단 — 4단이 필요해 보이면 리스트가 아니라 구조의 문제이므로, 상위 항목을 소제목으로 승격하거나 표로 재구성한다.
-9. 완료 표시: GFM 체크박스(`- [x]`)의 네이티브 위젯은 쓰지 않는다 — OS가 그리는 위젯이라 문서 활자와 겉돈다. 완료 항목은 GFM 취소선(`~~ ~~`, del 매핑)에 보조 텍스트 색을 물려 표기하고, 미완료는 맨 항목으로 둔다.
-10. 카드 그리드: 독립된 콘텐츠 단위를 나란히 보여줄 때. article 매핑, 경계선 테두리 상자. 열 정렬이 의미 있는 데이터는 카드가 아니라 표로 쓴다.
-11. 진행 바: progress 표준 요소를 쓰되, 네이티브 위젯 모양은 appearance: none과 벤더 의사요소(::-webkit-progress-value, ::-moz-progress-bar)로 벗기고 시스템 토큰(트랙은 인용 배경, 채움은 소프트 톤 Blue #2689FF, 모서리 5px)을 입힌다 — 벤더 의사요소는 표준이 아니지만 전 브라우저가 지원하고, 표준 요소를 유지하면서 모양을 통제하는 유일한 길이다. 항상 숫자를 병기한다(예: 42/86, 49%) — 바만으로는 값을 읽을 수 없다. 바와 숫자는 flex 한 줄로 묶는다 — 좁은 화면에서 숫자가 감기지 않고 바가 대신 줄어든다. 바는 차트와 같이 본문 폭을 꽉 채운다 — 막대가 길수록 같은 비율 차이가 더 잘 보이고, 차트와 시각 문법이 통일된다.
-12. 라벨: 키·버튼·메뉴처럼 UI에 보이는 글자를 본문에서 지칭할 때 kbd로 쓴다. kbd의 표준 의미는 "사용자 입력(키보드)"인데 이 시스템에서는 UI 라벨 전반으로 넓혀 정의한다 — 화면의 [알림 켜기] 버튼도 키캡과 같은 "누르는 것의 이름"이라서다. 표기는 "레이블"이 아니라 "라벨"로 쓴다.
-13. 제목 앵커(하이브리드): 표준 경로는 제목 옆의 진짜 링크(호버 시 나타나는 아이콘 `<a href="#id">`)가 담당한다 — 키보드 초점, 스크린리더, 우클릭 복사가 여기서 성립한다. 큰 클릭 목표는 제목 자체가 담당한다 — 클릭/탭하면 그 절로 이동(JS 향상, cursor: pointer). 제목 텍스트를 링크로 감싸지 않는 이유: 사파리 리더 모드가 제목을 링크로 렌더링해 지저분해진다 — 별도 아이콘은 리더 모드에서 걷혀 제목이 깨끗하게 남는다(애초에 아이콘을 둔 이유). 아이콘은 항상 DOM에 두고 opacity로만 나타난다(넣었다 빼면 밑줄이 흔들림), 방문 색을 물려받지 않는다(도구이지 콘텐츠 링크가 아님). 아이콘을 누르면 이동과 함께 그 절의 주소가 클립보드에 들어가고, 1.5초 동안 원 안의 체크로 바뀌어 복사됐음을 알린다 — 색은 아이콘 그대로 두고 모양만 바꾼다. 아이콘은 어떤 상태에서도 보조 텍스트 색 하나이고(방문·호버·초점 모두), 누를 수 있다는 표시는 마우스가 있는 기기에서 제목 글자의 밑줄이 한다 — 스크린리더에는 같은 사실을 status 영역으로 읽어 준다. 제목을 누르면 이동과 함께 그 제목의 아이콘이 계속 보여서, 호버가 없는 모바일에서도 두 번째 탭으로 같은 복사를 한다 — 호버 규칙이 아니라 누른 제목에 붙이는 표시라 첫 탭이 호버로 먹히지 않는다.
-14. 형광펜: mark 요소. 배경은 systemYellow 원색 #FFCC00(라이트/다크 공용) + 검정 글자. 형광펜은 강조를 색상이 아니라 명도로 전달해서 색각 이상에도 온전히 보인다 — 실물 형광펜이 노란 이유다. 기각: 파스텔 노랑 #FFE373 — 흰 배경과 명도차 1.24:1로 색각과 무관하게 모두에게 희미했다. 원색 재사용이라 파생값도 하나 줄었다.
-15. 다이어그램: 칸, 선, 글자의 위치를 SVG에 직접 적는다. 한눈에 보는 그림이라 칸의 줄과 열이 맞는 것이 가장 중요하다. 기각: mermaid — 위치와 너비를 자동으로 정해서, 한 줄이어야 할 흐름이 꺾이고, 되돌아가는 선이 휘고 엇갈리며, 칸 너비가 글자 길이마다 달라진다. 그려 주는 도구를 만드는 안도 기각 — 선이 서로 비켜 가게 하는 일은 mermaid를 다시 만드는 일에 가깝다.
-   - 마크업: `<figure class="diagram">` 안에 `svg`를 넣는다. `role="img"`와, 흐름을 글로 옮긴 `aria-label`을 단다. 색과 글꼴은 `elements/design.css`가 입히므로 SVG에 적지 않는다 — 페이지 안에 있어 라이트와 다크가 한 벌이다. 실물은 `elements/examples/diagram.html`이다.
-   - 크기: 실제 크기로 그린다. `width`, `height`와 `viewBox`를 같은 값으로 적고 늘이거나 줄이지 않는다. 폭은 660px(본문 700px에서 좌우 패딩을 뺀 값)을 넘지 않는다. 넘치면 글자를 줄이지 않고 칸의 너비, 간격, 설명을 줄이거나 줄을 나눈다. 화면이 더 좁으면 표처럼 옆으로 스크롤한다.
-   - 칸: 같은 역할의 칸은 한 그림 안에서 너비와 높이가 같다. 본 흐름은 한 가로줄이나 한 세로줄에 같은 간격으로 놓고, 쌓은 칸은 양 끝을 맞춘다. 모서리 5, 선 굵기 1. 단계(`step`)는 배경색 바탕에 경계선 색, 입력과 참고 자료(`reference`)는 인용 배경 바탕에 인용 테두리 색이다.
-   - 칸의 글자: 가운데. 이름(`name`)은 12px 굵게, 그 아래 설명은 11px 보조 텍스트 색.
-   - 선: 가로와 세로로만 긋고 직각으로 꺾는다. 칸의 테두리에서 시작해 칸의 테두리에서 끝난다. 실선(`flow`)은 본 흐름, 점선(`side-flow`)은 되돌아가는 흐름, 예외, 참고 자료다. 보조 텍스트 색, 굵기 1.2.
-   - 되돌아가는 선: 칸 사이로 지나가지 않고 칸 바깥으로 돌아간다. 여러 개면 한쪽에 몰지 않고 위아래나 좌우로 나누고, 나란한 선은 16px 넘게 띄운다.
-   - 갈라지는 선: 다음 칸들을 한 줄에 맞춰 쌓고, 선마다 조건을 적는다.
-   - 선 위의 글자(`line-text`): 선 한가운데에 얹는다. 바탕색 테두리가 뒤의 선을 가려 끊어 보인다. 글자 양옆으로 선이 보일 만큼 칸 사이를 벌린다. 글자는 뒤의 선보다 나중에 적는다.
-   - 묶음(`group`): 경계선 색 점선 테두리, 이름(`group-name`)은 테두리 위 왼쪽.
-   - 확인: 그린 뒤 `swift elements/CheckDiagram.swift <파일>`로 겹친 글자를 찾아 고치고, 라이트와 다크를 눈으로 본다. 정렬과 선의 길은 도구가 보지 않는다.
-16. 차트: 진행 바를 모은 것이 이 시스템의 차트다. 한 행이 "라벨 + 막대 + 숫자"이고 막대 길이는 최댓값 기준 비율. 마크업은 dl(dt 라벨, dd 막대, dd 값)이고, 라벨 길이가 달라도 막대 시작점이 맞도록 grid로 열을 정렬한다. 표는 쓰지 않는다 — 격자선이 막대 길이 비교를 방해한다. 제목은 위에 굵은 글자 + 단위는 보조 텍스트로. 여러 시리즈는 채움색을 소프트 톤 7의 배정 순서(색 절 5)로 바꿔 구분하고 범례를 병기한다. 시간 추세선·파이처럼 막대로 표현되지 않는 그림은 범위 밖 — 필요해지면 그때 논의한다. 손으로 그리는 SVG 막대는 기각 — 같은 정보를 표준 요소의 합성으로 전달할 수 있다.
-17. 구분선: `---`의 hr 매핑. 1px 경계선 색, 위아래 여백 2em. 정보와 정보 사이에 경계가 꼭 필요할 때만 쓴다 — 긴 글에서 맥락이 바뀌는 자리가 그렇다. 리스트 항목 사이에는 쓰지 않는다 — 항목이 이미 정보를 하나씩 나눈다. 제목에는 선을 긋지 않는다 — 절은 위 여백으로 나뉜다. 선이 여러 곳에 있으면 구분선이 주는 신호가 약해진다.
-18. 이미지: `![설명](경로)`의 img 매핑. 본문 폭을 넘지 않게 줄이고(max-width 100%) 비율은 유지한다(height auto) — 휴대폰에서 큰 이미지가 페이지를 옆으로 밀지 않게 하기 위해서다. 문단 속 사진은 높이 480px까지 줄이고 가운데에 둔다 — 세로 사진이 한 화면을 다 차지하지 않게. 줄어든 만큼 좌우에 여백이 생긴다. 대체 텍스트(`[설명]`)는 비우지 않는다 — 스크린리더와, 이미지를 못 불러온 화면이 이것만 읽는다. 캡션은 마크다운 문법에 없어 들이지 않는다.
-19. 타임라인: 순서 리스트(ol)와 time 요소로, 시점이나 기간을 순서대로 가로로 늘어놓는다. 항목 수만큼 본문 폭을 똑같이 나누고 칸 왼쪽 끝에 소프트 톤 Blue 점을 찍는다 — Progress Bar·Chart의 기본 채움색과 같은 파랑이고, 링크 파랑은 점을 눌러지는 것처럼 보이게 해서 쓰지 않는다. 점 아래에 굵게 날짜(연도, 연도.달, 날짜)를, 그 아래에 짧은 내용을 쓴다. 선은 첫 점에서 마지막 점까지만 긋는다 — 양 끝이 닫혀 있어야 첫 점이 시작, 마지막 점이 끝으로 읽힌다. 진행 중이라는 뜻은 글이 진다(2023.08–현재). 간격은 같고 비율이 아니다 — 칸 순서가 곧 시간 순서로 읽히므로 겹치는 기간은 한 줄에 넣지 않는다. 날짜는 한 줄, 내용은 두 줄에 들어가는 만큼만 놓고, 넘치면 회사나 시기로 끊어 줄을 나눈다. 좁은 화면에서는 두 칸씩 접는다.
+- Two principles for every element:
+  - Show what Markdown syntax has with its standard HTML mapping
+  - Show what Markdown lacks but you need with a standard HTML element of the same meaning. Prefer a standard element to a made-up class, because a standard element keeps its meaning in other Markdown viewers
 
-## 용어
+### List
 
-요소 이름은 문서에서 영어로 쓴다. 한글 대응은 여기에만 둔다 — 별도 대비 표를 문서마다 두면 사본이 늘어 원본과 어긋난다.
+- Ordered lists go decimal → lower-alpha → lower-roman. Unordered lists go disc → circle → square
+- Nested lists indent 16px. That is the 1em that a marker and its gap take, so it is the safe lower limit: the structure shows and the text loses the least width. Any narrower and the markers run into the level above
+- Use at most three levels. When a fourth level seems needed, the problem is the structure, not the list: make the top items headings, or rebuild it as a table
 
-요소는 하는 일에 따라 세 묶음으로 나눈다.
+### Checklist
 
-- Text 글: List 리스트 · Checklist 체크리스트 · Code 코드 · Blockquote 인용문 · Callout 콜아웃 · Muted 보조 텍스트 · Footnote 각주 · Label 라벨 · Highlight 형광펜 · Divider 구분선
-- Information 정보: Table 표 · Chip 칩 · Tile Grid 타일 그리드 · Card Grid 카드 그리드 · Progress Bar 진행 바 · Chart 차트 · Timeline 타임라인 · Diagram 다이어그램 · Image 이미지
-- Navigation 탐색: Details 접기 · Floating TOC 상시 목차 · Sidebar 사이드바 · Heading Anchor 제목 앵커
+- Do not use the native widget of a GFM checkbox (`- [x]`). The OS draws it, so it does not match the type of the document
+- Mark a done item with GFM strikethrough (`~~ ~~`, mapped to `del`) in the muted color. Leave an open item plain
 
-묶음 밖: Colors 색 (Base 바탕 / Grays 회색 / Primaries 원색 / Color Cycle 순환색) — 모든 요소가 쓰는 바탕이다.
+### Code
 
-Briefing에서만 쓰는 이름은 아래에 따로 둔다. 기본 층에는 없는 것이라 블로그, 위키, GitHub에서는 쓸 자리가 없다.
+- Inline code has a background color only. A block has a background color and a 1px border
 
-Briefing 브리핑 · Deck 덱 · Slide 슬라이드 · Eyebrow 장 머리 줄 · Deck Bar 아래 띠 · Segment 칸 · Page Number 쪽수
+### Blockquote
 
-## 매체
+- A background color and a 4px line on the left
+- Three uses are allowed: quoting a source (its real meaning), a callout, and the meta block at the top of a document (facts from other documents, such as the source spec or the code it is based on)
+- Do not use a pull quote to stress your own sentence. It breaks the meaning of blockquote, "content from another source". Stress belongs to `strong`, Highlight and Callout
 
-같은 규칙을 싣는 매체는 넷이다 — 블로그, 아티팩트, 위키, PDF. 위의 절은 넷 모두에 걸리고, 매체마다 달라지는 것만 아래에 둔다. GitHub은 이 규칙으로 만드는 매체가 아니라 저장소의 마크다운 원문을 사람들이 읽는 자리라서 따로 둔다. 이 문서를 옮겨 적은 사본은 없다.
+### Callout
 
-### 블로그에서 다른 것
+- The same shape as a blockquote, with only the left line in a meaning color. Do not make a new shape: keep it a kind of blockquote and mark it up as `blockquote`. The `>` of `> [!WARNING]` (GFM alerts) maps to blockquote in Markdown, so this follows the first principle
+- Rejected: rendering it as a `div`, as GitHub does. The Markdown mapping comes before strict HTML meaning
+- Its content may be your own sentences without breaking the ban on pull quotes, because the `[!TYPE]` marker declares the meaning in a dialect structure
+- Colors: the background and text are as in a blockquote, and only the 4px left line takes a meaning color. Success: resolved or confirmed. Warning: needs care or waits for a check. Fail: a reproduced defect or a blocker. Info: background, schedule or assumptions that do not affect a verdict. Do not make colors only for callouts
+- GFM alerts mapping: `[!NOTE]` and `[!TIP]` → Info, `[!WARNING]` and `[!IMPORTANT]` → Warning, `[!CAUTION]` → Fail. Success is a type that GFM does not have, for recording "resolved" in QA documents
+- Do not make a fifth type (the place of purple). Traffic lights plus blue, four colors, is the common practice everywhere, and beyond that the ecosystem has no agreement
+- Use callouts sparingly. Do not stack them, and use them only for content where a reader who skims must stop. When callouts multiply, they have all become body text
 
-1. 폰트는 IBM이 직접 나눠 배포한 woff2를 호스팅한다 — CDN은 외부 의존이라 기각. 서브셋을 직접 만들지 않는 이유는 IBM Plex의 Reserved Font Name "Plex"다 — 고친 파일은 그 이름으로 다시 배포할 수 없다 (`elements/fonts/fonts.css` 머리의 재생성 방법 참고).
-2. 테마는 시스템 설정만 따른다. 토글을 두지 않는 이유: 상태 저장이 필요해지고, 그 상태는 이 사이트가 가질 유일한 상태가 된다.
-3. 머리(사이트 메뉴와 그 아래 선)는 스크롤해도 화면 위에 붙어 있다. 링크로 이동한 제목이 머리 밑에 가려지지 않게 `scroll-padding-top`으로 머리 아래에 세우고, Floating TOC는 같은 값을 현재 절을 판단하는 선으로 쓴다.
-4. 인쇄해도 화면과 같은 인상으로 찍는다 — 인쇄까지 하는 독자는 그만큼 관심이 있는 사람이라, 종이에서도 온전히 읽히게 한다.
-   - 바탕색을 화면 그대로 찍는다. 브라우저는 기본으로 바탕색을 빼고 찍는다.
-   - 메뉴, 꼬리말, 이전·다음 글 링크, 제목 앵커는 뺀다 — 눌러야 쓰는 것이라 종이에서는 쓸모가 없다.
-   - 카드, 표, 콜아웃, 코드 블록, 다이어그램은 쪽 사이에서 자르지 않고, 제목은 다음 내용과 같은 쪽에 둔다. 한 쪽보다 긴 것은 잘린다.
-   - 긴 코드 줄은 줄을 바꿔 모두 찍는다 — 종이에서는 옆으로 스크롤할 수 없다.
-   - 외부 링크 옆에 주소를 적는다. 주소가 이미 글자로 보이는 링크에도 적는다 — CSS는 글자와 주소를 비교하지 못한다.
+### Muted
 
-### 아티팩트에서 다른 것
+- Document meta (the date and status line), side notes and footnotes step back one level in the muted color (#8E8E93)
+- The renderer adds it to fixed places such as the meta line. For a side note in the middle of the text, use `<small>`: the HTML standard uses it for side comments, so it fits the second principle
 
-아티팩트 쪽만 다른 것 셋: 폰트는 Google Fonts에서 로드하고(아티팩트 CSP가 허용하는 유일한 폰트 호스트), 테마는 시스템 설정 외에 뷰어의 수동 토글(data-theme)도 지원해야 하며, 넓은 화면(1200px 이상)에서는 본문 오른쪽에 h2·h3 플로팅 목차를 상시 노출한다(JS 생성). 본문 안에는 목차를 두지 않는다 — 이중 목차가 미관을 해쳐서, 좁은 화면·JS 없음에서는 목차 없이 스크롤한다.
+### Label
 
-#### Briefing에서 다른 것
+- Use `kbd` when the text names something seen in the UI, such as a key, a button or a menu
+- The standard meaning of `kbd` is "user input from a keyboard". This system widens it to every UI label, because a [알림 켜기] button on screen is, like a key cap, "the name of a thing you press"
+- In Korean, write "라벨", not "레이블"
 
-한 장이 한 화면인 발표용 형태. 아티팩트로 발행하므로 위 셋이 그대로 걸린다. 기본 층을 고쳐 쓰는 것이 아니라 그 위에 얹는 층이라, 색과 서체는 물론 표·칩·타일 그리드·콜아웃·인용문·코드도 하나도 새로 들이지 않는다 — 크기만 화면 폭에 따라 변한다.
+### Highlight
 
-더하는 것.
+- The `mark` element. The background is systemYellow #FFCC00 (both themes), with black text
+- A highlighter carries stress through lightness, not hue, so it shows fully for color vision differences too. That is why real highlighters are yellow
+- Rejected: pastel yellow #FFE373. Its lightness contrast with white was 1.24:1, faint for everyone whatever their color vision. Reusing the system color also leaves one less derived value
 
-1. 새로 정의하는 요소는 넷이다. Deck은 슬라이드를 담는 가로 스크롤러, Slide는 한 장, Eyebrow는 장 머리에 붙는 위치 표시 줄, Deck Bar는 화면 아래 고정된 띠다. 띠는 장 수만큼 나뉜 Segment 목록과 쪽수를 담고, Segment 하나하나가 그 장으로 가는 링크다. 마크업은 순서 리스트이고 현재 칸에 `aria-current`를 건다 — 장의 목록에 현재 것이 표시된 구조라 뜻이 맞는다.
-2. 2열 비교 상자는 새 요소가 아니라 카드 그리드를 2열로 고정한 것이다. 따로 이름을 붙이지 않는다.
-3. 띠는 화면에 고정한다. 쪽수를 장마다 absolute로 붙이면 슬라이드와 같이 가로로 흘러가서 넘길 때마다 날아다닌다.
-4. 현재 칸의 색은 링크 토큰이다. 칸이 실제로 링크라서 새 색을 들일 이유가 없다. 순환색은 쓰지 않는다 — 그건 차트에서 여러 시리즈를 구분하는 용도이고 현재 칸은 시리즈가 아니다.
-5. 좁은 화면(640px 아래)에서는 칸을 숨기고 현재 장 이름과 쪽수만 남긴다. 장이 열 개를 넘으면 칸 하나가 글자도 못 담을 폭이 된다.
-6. 인쇄하면 가로 배치를 풀어 한 장씩 끊고 띠를 뺀다.
+### Divider
 
-기본 규칙에서 벗어나는 것은 둘뿐이다. 나머지는 전부 그대로 걸린다.
+- `---` mapped to `hr`. 1px in the border color, with 2em of space above and below
+- Use it only where a boundary between pieces of information is really needed, such as a change of context in a long text
+- Do not use it between list items: the items already split the information
+- Do not draw a line under a heading: sections are split by the space above them
+- Lines in many places weaken the signal that a divider gives
 
-1. 레이아웃 1의 본문 700px을 깬다. 슬라이드는 화면 폭을 다 쓰고 안쪽 상자만 980px로 잡되, 문단에 65ch를 걸어 한 줄이 눈으로 따라가기 좋은 폭이라는 원래 목적은 유지한다.
-2. 레이아웃 2의 히어로 금지에 표지 장은 걸리지 않는다. 한 장이 한 화면인 매체에서 첫 장이 하는 일이고, 담는 정보가 h1과 메타 줄을 넘지 않는다. 그림이나 그라데이션을 얹으면 그때부터 히어로다.
+### Table
 
-JS는 띠를 만들고, 현재 장을 따라가고, 키와 휠로 넘기는 것까지만 한다. 띠를 HTML에 직접 쓰지 않는 이유는 장 이름이 슬라이드와 띠 두 곳에 적히면 원본이 둘이 되기 때문이다 — 슬라이드에서 읽어 만들면 원본은 하나다. CSS만으로는 안 된다: 스크롤 연동 애니메이션은 비율만 주고, `:target`은 눌러서 이동할 때만 반응해 스와이프를 놓친다. JS가 없으면 띠가 없고, 장 머리의 위치 표시 줄과 손으로 미는 가로 스크롤로 문서는 온전히 읽힌다.
+- 1px cell borders (`--border`), the header row in the quote background color, cell padding of 8–12px, and 5px outer corners
+- Center a merged cell (colspan). Against one side of the columns it spans, it reads as the value of that column
 
-한 장에 얼마나 담을지는 정하지 않는다. 넘치면 슬라이드 안에서 세로로 스크롤되는 것까지가 이 문서의 몫이고, 분량은 그 브리핑을 만드는 자리에서 판단한다.
+### Chip
 
-### 위키에서 다른 것
+- A state chip (pass, fail and the like) is a pill with text in a meaning color and a 1px border in the same color. Colored text alone carries the same information, but the pill matches how team tools such as Jira show states
+- A category chip (tag, platform, environment, version) has a border in the border color and text in the muted color. It uses no meaning color, so it is not mistaken for a state
+- No standard HTML element matches it, so it is an exception to the second principle
+- Give it 2px of vertical margin, so that chips that wrap onto several lines on a narrow screen do not touch
 
-위키 페이지는 3열이다. 본문은 레이아웃 1 그대로 700px 가운데에 두고, 왼쪽 여백에 위키 전체 페이지 목록인 Sidebar를, 오른쪽 여백에 그 페이지의 Floating TOC를 둔다. 왼쪽에 사이트 전체, 오른쪽에 이 페이지를 두는 배치는 문서 사이트 대부분이 써서 설명 없이 읽힌다. 위키 층은 `wiki/`다.
+### Tile Grid
 
-1. Sidebar는 빌드할 때 폴더 구조에서 정적 HTML로 만든다. 마크업은 nav 안의 details이고, 그 안에 summary와 중첩 ul을 둔다. 페이지는 링크, 폴더는 링크가 아닌 이름(span)이고, 지금 보는 페이지의 링크에 `aria-current="page"`를 건다. JS가 없다.
-2. 모양은 Floating TOC와 같다. 글자는 보조 텍스트, 왼쪽 선은 경계선, 지금 보는 페이지는 본문 글자색에 링크 파랑 선이다. 새 색이 없다. 단계는 글자의 왼쪽 여백으로만 나타내고 선은 한 줄로 잇는다. 폴더는 3단까지 — 리스트(문서 요소 8)와 같은 기준이다.
-3. 두 열은 본문 바깥 22px에서 210px씩이라, 세 열이 다 들어가는 폭은 1164px이다. 기준은 Floating TOC와 같은 1200px로 두어 두 열이 함께 나타나고 함께 빠진다.
-4. 1200px 아래에서는 목차가 사라지고 Sidebar는 본문 아래로 내려간다. 목차는 스크롤로 대신할 수 있지만, Sidebar가 없으면 다른 페이지로 갈 길이 본문 링크뿐이다. 위로 올리지 않는 이유는 페이지가 늘수록 매번 목록을 지나야 본문이 나오기 때문이다.
-5. 본문 아래의 Sidebar는 닫힌 Details(접기)로 둔다. 넓은 화면에서는 제목 줄(summary)을 숨기고 닫힌 채로도 목록을 펼쳐 보인다. 닫힌 details를 CSS만으로 펼치는 `::details-content`를 지원하지 않는 브라우저에서는 넓은 화면에서도 닫힌 Details로 남되, 제목 줄을 눌러 펼칠 수 있다. 폭만으로 정하므로 JS가 필요 없다.
+- Summary numbers. Map them to `dl`, the standard element for label and value pairs, in a box with the quote background and the quote border
+- Rejected: a line of numbers in the text with no box. It was hard to see
 
-### PDF에서 다른 것
+### Card Grid
 
-HTML 한 벌로 쓰고 macOS WebKit으로 뽑는 A4 문서다. PDF 층은 `pdf/`다 — `pdf.css`가 크기와 간격, `pdf.js`가 쪽 나눔, `ExportPDF.swift`가 뽑기, `CheckPDF.swift`가 검사를 맡는다.
+- Independent units of content side by side. Map them to `article`, in a box with a border in the border color
+- Data where column alignment matters goes in a table, not in cards
 
-#### 모양
+### Progress Bar
 
-1. 폰트는 애플 기본 글꼴이다. 영문은 시스템 글꼴, 한글은 Apple SD Gothic Neo, 코드는 시스템 고정폭 글꼴. PDF는 개발자 이름으로 내는 문서라서, 글꼴 같은 비언어적 요소에서도 사람이 만든 문서로 읽히게 한다.
-2. 크기와 간격은 모든 PDF에서 같다. 문서의 css로 바꾸지 않는다 — 문서마다 조금씩 줄이면 같은 사람이 만든 문서로 보이지 않는다.
-   - 쪽 여백: 위 12mm, 좌우 12.4mm, 아래 14mm. 아래 여백 오른쪽에 쪽 번호를 찍는다
-   - 제목: h1 28px, h2 24px, h3 17px
-   - 본문과 목록: 글자 14px, 줄 간격 22px
-   - 표: 글자 12px, 줄 간격 18px, 칸 여백 6px
-   - 보조 텍스트, 각주, 타임라인: 글자 11px, 줄 간격 17px
-3. 시스템이 다크 테마여도 밝은 색과 밝은 다이어그램으로 찍는다.
+- Use the standard `progress` element. Strip the native widget look with `appearance: none` and the vendor pseudo-elements (`::-webkit-progress-value`, `::-moz-progress-bar`), and paint it with system tokens: the track in the quote background, the fill in soft tone Blue #2689FF, corners of 5px. The vendor pseudo-elements are not standard, but every browser supports them, and they are the only way to control the look while keeping the standard element
+- Always show the number next to it, for example 42/86 or 49%. The bar alone cannot tell the value
+- Put the bar and the number in one flex line. On a narrow screen the number does not wrap, and the bar gets shorter instead
+- The bar fills the body width, as a chart does. The longer the bar, the easier the same difference in ratio is to see, and it shares the visual grammar of charts
 
-#### 다이어그램
+### Chart
 
-문서 요소 15를 그대로 따르고, 폭만 종이에 맞춘다.
+- A chart in this system is a set of progress bars. Each row is "label + bar + number", and the bar length is the ratio to the largest value
+- Mark it up as `dl` (`dt` label, `dd` bar, `dd` value), and line up the columns with grid so that the bars start at the same place whatever the label length
+- Do not use a table: grid lines get in the way of comparing bar lengths
+- Put the title above in bold, with the unit in muted text
+- Several series change the fill color in the order of the category colors, with a legend
+- Trend lines, pies and other pictures that are not bars are outside the scope. Discuss them when they are needed
+- Rejected: bars drawn by hand in SVG. Standard elements put together carry the same information
 
-- 폭은 세로 쪽에서 699px, 가로 쪽에서 1028px를 넘지 않는다. 두 단이면 단의 폭을 넘지 않는다
-- 화면으로도 보는 문서면 660px을 넘지 않는다
+### Timeline
 
-#### 쪽 나눔
+- Points or periods in order, laid out across, as an ordered list (`ol`) with `time` elements
+- Split the body width equally by the number of items, and put a dot in soft tone Blue at the left end of each cell. It is the same blue as the default fill of Progress Bar and Chart. Do not use the link blue: it makes the dot look like something to press
+- Under the dot, write the date in bold (year, year.month, or a full date), and under that a short text
+- Draw the line only from the first dot to the last. Both ends must be closed, so that the first dot reads as the start and the last as the end. Say that something is still going in words (2023.08–현재)
+- The spacing is equal, not to scale. The order of cells reads as the order of time, so do not put overlapping periods in one line
+- Keep the date to one line and the text to what fits in two lines. When it overflows, split the line at a company or a period
+- On a narrow screen, fold the cells two to a row
 
-꼭지는 본문 바로 아래의 `section` 하나다. 꼭지의 첫 줄만 앞쪽에 남거나 마지막 한두 줄만 다음 쪽에 떨어지지 않게 하는 것이 아래 순서의 목적이다.
+### Diagram
 
-1. 한 쪽에 들어가는 꼭지는 자르지 않는다. 남은 자리에 들어가지 않으면 꼭지 전체를 다음 쪽으로 넘긴다.
-2. 꼭지가 한 쪽을 조금 넘으면 그 꼭지의 간격만 1px씩 줄이고, 들어가는 순간 멈춘다. 2px까지만 줄인다 — 그보다 줄이면 글이 붙어 보인다. 본문은 줄 간격을, 표는 줄 간격과 칸 위아래 여백을 함께 줄인다. 글자 크기, 자간, 배율, 쪽 여백은 줄이지 않는다.
-3. 그래도 들어가지 않으면 기본 간격으로 되돌리고, 맨 뒤의 표나 문단부터 하나씩 통째로 다음 쪽으로 넘긴다. 목록은 맨 위 항목 하나를 문단 하나로 본다. 제목과, 표나 목록 위의 굵은 이름 한 줄은 바로 아래 내용과 함께 넘긴다. 기각: 제목으로 묶인 큰 덩어리부터 넘기기 — 앞쪽이 거의 비는 일이 생긴다.
-4. 표는 쪽마다 닫는다. 한 쪽보다 긴 표만 있던 자리에서 줄과 줄 사이로 나누고, 다음 쪽에서 머리글 줄을 다시 쓴다. 마지막 쪽에 한두 줄만 남으면 표 전체의 간격을 2번처럼 줄여 앞쪽에 넣어 본다.
-5. 두 단은 왼쪽 단을 다 채운 뒤 오른쪽 단으로 넘어간다. 오른쪽 단이 비어도 왼쪽 단의 내용을 옮기지 않는다. 이어지는 표는 HTML에서 하나로 쓴다 — 단에서 끊기는 자리는 도구가 나눠 닫는다.
-6. 꼭지가 길어 쪽 수가 늘면 먼저 내용을 본다. 반복된 뜻, 지나친 여백, 요소 크기, 대표 사례 고르기 순으로 줄이고, 쪽 수를 바꿀지는 개발자가 정한다.
+- Write the positions of boxes, lines and text directly in SVG. A diagram is seen at a glance, so boxes that line up in rows and columns matter most
+- Rejected: mermaid. It places and sizes things itself, so a flow that should be one line bends, lines that go back curve and cross, and the box width changes with each text length
+- Rejected: building a tool that draws for you. Making lines go around each other is close to building mermaid again
+- Markup: put an `svg` inside `<figure class="diagram">`. Add `role="img"` and an `aria-label` that puts the flow into words. `elements/design.css` adds the colors and fonts, so do not write them in the SVG: the SVG is inside the page, so one copy serves light and dark. The live example is `elements/examples/diagram.html`
+- Size: draw at real size. Give `width`, `height` and `viewBox` the same values, and do not stretch or shrink it. The width is at most 660px, the 700px body minus the left and right padding. When it overflows, do not make the text smaller: reduce the box width, the spacing or the descriptions, or split the line. On a narrower screen it scrolls sideways like a table
+- Boxes: boxes with the same role have the same width and height in one diagram. Place the main flow on one row or one column with equal gaps, and line up both ends of stacked boxes. Corner 5, line width 1. A step (`step`) has the background color with the border color, and an input or a reference (`reference`) has the quote background with the quote border color
+- Text in a box: centered. The name (`name`) is 12px bold, with a description under it in 11px muted text
+- Lines: draw only across and down, and turn at right angles. Start and end at a box border. A solid line (`flow`) is the main flow. A dashed line (`side-flow`) is a flow that goes back, an exception, or a reference. Muted color, width 1.2
+- Lines that go back: do not pass between boxes; go around outside them. When there are several, do not put them all on one side; split them above and below or left and right, and keep parallel lines more than 16px apart
+- Branching lines: stack the next boxes lined up in one row, and write the condition on each line
+- Text on a line (`line-text`): set it on the middle of the line. A border in the background color hides the line behind it, so the line looks cut. Space the boxes wide enough that the line shows on both sides of the text. Write the text after the line behind it
+- Groups (`group`): a dashed border in the border color, with the name (`group-name`) at the top left on the border
+- Check: after drawing, run `swift elements/CheckDiagram.swift <file>` to find overlapping text and fix it, then look at light and dark with your own eyes. The tool does not check alignment or the paths of lines
 
-#### 각주
+### Image
 
-1. 번호가 있는 본문과 같은 쪽 맨 아래에 한 열로 둔다. 본문에 바로 이어 붙이지 않는다. 세로 쪽은 왼쪽, 가로 쪽은 본문이 한 단이어도 오른쪽 단 자리다.
-2. 번호는 쪽마다 1번부터 나오는 순서로 매긴다. HTML의 번호는 도구가 쪽을 나눈 뒤 다시 매긴다.
-3. 본문으로 돌아가는 링크(↩)는 넣지 않는다.
+- `![description](path)` mapped to `img`. Shrink it to the body width (`max-width: 100%`) and keep its ratio (`height: auto`), so that a large image does not push the page sideways on a phone
+- A photo inside a paragraph shrinks to at most 480px high and sits in the center, so that a tall photo does not take a whole screen. Space opens on both sides as it shrinks
+- Do not leave the alt text (`[description]`) empty. Screen readers, and screens that cannot load the image, read only this
+- No caption: Markdown syntax has none
 
-#### 뽑기와 검사
+### Heading Anchor
+
+- Hybrid. The standard path is a real link next to the heading, an icon `<a href="#id">` that shows on hover: keyboard focus, screen readers and right-click copy work through it
+- The heading itself is the large click target: click or tap it to go to its section (a JavaScript enhancement, `cursor: pointer`)
+- Do not wrap the heading text in a link: Safari Reader would render the heading as a link and look messy. A separate icon is dropped in Reader, so the heading stays clean. That is why the icon exists
+- The icon is always in the DOM and shows only by opacity: adding and removing it shakes the underline. It does not take the visited color: it is a tool, not a content link
+- Pressing the icon goes to the section and puts its address on the clipboard, then the icon turns into a check in a circle for 1.5 seconds to show that it was copied. The color stays the same; only the shape changes
+- The icon is one muted color in every state: visited, hover and focus. On devices with a mouse, the underline on the heading text shows that it can be pressed. Screen readers hear the same through a status area
+- Pressing a heading goes to it and keeps its icon visible, so on a phone with no hover a second tap copies in the same way. It is a mark on the pressed heading, not a hover rule, so hover does not eat the first tap
+
+## Media
+
+- Four media carry the same rules: the blog, artifacts, the wiki and PDF. The sections above apply to all four, and this section holds only what differs by medium
+- The shared layer that makes the elements is `elements/`. What a medium adds has its own folder: `blog/`, `artifact/`, `wiki/` and `pdf/`
+- GitHub is not a medium made with these rules. It is where people read the Markdown source of a repository, so it has a section of its own
+- Do not keep a copy of this document anywhere else
+
+### Blog
+
+- Host the woff2 files that IBM splits and ships itself. Rejected: a CDN, which is an outside dependency. Do not make subsets yourself, because of the Reserved Font Name "Plex" of IBM Plex: a changed file cannot be shipped again under that name. How to make the files again is at the top of `elements/fonts/fonts.css`
+- The theme follows the system setting only. There is no switch: a switch needs saved state, and that would be the only state this site has
+- The header (the site menu and the line under it) stays at the top of the screen while you scroll. `scroll-padding-top` stops a heading reached by a link just below the header, so the header does not hide it, and the Floating TOC uses the same value as its line for the current section
+- Print gives the same look as the screen. A reader who prints is that interested, so the text must read fully on paper too
+  - Print background colors as on screen. Browsers leave them out by default
+  - Leave out the menu, the footer, the previous and next post links, and heading anchors: they are for pressing, and of no use on paper
+  - Do not split cards, tables, callouts, code blocks or diagrams across pages, and keep a heading on the same page as what follows it. Anything longer than a page is cut
+  - Wrap long code lines so that they all print: paper cannot scroll sideways
+  - Write the address next to an outside link, even next to a link whose text already shows the address: CSS cannot compare the text with the address
+
+### Artifact
+
+- Load fonts from Google Fonts. It is the only font host that the artifact CSP allows
+- The theme follows the system setting, and must also support the viewer's manual switch (`data-theme`)
+- On wide screens (1200px and wider), always show a Floating TOC of h2 and h3 to the right of the body, made by JavaScript
+- Do not put a table of contents in the body: two tables of contents spoil the look. On a narrow screen or without JavaScript, the reader scrolls with no table of contents
+
+#### Briefing
+
+- A form for presenting, where one slide is one screen. It is published as an artifact, so the Artifact rules apply as they are
+- It is a layer on top of the base layer, not a rewrite of it. It adds no new color or typeface, and no new table, chip, tile grid, callout, blockquote or code. Only the sizes change with the screen width
+- It defines four new elements. Deck is the sideways scroller that holds the slides, Slide is one slide, Eyebrow is the position line at the top of a slide, and Deck Bar is the band fixed to the bottom of the screen. The band holds a list of Segments, one for each slide, and the page number, and each Segment is a link to its slide. The markup is an ordered list with `aria-current` on the current segment: it is a list of slides with the current one marked, so the meaning fits
+- A two-column comparison box is not a new element but a Card Grid fixed to two columns. Do not give it a name of its own
+- Fix the band to the screen. Page numbers placed on each slide with an absolute position would move sideways with the slides and fly around on every turn
+- The current segment uses the link token. The segment really is a link, so there is no reason for a new color. Do not use the category colors: they tell chart series apart, and the current segment is not a series
+- On narrow screens (below 640px), hide the segments and keep only the current slide name and the page number. Past ten slides, one segment becomes too narrow for any text
+- In print, undo the sideways layout, put one slide on each page, and leave out the band
+- It breaks only two base rules. Every other rule applies as it is:
+  - It breaks the 700px body width of Layout. A slide uses the full screen width and only the inner box is 980px, but paragraphs keep 65ch, so a line stays a width the eye can follow, which was the aim of the original rule
+  - The ban on hero headers in Layout does not cover the cover slide. In a medium where one slide is one screen, that is what the first slide does, and it holds no more than the h1 and the meta line. Once a picture or a gradient goes on it, it is a hero
+- JavaScript only builds the band, follows the current slide, and turns slides with keys and the wheel. The band is not written in HTML: slide names would then be written in two places, the slide and the band, and there would be two sources. Read from the slides, there is one source. CSS alone cannot do it: scroll-driven animation gives only a ratio, and `:target` reacts only to clicks and misses swipes. Without JavaScript there is no band, and the position line at the top of each slide and scrolling sideways by hand keep the document readable
+- How much goes on one slide is not set here. When a slide overflows, it scrolls down inside the slide, and that is as far as this document goes. The amount is judged where the briefing is made
+
+### Wiki
+
+- A wiki page has three columns. The body stays 700px in the center as in Layout, the Sidebar, a list of every wiki page, goes in the left margin, and the Floating TOC of the page goes in the right margin. The whole site on the left and this page on the right is what most documentation sites do, so it reads without explanation. The wiki layer is `wiki/`
+- Build the Sidebar as static HTML from the folder structure at build time. The markup is `details` inside `nav`, with a `summary` and nested `ul` inside. Pages are links, and folders are names that are not links (`span`). The link of the page you are on has `aria-current="page"`. There is no JavaScript
+- It looks like the Floating TOC: muted text, a left line in the border color, and the page you are on in the body text color with a link blue line. There are no new colors. Levels show only by the left padding of the text, and the line stays one line. Folders go at most three levels deep, the same limit as List
+- The two side columns are 210px each, 22px outside the body, so all three columns fit at 1164px. The breakpoint is 1200px, the same as the Floating TOC, so both side columns appear and go together
+- Below 1200px the TOC goes away and the Sidebar moves under the body. Scrolling can stand in for the TOC, but without the Sidebar the only way to other pages is the links in the body. It does not move above the body because, as the pages grow, every visit would pass the list before reaching the body
+- Under the body, the Sidebar is a closed Details. On wide screens, hide the summary line and show the list even when it is closed. In browsers that do not support `::details-content`, which opens a closed details with CSS alone, it stays a closed Details on wide screens too, and a click on the summary line opens it. Width alone decides this, so no JavaScript is needed
+
+### PDF
+
+- An A4 document written as one HTML file and exported with macOS WebKit. The PDF layer is `pdf/`: `pdf.css` sets the sizes and spacing, `pdf.js` breaks the pages, `ExportPDF.swift` exports, and `CheckPDF.swift` checks
+
+#### Look
+
+- The fonts are Apple's system fonts: the system font for English, Apple SD Gothic Neo for Korean, and the system monospace font for code. A PDF goes out under the developer's name, so it must read as made by a person, even in parts that are not words, such as the fonts
+- Sizes and spacing are the same in every PDF. Do not change them with a document's CSS: when each document is a little smaller, they stop looking made by the same person
+  - Page margins: top 12mm, left and right 12.4mm, bottom 14mm. The page number goes at the right of the bottom margin
+  - Headings: h1 28px, h2 24px, h3 17px
+  - Body and lists: text 14px, line height 22px
+  - Tables: text 12px, line height 18px, cell padding 6px
+  - Muted text, footnotes, timelines: text 11px, line height 17px
+- Print light colors and light diagrams even when the system uses the dark theme
+
+#### Diagrams
+
+- Follow Diagram under Document elements as it is, and fit only the width to the paper
+- The width is at most 699px on a portrait page and 1028px on a landscape page. In two columns, it is at most the column width
+- For a document that is also read on screen, the width is at most 660px
+
+#### Page breaks
+
+A unit is one `section` directly under the body. These steps keep the first line of a unit from staying alone at the bottom of a page, and its last line or two from falling alone onto the next page.
+
+1. Do not cut a unit that fits on one page. When it does not fit in the space left, move the whole unit to the next page.
+2. When a unit is a little longer than a page, shrink the spacing of that unit only, 1px at a time, and stop as soon as it fits. Shrink at most 2px: more, and the lines look stuck together. Body text shrinks its line height, and tables shrink their line height and the top and bottom cell padding together. Do not shrink the text size, letter spacing, scale or page margins.
+3. When it still does not fit, go back to the default spacing and move whole tables or paragraphs to the next page one at a time, starting from the last. A list counts each top item as one paragraph. A heading, and a bold name line above a table or a list, moves together with what is right under it. Rejected: moving the large blocks grouped by headings first, because the earlier page can end up nearly empty.
+4. Close tables on every page. Split only a table longer than a page, between rows where it stands, and repeat the header row on the next page. When only a row or two are left on the last page, try to pull them onto the page before by shrinking the spacing of the whole table as in the second step.
+5. Two columns fill the left column first, then move on to the right column. Do not move content out of the left column even when the right column is empty. Write a table that continues as one table in HTML: the tool splits and closes it where the column breaks.
+6. When a long unit adds pages, look at the content first. Cut repeated meaning, then extra space, then element size, then choose representative cases. The developer decides whether the page count changes.
+
+#### Footnotes
+
+- Put footnotes in one column at the bottom of the same page as the numbered text. Do not attach them right after the text. On a portrait page they go on the left, and on a landscape page in the place of the right column, even when the body has one column
+- Number them in order of appearance from 1 on each page. The tool numbers them again after it breaks the pages, whatever the numbers in the HTML
+- Do not add links back to the text (↩)
+
+#### Tools
 
 ```sh
 swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
-swift pdf/CheckPDF.swift <PDF> <쪽 수> <portrait|landscape> <그림을 둘 폴더>
+swift pdf/CheckPDF.swift <PDF> <page count> <portrait|landscape> <folder for images>
 ```
 
-1. `ExportPDF.swift`는 이 저장소의 `elements/design.css`와 `pdf/pdf.css`를 읽어 입힌다. HTML은 두 파일을 부르지 않아도 되고, 쓰는 저장소는 복사본을 두지 않는다. 문서 하나에서만 쓰는 배치는 그 저장소의 css로 둔다.
-2. 간격을 줄이거나 다음 쪽으로 넘긴 자리와 쓴 design 커밋을 출력한다. 결과물을 커밋할 때 이 커밋을 함께 적는다.
-3. 내용이 빠질 수 있으면 PDF를 만들지 않고 그 자리를 알린다 — 한 쪽에 들어가지 않는 내용, 쪽 폭을 넘는 내용, `section` 밖의 내용, 본문에 번호가 없는 각주, 불러오지 못한 그림과 css.
-4. 한 PDF에 들어갈 내용은 HTML 한 벌로 만들어 한 번에 뽑는다. 따로 뽑은 PDF를 합치지 않는다 — 쪽 번호가 다시 1부터 시작한다.
-5. `CheckPDF.swift`는 쪽 수, 크기와 방향, 글자가 없는 쪽을 보고, 쪽마다 전체 그림과 오른쪽 끝 4배 확대 그림을 남긴다. 그림은 사람이 모든 쪽을 본다 — 쪽 나눔이 어색한지는 기계가 알 수 없다.
+- `ExportPDF.swift` reads `elements/design.css` and `pdf/pdf.css` from this repository and applies them. The HTML does not need to load them, and a repository that uses them keeps no copy. A layout that only one document uses stays in that repository's CSS
+- It prints where it shrank the spacing or moved content to the next page, and the design commit it used. Write that commit down when you commit the result
+- When content could go missing, it makes no PDF and reports where: content that does not fit on one page, content wider than the page, content outside a `section`, a footnote with no number in the text, and images or CSS that failed to load
+- Make everything that goes in one PDF as one HTML file and export it at once. Do not join PDFs exported separately: the page numbers start again from 1
+- `CheckPDF.swift` checks the page count, the size and orientation, and pages with no text. For each page it leaves a full image and an image of the right edge at four times the size. A person looks at every page image: a machine cannot tell whether a page break is awkward
+- Rejected: Chrome's `--print-to-pdf`. It splits Apple SD Gothic Neo text in the middle of words, so words cannot be found in the PDF
+- Rejected: WebKit's print function (`printOperation`). It turns two columns into one, and drops content that overflows with no error
 
-기각: Chrome의 `--print-to-pdf` — Apple SD Gothic Neo의 글자를 낱말 중간에서 끊어 넣어 PDF에서 낱말을 찾을 수 없다. WebKit의 인쇄 기능(`printOperation`) — 두 단을 한 단으로 바꾸고, 넘친 내용을 오류 없이 버린다.
+### GitHub
 
-### GitHub에서 다른 것
-
-GitHub은 마크다운을 렌더링할 때 style과 class 속성을 지운다. 그래서 시각층은 통째로 GitHub의 것이 된다 — 본문과 코드 폰트는 GitHub의 시스템 스택, 라이트/다크도 GitHub 테마다. IBM Plex도 iOS 시스템 컬러도 넣을 자리가 없고, 남는 것은 구조와 의미뿐이다. 아래 판정은 GitHub 마크다운 API에 실제로 넣어 나온 HTML로 확인했다.
-
-1. 그대로 가는 것: 인용문, 콜아웃(GFM alerts), 표(colspan과 align 포함), 취소선 완료 표시, 형광펜 mark, 라벨 kbd, mermaid 다이어그램, 접기 details, 제목 앵커(GitHub이 자동 생성), 각주, 구분선, 이미지(GitHub이 원본 링크로 감싼다). 코드 블록도 가지만 하이라이트는 GitHub 팔레트이고 언어 라벨은 보이지 않는다.
-2. 강등하는 것 다섯. 진행 바는 progress 태그가 제거되므로 숫자만 남긴다 — 원래 숫자 병기가 규칙이라 정보는 온전하다. 차트는 라벨과 숫자의 표로 바꾼다 — 격자선이 막대 비교를 방해한다는 기각 근거가 막대가 없으면 사라진다. 보조 텍스트는 small이 제거되므로 각주로 내린다 — 한 층 물린다는 목적은 같다. 타일 그리드는 dl은 살아남고 상자만 없어진다. 타임라인은 날짜가 붙은 순서 리스트로 남는다.
-3. 못 쓰는 것: 칩, 카드 그리드(article 제거), 범주 색과 의미 색 전반, 그리고 타이포그래피 절 4의 줄바꿈 규칙 — GitHub이 한글을 음절 단위로 끊는 것을 막을 방법이 없다. 칩을 shields.io 배지 이미지로 대신하는 안은 기각 — 외부 의존이라 기조 3에 걸린다.
-4. 원칙을 지킨 요소가 거의 다 통과하는 것은 우연이 아니다. GitHub의 필터가 걸러내는 것이 임의 class와 인라인 style, 비표준 확장이라, 문서 요소 절의 원칙 둘과 같은 방향을 본다. 예외로 인정했던 칩이 가장 먼저 떨어지는 것도 그래서다.
+- GitHub removes the `style` and `class` attributes when it renders Markdown. So the whole visual layer becomes GitHub's: the body and code fonts are GitHub's system stack, and light and dark are GitHub's themes. IBM Plex and the iOS system colors have no place, and only structure and meaning remain. The results below were checked on the HTML that the GitHub Markdown API actually returned
+- Kept as they are: blockquote, callout (GFM alerts), table (with colspan and align), strikethrough for done items, Highlight `mark`, Label `kbd`, mermaid diagrams, Details, heading anchors (GitHub makes them), footnotes, dividers, images (GitHub wraps them in a link to the original). Code blocks are kept too, but the highlighting uses GitHub's palette and the language label does not show
+- Five elements step down:
+  - Progress Bar: the `progress` tag is removed, so keep only the number. The rule already says to show the number, so no information is lost
+  - Chart: becomes a table of labels and numbers. The reason a table was rejected, that grid lines get in the way of comparing bars, goes away when there are no bars
+  - Muted: `small` is removed, so move it to a footnote. The aim, stepping back one level, is the same
+  - Tile Grid: `dl` survives, and only the box goes
+  - Timeline: stays an ordered list with dates
+- Cannot be used: Chip, Card Grid (`article` is removed), the category and meaning colors in general, and the line break rule in Typography: there is no way to stop GitHub from breaking Korean between syllables. Rejected: shields.io badge images in place of chips, because they are an outside dependency, which the principles rule out
+- It is no accident that the elements that follow the principles nearly all pass. GitHub's filter removes made-up classes, inline styles and extensions outside the standard, which points the same way as the two principles in Document elements. That is also why the chip, the one accepted exception, is the first to drop
