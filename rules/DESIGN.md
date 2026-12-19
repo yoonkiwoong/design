@@ -196,6 +196,13 @@
 - Do not leave the alt text (`[description]`) empty. Screen readers, and screens that cannot load the image, read only this
 - No caption: Markdown syntax has none
 
+### Floating TOC
+
+- The blog, artifacts and the wiki have a table of contents of h2 and h3 to the right of the body, on screens 1200px wide or wider. `elements/toc.js` makes it when the page runs. It is not printed
+- Show it when the page has two or more h2, or any h3. A page with a single h2 has none
+- The section being read, or the one the reader pressed, is in the body text color. The other items are in muted text, and the line on the left stays in the border color. When the whole page fits on the screen, nothing is marked until the reader presses an item
+- Do not put a table of contents in the body. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
+
 ### Heading Anchor
 
 - Hybrid. The standard path is a real link next to the heading, an icon `<a href="#id">` that shows on hover: keyboard focus, screen readers and right-click copy work through it
@@ -203,7 +210,7 @@
 - Do not wrap the heading text in a link: Safari Reader would render the heading as a link and look messy. A separate icon is dropped in Reader, so the heading stays clean. That is why the icon exists
 - The icon is always in the DOM and shows only by opacity: adding and removing it shakes the underline. It does not take the visited color: it is a tool, not a content link
 - Pressing the icon goes to the section and puts its address on the clipboard, then the icon turns into a check in a circle for 1.5 seconds to show that it was copied. The color stays the same; only the shape changes
-- The icon is one muted color in every state: visited, hover and focus. On devices with a mouse, the underline on the heading text shows that it can be pressed. Screen readers hear the same through a status area
+- The icon is one muted color in every state: visited, hover and focus. On devices with a mouse, the underline on the heading text shows that it can be pressed. Screen readers hear the same through a status area. What they hear is in English on an English page (`lang`), and in Korean on any other page
 - Pressing a heading goes to it and keeps its icon visible, so on a phone with no hover a second tap copies in the same way. It is a mark on the pressed heading, not a hover rule, so hover does not eat the first tap
 
 ## Media
@@ -233,8 +240,6 @@
 
 - Load fonts from Google Fonts. It is the only font host that the artifact CSP allows
 - The theme follows the system setting, and must also support the viewer's manual switch (`data-theme`)
-- On wide screens (1200px and wider), always show a Floating TOC of h2 and h3 to the right of the body, made by ECMAScript
-- Do not put a table of contents in the body: two tables of contents spoil the look. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
 
 #### Briefing
 

@@ -267,12 +267,14 @@ Fold long appendices, logs and sources with `<details>`. It is a standard HTML e
 
 ### Floating TOC
 
-On wide screens a table of contents of h2 and h3 stays to the right of the body. The live example shows in the artifact made from this document, in a wide window: `artifact/artifact.js` makes it and `artifact/artifact.css` places it. The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text and Link: all reused, so there is no new color.
+On wide screens a table of contents of h2 and h3 stays to the right of the body. The live example shows in the artifact made from this document, in a wide window: `elements/toc.js` makes it and `elements/design.css` places it. The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text: all reused, so there is no new color.
 
-- It shows only on screens 1200px wide or wider
+- It shows only on screens 1200px wide or wider, and not on paper
+- It shows when the page has two or more h2, or any h3
 - ECMAScript makes it from h2 and h3. Without ECMAScript there is no table of contents, and the body stays whole
-- There is no table of links at the top of the body: two tables of contents spoil the look. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
-- The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the last heading is marked, and when a heading in between was pressed, that heading is marked. Back at the top, nothing is marked
+- It has its own file, apart from `design.js`: a document that loads `design.js` does not always want a table of contents
+- There is no table of links at the top of the body. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
+- The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the last heading is marked, and when a heading in between was pressed, that heading is marked. Back at the top, nothing is marked. When the whole page fits on the screen, only a pressed heading is marked
 - Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it, and on a tall screen the last heading was never marked, even at the end
 
 ### Heading Anchor
@@ -283,7 +285,7 @@ The live example is the h2 and h3 of the artifact made from this document, where
 - The icon is an inline SVG, not a CDN icon
 - The icon is always in the DOM and shows by opacity. Adding and removing it on hover shook the underline
 - Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first tap as a hover and needed two taps
-- Pressing the icon goes to the section and copies its address to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "링크 복사됨". The color stays the icon color: the change of shape alone says it was copied
+- Pressing the icon goes to the section and copies its address to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
 - Rejected: a square check, which reads as a form checkbox. Apple's SF Symbols are licensed for Apple platforms only and cannot be used on the web, so only their shape was a reference
 - Pressing a heading goes to it and keeps its icon visible, so a second tap copies on a phone too, as on a computer. It is a mark on the pressed heading, not a hover rule, so the two-tap problem does not come back
 - The icon is one Muted color in every state, and the focus ring takes the icon color too. The underline on the heading text shows that it can be pressed: the heading itself is the large click target, and an SVG icon gets no text underline
