@@ -26,8 +26,10 @@ body > header {
     background-color: var(--bg);
 }
 
-/* 링크로 이동한 제목이 붙은 머리 밑에 가려지지 않게, 머리 높이(약 80px)보다 조금 아래에 세운다. */
-html { scroll-padding-top: 90px; }
+/* 링크로 이동한 제목이 붙은 머리 밑에 가려지지 않게, 머리 높이(약 80px)보다 조금 아래에 세운다.
+   머리는 브라우저의 글자 크기를 따라 커져서, 글자만큼 커지는 3.6em과 커지지 않는 32.4px의 합으로 적는다.
+   em을 rem으로 바꾸지 않는다 — WebKit은 html의 이 값에 적은 rem을 커진 글자가 아니라 16px로 계산한다. */
+html { scroll-padding-top: calc(3.6em + 32.4px); }
 
 /* 스크롤 막대는 긴 페이지에만 생긴다. 그 자리를 늘 비워 두지 않으면 짧은 페이지로 옮길 때 메뉴와 본문이 옆으로 움직인다. */
 html { scrollbar-gutter: stable; }
