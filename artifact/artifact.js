@@ -1,77 +1,68 @@
-// 아티팩트 층 스크립트 — design.js 뒤에 싣는다.
-// 플로팅 목차: h2·h3에서 생성해 오른쪽에 상시 노출한다(넓은 화면 한정, CSS가 판단).
-// 현재 읽는 절은 읽는 선을 지난 마지막 제목이다. 읽는 선은 화면 맨 위에서 scroll-padding-top만큼 내려간 자리라,
-// 머리가 화면 위에 붙어 있는 블로그에서는 머리 바로 아래, 아티팩트에서는 화면 맨 위가 된다.
-// IntersectionObserver(화면 위쪽 1/4 구간에 들어온 제목)는 기각: 구간에 들어온 순서만 알려 줘서, h2를 누르면
-// 함께 구간에 들어온 바로 아래 h3가 이겼고, 끝까지 내려도 그 구간에 닿지 못하는 마지막 제목은 강조되지 않았다.
-(function () {
-    var headings = Array.prototype.slice.call(document.querySelectorAll("h2[id], h3[id]"));
-    if (!headings.length) return;
-    var toc = document.createElement("nav");
+// The artifact layer's script. Load it after design.js.
+// It also runs without type="module", so it has no import or export, and its outermost names must not clash with those in design.js.
+//
+// Floating TOC: made from h2 and h3, and always shown on the right. The CSS decides from which width.
+// The current section is the last heading past the reading line. The reading line is scroll-padding-top below the top
+// of the screen: just under the header on the blog, where the header stays at the top, and the top of the screen in an artifact.
+// Rejected: IntersectionObserver on the top quarter of the screen. It tells only the order in which headings came in,
+// so pressing an h2 marked the h3 that came in with it, and the last heading, which never gets that high, was never marked.
+const tocHeadings = [...document.querySelectorAll("h2[id], h3[id]")];
+const tocLinks = new Map();
+let currentLink = null;
+let isUpdateScheduled = false;
+
+// A heading reached by a link stands on the reading line, but it can stop a fraction of a pixel below it
+const READING_LINE_TOLERANCE = 2;
+
+function addToc() {
+    const toc = document.createElement("nav");
     toc.className = "toc";
     toc.setAttribute("aria-label", "목차");
-    var links = {};
-    headings.forEach(function (heading) {
-        var link = document.createElement("a");
+    for (const heading of tocHeadings) {
+        const link = document.createElement("a");
         link.href = "#" + heading.id;
         link.textContent = heading.textContent;
         link.className = heading.tagName === "H3" ? "toc-h3" : "toc-h2";
-        toc.appendChild(link);
-        links[heading.id] = link;
-    });
-    document.body.appendChild(toc);
-
-    // 링크로 이동한 제목은 읽는 선에 서지만, 소수점 픽셀만큼 선 아래에 설 수 있다
-    var READING_LINE_TOLERANCE = 2;
-
-    function readingLine() {
-        var scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-        return (isNaN(scrollPadding) ? 0 : scrollPadding) + READING_LINE_TOLERANCE;
+        toc.append(link);
+        tocLinks.set(heading, link);
     }
+    document.body.append(toc);
+}
 
-    function lastPassedIndex() {
-        var line = readingLine();
-        var passedIndex = -1;
-        for (var index = 0; index < headings.length; index++) {
-            if (headings[index].getBoundingClientRect().top > line) break;
-            passedIndex = index;
-        }
-        return passedIndex;
-    }
+function findCurrentHeading() {
+    // scroll-padding-top is "auto" when it is not set, which is no number
+    const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const readingLine = scrollPadding + READING_LINE_TOLERANCE;
+    const firstAhead = tocHeadings.findIndex((heading) => heading.getBoundingClientRect().top > readingLine);
+    const passedIndex = (firstAhead < 0 ? tocHeadings.length : firstAhead) - 1;
+    const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
+    if (!isAtBottom) return tocHeadings[passedIndex];
+    // At the end the page cannot scroll further, so some headings never reach the reading line. Mark the one chosen
+    // by a link, or else the last one. Without this, pressing one item would mark another.
+    const chosenIndex = tocHeadings.indexOf(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+    return chosenIndex >= 0 && chosenIndex >= passedIndex ? tocHeadings[chosenIndex] : tocHeadings.at(-1);
+}
 
-    function currentHeading() {
-        var passedIndex = lastPassedIndex();
-        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
-        if (!atBottom) return passedIndex < 0 ? null : headings[passedIndex];
-        // 끝에 닿으면 더 내려갈 수 없어 읽는 선에 못 닿는 제목이 남는다. 그 제목 가운데 링크로 고른 것이 있으면
-        // 그것을, 아니면 마지막 제목을 강조한다 — 고른 제목을 무시하면 누른 것과 다른 항목이 강조된다.
-        var chosenIndex = headings.indexOf(document.getElementById(decodeURIComponent(location.hash.slice(1))));
-        if (chosenIndex >= 0 && chosenIndex >= passedIndex) return headings[chosenIndex];
-        return headings[headings.length - 1];
-    }
+function updateToc() {
+    isUpdateScheduled = false;
+    const link = tocLinks.get(findCurrentHeading());
+    if (link === currentLink) return;
+    currentLink?.classList.remove("active");
+    link?.classList.add("active");
+    currentLink = link;
+}
 
-    var current = null;
-    function update() {
-        var heading = currentHeading();
-        var link = heading ? links[heading.id] : null;
-        if (link === current) return;
-        if (current) current.classList.remove("active");
-        if (link) link.classList.add("active");
-        current = link;
-    }
+function scheduleTocUpdate() {
+    if (isUpdateScheduled) return;
+    isUpdateScheduled = true;
+    requestAnimationFrame(updateToc);
+}
 
-    var scheduled = false;
-    function scheduleUpdate() {
-        if (scheduled) return;
-        scheduled = true;
-        requestAnimationFrame(function () {
-            scheduled = false;
-            update();
-        });
-    }
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    // 이미 끝에 있을 때 보이는 제목을 누르면 스크롤이 일어나지 않아 주소가 바뀐 것만 남는다
-    window.addEventListener("hashchange", scheduleUpdate);
-    update();
-})();
+if (tocHeadings.length) {
+    addToc();
+    window.addEventListener("scroll", scheduleTocUpdate, { passive: true });
+    window.addEventListener("resize", scheduleTocUpdate);
+    // Pressing a heading that already shows at the end does not scroll, so only the address changes
+    window.addEventListener("hashchange", scheduleTocUpdate);
+    updateToc();
+}

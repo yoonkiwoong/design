@@ -35,7 +35,7 @@ A done item is the rendering of GFM strikethrough `~~done~~`: it maps to the sta
 
 Inline code such as `verify_email_token()` has a background color only, and a block has a background color and a 1px border. Highlighting colors four tokens only (keywords, strings, numbers, comments), and the language label comes from the info string of the fence and shows at the top right.
 
-The live highlighting shows in the artifact made from this document. `elements/design.js` adds it when the page runs, with no outside library. The source has only `data-lang` and plain code. With JavaScript off, the code falls back to one color.
+The live highlighting shows in the artifact made from this document. `elements/design.js` adds it when the page runs, with no outside library. The source has only `data-lang` and plain code. With ECMAScript off, the code falls back to one color.
 
 ```python
 # Retry threshold: the spec says "about 2 minutes", the code default is 60 seconds (R-007)
@@ -46,7 +46,7 @@ def can_retry(elapsed_seconds):
 ```
 
 - Every token color is an Apple standard color (systemPurple, Red, Blue, Gray), with the same palette for every language
-- An outside highlighter would be the biggest dependency, so the script is written by hand. The source stays clean, and without JavaScript the code falls back to one color
+- An outside highlighter would be the biggest dependency, so the script is written by hand. The source stays clean, and without ECMAScript the code falls back to one color
 - Rejected: spans written into the source by hand. They clutter the source
 - The language label follows the CommonMark info string. The top padding of the block makes room for it, so it does not cover the first line
 
@@ -258,7 +258,7 @@ Elements that let the reader move inside the document or choose how much to read
 
 ### Details
 
-Fold long appendices, logs and sources with `<details>`. It is a standard HTML element, so it works without JavaScript, and a viewer that does not support it shows it open.
+Fold long appendices, logs and sources with `<details>`. It is a standard HTML element, so it works without ECMAScript, and a viewer that does not support it shows it open.
 
 <details>
 <summary>First items among the 25 in the gap report</summary>
@@ -270,8 +270,8 @@ Fold long appendices, logs and sources with `<details>`. It is a standard HTML e
 On wide screens a table of contents of h2 and h3 stays to the right of the body. The live example shows in the artifact made from this document, in a wide window: `artifact/artifact.js` makes it and `artifact/artifact.css` places it. The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text and Link: all reused, so there is no new color.
 
 - It shows only on screens 1200px wide or wider
-- JavaScript makes it from h2 and h3. Without JavaScript there is no table of contents, and the body stays whole
-- There is no table of links at the top of the body: two tables of contents spoil the look. On a narrow screen or without JavaScript, the reader scrolls with no table of contents
+- ECMAScript makes it from h2 and h3. Without ECMAScript there is no table of contents, and the body stays whole
+- There is no table of links at the top of the body: two tables of contents spoil the look. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
 - The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the last heading is marked, and when a heading in between was pressed, that heading is marked. Back at the top, nothing is marked
 - Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it, and on a tall screen the last heading was never marked, even at the end
 
@@ -279,7 +279,7 @@ On wide screens a table of contents of h2 and h3 stays to the right of the body.
 
 The live example is the h2 and h3 of the artifact made from this document, where `elements/design.js` adds the behavior. Hovering over a heading shows an icon (a real link), and clicking or tapping anywhere on the heading goes to that section.
 
-- Hybrid: the real link carries the standard path (keyboard, screen readers, right-click copy), and the heading carries the large click target (a JavaScript enhancement). The heading is not wrapped in a link, because Reader mode would render the heading as a link
+- Hybrid: the real link carries the standard path (keyboard, screen readers, right-click copy), and the heading carries the large click target (an ECMAScript enhancement). The heading is not wrapped in a link, because Reader mode would render the heading as a link
 - The icon is an inline SVG, not a CDN icon
 - The icon is always in the DOM and shows by opacity. Adding and removing it on hover shook the underline
 - Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first tap as a hover and needed two taps
