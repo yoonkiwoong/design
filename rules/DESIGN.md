@@ -7,7 +7,7 @@
 - A page looks like a document rendered from Markdown. Use decoration only when it is information itself. When you override a browser default, write down the reason
 - Minimal HTML: use only what maps to a standard element
 - Minimal CSS: add an element only when a real document uses it
-- Minimal JavaScript: use only small scripts written by hand. Do not use outside libraries or a CDN. A document must stay whole without JavaScript, losing only the extras
+- Minimal ECMAScript: use only small scripts written by hand. Do not use outside libraries or a CDN. A document must stay whole without ECMAScript, losing only the extras
 - Standards: the HTML standard carries the features. Write down every widened meaning and every exception with its reason. The body must come through clean in Safari Reader
 
 ## Terms
@@ -55,7 +55,7 @@
 
 - IBM Plex Sans and IBM Plex Sans KR for text, IBM Plex Mono for code. Each medium loads the fonts in its own way, and only PDF uses other fonts
 - Code highlighting colors four tokens only: keywords systemPurple (#AF52DE/#BF5AF2), strings systemRed (#FF3B30/#FF453A), numbers systemBlue (#007AFF/#0A84FF), comments systemGray (#8E8E93). Do not color function or type names, to keep color noise down. Token colors are the same in every language: a fixed color for each category is the usual way of highlighters
-  - A small script written by hand (about 40 lines, no outside library) finds `pre[data-lang]` and adds the spans when the page runs. Without JavaScript the code shows in one color
+  - A small script written by hand (about 40 lines, no outside library) finds `pre[data-lang]` and adds the spans when the page runs. Without ECMAScript the code shows in one color
 - Give a code block a language label. Take it from the info string of the Markdown fence (```python) and show it at the top right in the muted color. It tells which syntax to read, so it is information, not decoration. The label has an absolute position and would cover the first line of code, so `padding-top` on `pre` makes room for it
 - Line breaks: set `word-break: keep-all` on the body so that Korean does not break between syllables. By default the browser treats every Korean syllable as a break point. That rule comes from Chinese and Japanese, where one character is one word, and it does not fit Korean: "문서" breaks into 문 and 서
   - Pair it with `overflow-wrap: break-word`. With keep-all alone, a long run with no spaces goes past the body width, such as an identifier in inline code or a URL. This property breaks only when there is no other way. Code blocks scroll sideways, so it does not apply to them
@@ -199,7 +199,7 @@
 ### Heading Anchor
 
 - Hybrid. The standard path is a real link next to the heading, an icon `<a href="#id">` that shows on hover: keyboard focus, screen readers and right-click copy work through it
-- The heading itself is the large click target: click or tap it to go to its section (a JavaScript enhancement, `cursor: pointer`)
+- The heading itself is the large click target: click or tap it to go to its section (an ECMAScript enhancement, `cursor: pointer`)
 - Do not wrap the heading text in a link: Safari Reader would render the heading as a link and look messy. A separate icon is dropped in Reader, so the heading stays clean. That is why the icon exists
 - The icon is always in the DOM and shows only by opacity: adding and removing it shakes the underline. It does not take the visited color: it is a tool, not a content link
 - Pressing the icon goes to the section and puts its address on the clipboard, then the icon turns into a check in a circle for 1.5 seconds to show that it was copied. The color stays the same; only the shape changes
@@ -233,8 +233,8 @@
 
 - Load fonts from Google Fonts. It is the only font host that the artifact CSP allows
 - The theme follows the system setting, and must also support the viewer's manual switch (`data-theme`)
-- On wide screens (1200px and wider), always show a Floating TOC of h2 and h3 to the right of the body, made by JavaScript
-- Do not put a table of contents in the body: two tables of contents spoil the look. On a narrow screen or without JavaScript, the reader scrolls with no table of contents
+- On wide screens (1200px and wider), always show a Floating TOC of h2 and h3 to the right of the body, made by ECMAScript
+- Do not put a table of contents in the body: two tables of contents spoil the look. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
 
 #### Briefing
 
@@ -249,7 +249,7 @@
 - It breaks only two base rules. Every other rule applies as it is:
   - It breaks the 700px body width of Layout. A slide uses the full screen width and only the inner box is 980px, but paragraphs keep 65ch, so a line stays a width the eye can follow, which was the aim of the original rule
   - The ban on hero headers in Layout does not cover the cover slide. In a medium where one slide is one screen, that is what the first slide does, and it holds no more than the h1 and the meta line. Once a picture or a gradient goes on it, it is a hero
-- JavaScript only builds the band, follows the current slide, and turns slides with keys and the wheel. The band is not written in HTML: slide names would then be written in two places, the slide and the band, and there would be two sources. Read from the slides, there is one source. CSS alone cannot do it: scroll-driven animation gives only a ratio, and `:target` reacts only to clicks and misses swipes. Without JavaScript there is no band, and the position line at the top of each slide and scrolling sideways by hand keep the document readable
+- ECMAScript only builds the band, follows the current slide, and turns slides with keys and the wheel. The band is not written in HTML: slide names would then be written in two places, the slide and the band, and there would be two sources. Read from the slides, there is one source. CSS alone cannot do it: scroll-driven animation gives only a ratio, and `:target` reacts only to clicks and misses swipes. Without ECMAScript there is no band, and the position line at the top of each slide and scrolling sideways by hand keep the document readable
 - How much goes on one slide is not set here. When a slide overflows, it scrolls down inside the slide, and that is as far as this document goes. The amount is judged where the briefing is made
 
 ### Wiki
