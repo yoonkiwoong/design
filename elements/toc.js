@@ -1,7 +1,7 @@
-// The artifact layer's script. Load it after design.js.
+// Floating TOC: made from h2 and h3, and shown on the right. design.css decides from which width.
+// It is apart from design.js, because a page that loads design.js does not always want a table of contents.
 // It also runs without type="module", so it has no import or export, and its outermost names must not clash with those in design.js.
 //
-// Floating TOC: made from h2 and h3, and always shown on the right. The CSS decides from which width.
 // The current section is the last heading past the reading line. The reading line is scroll-padding-top below the top
 // of the screen: just under the header on the blog, where the header stays at the top, and the top of the screen in an artifact.
 // Rejected: IntersectionObserver on the top quarter of the screen. It tells only the order in which headings came in,
@@ -17,7 +17,7 @@ const READING_LINE_TOLERANCE = 2;
 function addToc() {
     const toc = document.createElement("nav");
     toc.className = "toc";
-    toc.setAttribute("aria-label", "목차");
+    toc.setAttribute("aria-label", document.documentElement.lang.startsWith("en") ? "Contents" : "목차");
     for (const heading of tocHeadings) {
         const link = document.createElement("a");
         link.href = "#" + heading.id;
@@ -29,7 +29,14 @@ function addToc() {
     document.body.append(toc);
 }
 
+function findChosenIndex() {
+    return tocHeadings.indexOf(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+}
+
 function findCurrentHeading() {
+    // When the whole page fits on the screen, scrolling tells nothing, so only a chosen heading counts.
+    // Without this, such a page would count as being at its end and mark the last heading as soon as it opens.
+    if (document.documentElement.scrollHeight <= window.innerHeight) return tocHeadings[findChosenIndex()];
     // scroll-padding-top is "auto" when it is not set, which is no number
     const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const readingLine = scrollPadding + READING_LINE_TOLERANCE;
@@ -39,7 +46,7 @@ function findCurrentHeading() {
     if (!isAtBottom) return tocHeadings[passedIndex];
     // At the end the page cannot scroll further, so some headings never reach the reading line. Mark the one chosen
     // by a link, or else the last one. Without this, pressing one item would mark another.
-    const chosenIndex = tocHeadings.indexOf(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+    const chosenIndex = findChosenIndex();
     return chosenIndex >= 0 && chosenIndex >= passedIndex ? tocHeadings[chosenIndex] : tocHeadings.at(-1);
 }
 
@@ -47,8 +54,8 @@ function updateToc() {
     isUpdateScheduled = false;
     const link = tocLinks.get(findCurrentHeading());
     if (link === currentLink) return;
-    currentLink?.classList.remove("active");
-    link?.classList.add("active");
+    currentLink?.removeAttribute("aria-current");
+    link?.setAttribute("aria-current", "true");
     currentLink = link;
 }
 
@@ -58,7 +65,8 @@ function scheduleTocUpdate() {
     requestAnimationFrame(updateToc);
 }
 
-if (tocHeadings.length) {
+// With a single h2 there is no other section to go to
+if (tocHeadings.length > 1 || tocHeadings[0]?.tagName === "H3") {
     addToc();
     window.addEventListener("scroll", scheduleTocUpdate, { passive: true });
     window.addEventListener("resize", scheduleTocUpdate);

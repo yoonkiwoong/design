@@ -360,3 +360,30 @@ kbd {
 mark { background-color: #FFCC00; color: #000000; padding: 0 2px; }
 
 .footnote { color: var(--muted); font-size: 0.9em; }
+
+/* Floating TOC: toc.js makes it. It stands in the right margin, so it shows only where the 700px body and both margins fit.
+   A narrower screen and paper have no table of contents. One at the top of the body would be a second one. */
+.toc {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: calc(50% + 372px);
+    width: 210px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+@media screen and (min-width: 1200px) {
+    .toc { display: block; }
+}
+.toc a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 2px 0 2px 10px;
+    border-left: 2px solid var(--border);
+}
+.toc a.toc-h3 { padding-left: 24px; }
+.toc a:hover { color: var(--link); }
+.toc a[aria-current] { color: var(--text); }

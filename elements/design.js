@@ -1,6 +1,6 @@
 // The shared layer's script. A document stays whole without it and loses only the code colors and the heading anchors.
 // It also runs without type="module", because a browser does not load a module file in a page opened from disk.
-// So it has no import or export, and its outermost names must not clash with those in artifact/artifact.js.
+// So it has no import or export, and its outermost names must not clash with those in toc.js.
 
 // A minimal highlighter: it colors only four tokens (comments, strings, numbers, keywords) in pre[data-lang].
 // It reads textContent and builds DOM nodes again, so nothing needs escaping.
@@ -51,12 +51,13 @@ for (const code of document.querySelectorAll("pre[data-lang] > code")) {
 const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
 const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>';
 const COPIED_MILLISECONDS = 1500;
+const isEnglishPage = document.documentElement.lang.startsWith("en");
 
 for (const heading of document.querySelectorAll("h2[id], h3[id]")) {
     const anchor = document.createElement("a");
     anchor.className = "anchor-link";
     anchor.href = "#" + heading.id;
-    anchor.setAttribute("aria-label", "이 절의 링크");
+    anchor.setAttribute("aria-label", isEnglishPage ? "Link to this section" : "이 절의 링크");
     anchor.innerHTML = LINK_ICON;
     heading.append(anchor);
 }
@@ -70,7 +71,7 @@ document.body.append(copyStatus);
 function showCopied(anchor) {
     anchor.innerHTML = CHECK_ICON;
     anchor.classList.add("copied");
-    copyStatus.textContent = "링크 복사됨";
+    copyStatus.textContent = isEnglishPage ? "Link copied" : "링크 복사됨";
     clearTimeout(anchor.copiedTimer);
     anchor.copiedTimer = setTimeout(() => {
         anchor.innerHTML = LINK_ICON;
