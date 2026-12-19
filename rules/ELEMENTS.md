@@ -275,33 +275,6 @@ On wide screens a table of contents of h2 and h3 stays to the right of the body.
 - The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the last heading is marked, and when a heading in between was pressed, that heading is marked. Back at the top, nothing is marked
 - Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it, and on a tall screen the last heading was never marked, even at the end
 
-### Sidebar
-
-A list of every wiki page. On wide screens it stands to the left of the body, a mirror of the Floating TOC, and on narrow screens it moves under the body as a closed Details. The page you are on is marked. It looks like the Floating TOC, so there is no new color. It exists only in the wiki, so this document has no live example.
-
-```html
-<nav class="sidebar" aria-label="Wiki pages">
-  <details>
-    <summary>Wiki pages</summary>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><span>QA</span>
-        <ul>
-          <li><a href="/qa/login/">Login</a></li>
-          <li><a href="/qa/payment/" aria-current="page">Payment state changes</a></li>
-        </ul>
-      </li>
-    </ul>
-  </details>
-</nav>
-```
-
-- It is built at build time as static HTML from the folder structure, so there is no JavaScript. Pages are links, folders are names (`span`), and the page you are on has `aria-current="page"`
-- It is fixed to the left of the body at 1200px and wider, the same breakpoint as the Floating TOC, so both columns appear and go together
-- On narrow screens it goes under the body. Above the body, every visit would pass a list that grows with the pages before reaching the body
-- Folders go at most three levels deep, the same limit as List
-- Under the body it is a closed Details. On wide screens the summary line is hidden and `::details-content` shows the list open. A browser that does not support it keeps a closed Details on wide screens too, and a click opens it
-
 ### Heading Anchor
 
 The live example is the h2 and h3 of the artifact made from this document, where `elements/design.js` adds the behavior. Hovering over a heading shows an icon (a real link), and clicking or tapping anywhere on the heading goes to that section.
