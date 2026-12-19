@@ -38,7 +38,7 @@ html { scrollbar-gutter: stable; }
 .site-nav {
     display: flex;
     flex-wrap: wrap;
-    row-gap: 0.5rem;
+    gap: 0.5rem;
     justify-content: space-between;
     align-items: center;
 }
@@ -53,6 +53,32 @@ html { scrollbar-gutter: stable; }
 
 .site-nav a {
     text-decoration: none;
+}
+
+/* The line is always there and only changes color, so the menu does not move when the current place changes. */
+.site-nav li a {
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+}
+
+.site-nav li a[aria-current] {
+    border-bottom-color: var(--link);
+    color: var(--text);
+}
+
+/* The language chip. Blue text says it can be pressed.
+   The negative margin keeps the chip from making the header taller than the menu does. */
+.site-nav .chip {
+    margin-block: -2px;
+    border-color: var(--border);
+    font-weight: 400;
+    color: var(--link);
+}
+
+/* Four menu items and the chip need 329px with the wider gap, and fit a 320px phone with this one. */
+@media (max-width: 350px) {
+    .site-nav, .site-nav ul { gap: 0.3rem; }
 }
 
 .post-meta {
