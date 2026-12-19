@@ -204,15 +204,20 @@ del { color: var(--muted); }
    지저분해진다. 별도 아이콘은 리더 모드에서 걷혀 제목이 깨끗하게 남는다. */
 h2[id], h3[id] { cursor: pointer; }
 .anchor-link {
-    margin-left: 8px;
+    /* 줄의 폭과 높이를 차지하지 않는다 — 페이지가 열린 뒤 스크립트가 넣어도 제목이 커지거나 줄이 바뀌지 않는다.
+       아이콘 폭 16px은 왼쪽 여백으로 먼저 뺀다. 오른쪽 음수 여백으로 빼면 줄 끝까지 찬 제목에서 줄이 먼저 바뀐다.
+       글자와의 간격은 4px이다. 더 벌리면 휴대폰에서 본문의 오른쪽 여백 20px을 넘는다. */
+    position: relative;
+    left: 20px;
+    margin-left: -16px;
+    line-height: 0;
     color: var(--muted);
     text-decoration: none;
-    vertical-align: middle;
     /* 항상 DOM에 두고 opacity로만 나타난다 — 넣었다 빼면 줄 높이가 변해 밑줄이 흔들린다. */
     opacity: 0;
     transition: opacity 0.15s;
 }
-.anchor-link svg { width: 16px; height: 16px; }
+.anchor-link svg { width: 16px; height: 16px; vertical-align: -2px; }
 .anchor-link:focus-visible, .anchor-link.shown, .anchor-link.copied { opacity: 1; }
 /* 호버 노출은 호버가 있는 기기에만 건다 — 터치 기기에 :hover 노출 규칙이 있으면
    iOS(WebKit)가 첫 탭을 호버로 소비해서 두 번 탭해야 클릭이 된다.
