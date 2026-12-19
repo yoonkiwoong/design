@@ -16,7 +16,7 @@
 - Elements are in three groups by what they do:
   - Text 글: List 리스트, Checklist 체크리스트, Code 코드, Blockquote 인용문, Callout 콜아웃, Muted 보조 텍스트, Footnote 각주, Label 라벨, Highlight 형광펜, Divider 구분선
   - Information 정보: Table 표, Chip 칩, Tile Grid 타일 그리드, Card Grid 카드 그리드, Progress Bar 진행 바, Chart 차트, Timeline 타임라인, Diagram 다이어그램, Image 이미지
-  - Navigation 탐색: Details 접기, Floating TOC 상시 목차, Sidebar 사이드바, Heading Anchor 제목 앵커
+  - Navigation 탐색: Details 접기, Floating TOC 상시 목차, Heading Anchor 제목 앵커
 - Outside the groups: Colors 색 (Base 바탕, Grays 회색, Primaries 원색, Color Cycle 순환색), the base that every element uses
 - Names used only in Briefing are kept apart. They are not in the base layer, so they have no place in the blog, the wiki or GitHub: Briefing 브리핑, Deck 덱, Slide 슬라이드, Eyebrow 장 머리 줄, Deck Bar 아래 띠, Segment 칸, Page Number 쪽수
 
@@ -209,7 +209,7 @@
 ## Media
 
 - Four media carry the same rules: the blog, artifacts, the wiki and PDF. The sections above apply to all four, and this section holds only what differs by medium
-- The shared layer that makes the elements is `elements/`. What a medium adds has its own folder: `blog/`, `artifact/`, `wiki/` and `pdf/`
+- The shared layer that makes the elements is `elements/`. What a medium adds has its own folder: `blog/`, `artifact/` and `pdf/`
 - GitHub is not a medium made with these rules. It is where people read the Markdown source of a repository, so it has a section of its own
 - Do not keep a copy of this document anywhere else
 
@@ -254,12 +254,10 @@
 
 ### Wiki
 
-- A wiki page has three columns. The body stays 700px in the center as in Layout, the Sidebar, a list of every wiki page, goes in the left margin, and the Floating TOC of the page goes in the right margin. The whole site on the left and this page on the right is what most documentation sites do, so it reads without explanation. The wiki layer is `wiki/`
-- Build the Sidebar as static HTML from the folder structure at build time. The markup is `details` inside `nav`, with a `summary` and nested `ul` inside. Pages are links, and folders are names that are not links (`span`). The link of the page you are on has `aria-current="page"`. There is no JavaScript
-- It looks like the Floating TOC: muted text, a left line in the border color, and the page you are on in the body text color with a link blue line. There are no new colors. Levels show only by the left padding of the text, and the line stays one line. Folders go at most three levels deep, the same limit as List
-- The two side columns are 210px each, 22px outside the body, so all three columns fit at 1164px. The breakpoint is 1200px, the same as the Floating TOC, so both side columns appear and go together
-- Below 1200px the TOC goes away and the Sidebar moves under the body. Scrolling can stand in for the TOC, but without the Sidebar the only way to other pages is the links in the body. It does not move above the body because, as the pages grow, every visit would pass the list before reaching the body
-- Under the body, the Sidebar is a closed Details. On wide screens, hide the summary line and show the list even when it is closed. In browsers that do not support `::details-content`, which opens a closed details with CSS alone, it stays a closed Details on wide screens too, and a click on the summary line opens it. Width alone decides this, so no JavaScript is needed
+- The header is the same as on the blog: the menu at the top, with the current place marked. There is no list of pages next to the body. The Floating TOC of the page stays on the right
+- The menu holds the top folders and pages. A folder is a link to a page that lists what is in it
+- When a page is two or more folders deep, the path of its folders stands above the title in muted text, with `>` between the folders. With one folder, the menu already shows the place, so there is no path
+- Folders go at most three levels deep, the same limit as List
 
 ### PDF
 
