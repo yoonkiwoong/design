@@ -218,6 +218,7 @@
 - Host the woff2 files that IBM splits and ships itself. Rejected: a CDN, which is an outside dependency. Do not make subsets yourself, because of the Reserved Font Name "Plex" of IBM Plex: a changed file cannot be shipped again under that name. How to make the files again is at the top of `elements/fonts/fonts.css`
 - The theme follows the system setting only. There is no switch: a switch needs saved state, and that would be the only state this site has
 - The header (the site menu and the line under it) stays at the top of the screen while you scroll. `scroll-padding-top` stops a heading reached by a link just below the header, so the header does not hide it, and the Floating TOC uses the same value as its line for the current section
+- The menu stands in the same place on every page. A scroll bar takes room only on a long page, so `scrollbar-gutter: stable` keeps that room on every page. Without it, the menu and the text move sideways when you go from a long page to a short one
 - Print gives the same look as the screen. A reader who prints is that interested, so the text must read fully on paper too
   - Print background colors as on screen. Browsers leave them out by default
   - Leave out the menu, the footer, the previous and next post links, and heading anchors: they are for pressing, and of no use on paper
