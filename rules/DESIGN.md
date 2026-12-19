@@ -201,7 +201,7 @@
 - The blog, artifacts and the wiki have a table of contents of h2 and h3 to the right of the body, on screens 1200px wide or wider. `elements/toc.js` makes it when the page runs. It is not printed
 - Show it when the page has two or more h2, or any h3. A page with a single h2 has none
 - The section being read, or the one the reader pressed, is in the body text color. The other items are in muted text, and the line on the left stays in the border color. When the whole page fits on the screen, nothing is marked until the reader presses an item
-- Do not put a table of contents in the body: two tables of contents spoil the look. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
+- Do not put a table of contents in the body. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
 
 ### Heading Anchor
 
