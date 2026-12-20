@@ -45,7 +45,11 @@ function findCurrentHeading() {
     // At the end the page cannot scroll further, so a pressed heading may stay below the reading line. Mark it anyway.
     // Scrolling away ends that, so a reader who comes back to the end by scrolling sees the section being read.
     if (!isAtBottom || location.hash === leftHash) return tocHeadings[passedIndex];
-    const pressedIndex = tocHeadings.indexOf(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+    let pressedId = "";
+    try {
+        pressedId = decodeURIComponent(location.hash.slice(1));
+    } catch {} // An address such as #50% cannot be decoded, and no heading was pressed
+    const pressedIndex = tocHeadings.indexOf(document.getElementById(pressedId));
     return tocHeadings[Math.max(passedIndex, pressedIndex)];
 }
 
