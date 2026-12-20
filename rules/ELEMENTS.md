@@ -274,8 +274,8 @@ On wide screens a table of contents of h2 and h3 stays to the right of the body.
 - ECMAScript makes it from h2 and h3. Without ECMAScript there is no table of contents, and the body stays whole
 - It has its own file, apart from `design.js`: a document that loads `design.js` does not always want a table of contents
 - There is no table of links at the top of the body. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
-- The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the last heading is marked, and when a heading in between was pressed, that heading is marked. Back at the top, nothing is marked. When the whole page fits on the screen, only a pressed heading is marked
-- Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it, and on a tall screen the last heading was never marked, even at the end
+- The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the mark stays on that heading. A pressed heading that cannot reach the line is marked too, until the reader scrolls away from the end. Back at the top, nothing is marked. When the whole page fits on the screen, only a pressed heading is marked
+- Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it
 
 ### Heading Anchor
 
