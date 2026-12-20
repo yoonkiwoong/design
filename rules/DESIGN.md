@@ -111,6 +111,7 @@
 - Use it only where a boundary between pieces of information is really needed, such as a change of context in a long text
 - Do not use it between list items: the items already split the information
 - Do not draw a line under a heading: sections are split by the space above them
+  - Exception: in a PDF, the heading of each section has a line under it
 - Lines in many places weaken the signal that a divider gives
 
 ### Table
@@ -261,8 +262,10 @@
 
 - The fonts are Apple's system fonts: the system font for English, Apple SD Gothic Neo for Korean, and the system monospace font for code. A PDF goes out under the developer's name, so it must read as made by a person, even in parts that are not words, such as the fonts
 - Sizes and spacing are the same in every PDF. Do not change them with a document's CSS: when each document is a little smaller, they stop looking made by the same person
+  - Every page starts on a whole pixel, so a heading at the top stands at the same height on every page
   - Page margins: top 12mm, left and right 12.4mm, bottom 14mm. The page number goes at the right of the bottom margin
   - Headings: h1 28px, h2 24px, h3 17px
+  - Line under a heading: 1px in the border color, under h2. In a document with no h2, it is under h3
   - Paragraphs and lists: text 14px, line height 22px
   - Tables: text 12px, line height 18px, cell padding 6px
   - Secondary text, footnotes, timelines: text 11px, line height 17px
