@@ -10,16 +10,6 @@
 - Minimal ECMAScript: use only small scripts written by hand. Do not use outside libraries or a CDN. A document must stay whole without ECMAScript, losing only the extras
 - Standards: the HTML standard carries the features. Write down every widened meaning and every exception with its reason. The body must come through clean in Safari Reader
 
-## Terms
-
-- Write element names in English in documents. Korean names live only here: a name table in every document would make copies that drift from the source
-- Elements are in three groups by what they do:
-  - Text 글: List 리스트, Checklist 체크리스트, Code 코드, Blockquote 인용문, Callout 콜아웃, Muted 보조 텍스트, Footnote 각주, Label 라벨, Highlight 형광펜, Divider 구분선
-  - Information 정보: Table 표, Chip 칩, Tile Grid 타일 그리드, Card Grid 카드 그리드, Progress Bar 진행 바, Chart 차트, Timeline 타임라인, Diagram 다이어그램, Image 이미지
-  - Navigation 탐색: Details 접기, Floating TOC 상시 목차, Heading Anchor 제목 앵커
-- Outside the groups: Colors 색 (Base 바탕, Grays 회색, Primaries 원색, Color Cycle 순환색), the base that every element uses
-- Names used only in Briefing are kept apart. They are not in the base layer, so they have no place in the blog, the wiki or GitHub: Briefing 브리핑, Deck 덱, Slide 슬라이드, Eyebrow 장 머리 줄, Deck Bar 아래 띠, Segment 칸, Page Number 쪽수
-
 ## Layout
 
 - The body is at most 700px wide, with 20px padding, in the center. This keeps a line near 65 characters, a width the eye can follow
@@ -108,7 +98,6 @@
 
 - Use `kbd` when the text names something seen in the UI, such as a key, a button or a menu
 - The standard meaning of `kbd` is "user input from a keyboard". This system widens it to every UI label, because a [Turn On Notifications] button on screen is, like a key cap, "the name of a thing you press"
-- In Korean, write "라벨", not "레이블"
 
 ### Highlight
 
