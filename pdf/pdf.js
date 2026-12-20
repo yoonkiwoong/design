@@ -1,37 +1,37 @@
-// PDF 층 스크립트 — ExportPDF.swift가 WebKit 안에서 부른다. 꼭지를 A4 쪽에 나눠 담는다. rules/DESIGN.md 'PDF'.
-// WebKit의 인쇄 기능에 쪽 나눔을 맡기지 않는 이유: 두 단을 한 단으로 바꾸고, 넘친 내용을 오류 없이 버린다.
-// 요소는 복제하지 않고 옮긴다 — 복제한 그림은 다시 불러오는 동안 높이가 0이라 쪽을 잘못 나눈다.
+// The PDF layer's script. ExportPDF.swift runs it inside WebKit. It puts the sections on A4 pages. rules/DESIGN.md 'PDF'.
+// The print feature of WebKit does not break the pages: it turns two columns into one, and drops what does not fit without an error.
+// Elements are moved, not copied: a copied image has no height while it loads again, and the pages would break in the wrong place.
 
 const MAXIMUM_TIGHTENING = 2;
-// 이만큼 이하로 남은 표의 마지막 쪽은 간격을 줄여 앞쪽에 넣어 본다.
+// When this many rows or fewer are left on the last page of a table, try to fit them on the page before with less spacing.
 const LEFTOVER_ROWS = 2;
 
-function composeSheets(isLandscape) {
+function composePages(isLandscape) {
     const adjustments = [];
     const failures = [];
     const isHeading = (element) => /^H[1-6]$/.test(element.tagName);
     const isList = (element) => /^[UO]L$/.test(element.tagName);
     const tableIn = (element) => element.matches("table") ? element : element.querySelector(":scope > table");
 
-    // 쓸 수 있는 문서인지 먼저 본다. 넘어가면 내용이 빠진 PDF가 된다.
+    // First check that the document can be used. Going on without this would leave content out of the PDF.
     const root = document.body.querySelector(":scope > main") || document.body;
     const sections = [...root.querySelectorAll(":scope > section")];
     const strays = [...document.body.childNodes, ...(root === document.body ? [] : root.childNodes)]
         .filter((node) => node !== root && !sections.includes(node) && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(node.nodeName))
-        // design.js가 제목 앵커의 복사 알림을 body 끝에 넣는다. 글이 아니라 화면 도구다.
+        // design.js puts the copy status of the heading anchors at the end of body. It is a tool for the screen, not text.
         .filter((node) => !(node.nodeType === Node.ELEMENT_NODE && node.matches(".anchor-status")))
         .filter((node) => node.nodeType === Node.TEXT_NODE ? node.data.trim() : node.nodeType === Node.ELEMENT_NODE);
-    strays.forEach((node) => failures.push(`section 밖에 있는 내용: ${node.textContent.trim().slice(0, 40) || node.nodeName}`));
-    if (!sections.length) failures.push("본문 바로 아래에 section이 없음");
-    [...document.images].filter((image) => !image.naturalWidth).forEach((image) => failures.push(`불러오지 못한 그림: ${image.currentSrc || image.src}`));
-    [...document.querySelectorAll("link[rel=stylesheet]")].filter((link) => !link.sheet).forEach((link) => failures.push(`불러오지 못한 css: ${link.href}`));
+    strays.forEach((node) => failures.push(`Content outside a section: ${node.textContent.trim().slice(0, 40) || node.nodeName}`));
+    if (!sections.length) failures.push("No section directly under main or body");
+    [...document.images].filter((image) => !image.naturalWidth).forEach((image) => failures.push(`Image not loaded: ${image.currentSrc || image.src}`));
+    [...document.querySelectorAll("link[rel=stylesheet]")].filter((link) => !link.sheet).forEach((link) => failures.push(`CSS not loaded: ${link.href}`));
     if (failures.length) return JSON.stringify({ adjustments, failures });
 
-    const sheets = document.createElement("div");
+    const pageContainer = document.createElement("div");
     const footnoteItems = new Map();
     const usedFootnotes = new Set();
     const columnSplits = [];
-    let sheet, flow;
+    let page, flow;
 
     document.querySelectorAll(".footnote").forEach((footnote) => {
         const items = footnote.querySelectorAll("li[id]");
@@ -44,21 +44,21 @@ function composeSheets(isLandscape) {
         footnote.remove();
     });
 
-    function openSheet() {
-        sheet = document.createElement("div");
-        sheet.className = isLandscape ? "pdf-sheet landscape" : "pdf-sheet";
+    function openPage() {
+        page = document.createElement("div");
+        page.className = isLandscape ? "pdf-page landscape" : "pdf-page";
         flow = document.createElement("div");
         flow.className = "pdf-flow";
-        sheet.append(flow);
-        sheets.append(sheet);
-        // 앞쪽은 배치가 끝났다. 비우지 않으면 새 쪽을 배치할 때 앞쪽에서 나눈 표가 다시 이어진다.
+        page.append(flow);
+        pageContainer.append(page);
+        // The pages before are done. Without this, laying out a new page would join a table that was split on an earlier one.
         columnSplits.length = 0;
     }
 
-    const sheetNumber = () => sheets.children.length;
+    const pageNumber = () => pageContainer.children.length;
     const columnFlowOf = (section) => section.querySelector(":scope > .pdf-column-flow");
     const contentOf = (section) => columnFlowOf(section) || section;
-    // 알림에 쓸 이름: 안에서 처음 나오는 글.
+    // The name used in messages: the first text inside.
     function nameOf(element) {
         const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
         while (texts.nextNode()) if (texts.currentNode.data.trim()) return texts.currentNode.data.trim().slice(0, 40);
@@ -76,7 +76,7 @@ function composeSheets(isLandscape) {
         return flow.scrollHeight > flow.clientHeight + 1 || (columns && columns.scrollWidth > columns.clientWidth + 1);
     }
 
-    // 나눈 뒤에도 열 너비가 같아야 한 표로 읽힌다.
+    // The columns must keep their widths after the split, or the parts do not read as one table.
     function fixColumnWidths(table) {
         const cells = [...table.rows[0].cells];
         if (table.querySelector("colgroup") || cells.some((cell) => cell.colSpan > 1)) return;
@@ -101,9 +101,9 @@ function composeSheets(isLandscape) {
         return copy;
     }
 
-    // 각주: 이 쪽의 번호를 1번부터 다시 매기고, 그 각주만 쪽 맨 아래에 둔다.
+    // Footnotes: number those on this page again from 1, and put only them at the bottom of the page.
     function placeFootnotes() {
-        sheet.querySelectorAll(".pdf-footnotes").forEach((footnotes) => footnotes.remove());
+        page.querySelectorAll(".pdf-footnotes").forEach((footnotes) => footnotes.remove());
         const numbers = new Map();
         const list = document.createElement("ol");
         flow.querySelectorAll('sup a[href^="#"]').forEach((reference) => {
@@ -119,10 +119,10 @@ function composeSheets(isLandscape) {
         const footnotes = document.createElement("section");
         footnotes.className = "footnote pdf-footnotes";
         footnotes.append(list);
-        (flow.querySelector(".pdf-column-flow") || sheet).append(footnotes);
+        (flow.querySelector(".pdf-column-flow") || page).append(footnotes);
     }
 
-    // 두 단: 표의 줄이 단 사이에서 갈라지지 않게 줄과 줄 사이에서 나눠 단마다 닫는다.
+    // Two columns: split a table between its rows, and close it in each column, so that no row breaks across the columns.
     function joinColumnTables() {
         while (columnSplits.length) {
             const { table, rest } = columnSplits.pop();
@@ -168,7 +168,7 @@ function composeSheets(isLandscape) {
         footnotes.style.paddingTop = `${Math.max(0, Math.floor(frame.bottom - footnotes.getBoundingClientRect().bottom) - 1)}px`;
     }
 
-    // 지금 쪽을 배치해 보고 다 들어가는지 돌려준다.
+    // Lays out the current page and returns whether everything fits.
     function fits() {
         joinColumnTables();
         placeFootnotes();
@@ -179,7 +179,7 @@ function composeSheets(isLandscape) {
         return true;
     }
 
-    // 제목과, 표나 목록 위의 굵은 이름 한 줄은 바로 뒤의 내용과 떨어지지 않는다.
+    // A heading, and a single bold line that names a table or a list, stay with what comes right after.
     function belongsToNext(element) {
         if (isHeading(element)) return true;
         const next = element.nextElementSibling;
@@ -188,7 +188,7 @@ function composeSheets(isLandscape) {
             && [...element.childNodes].every((node) => node === name || node.nodeName === "SMALL" || !node.textContent.trim());
     }
 
-    // 맨 뒤의 표나 문단 하나를 떼어 낸다. 목록은 맨 위 항목 하나가 문단 하나다. 더 뗄 것이 없으면 null.
+    // Takes off the last table or paragraph. In a list, one top item counts as one paragraph. null when there is nothing more to take.
     function takeLastUnit(content) {
         joinColumnTables();
         content.querySelectorAll(":scope > .pdf-footnotes").forEach((footnotes) => footnotes.remove());
@@ -208,7 +208,7 @@ function composeSheets(isLandscape) {
 
     function prependUnit(units, unit) {
         const next = units[0];
-        // 같은 목록에서 하나씩 떼어 낸 항목은 다시 한 목록으로 잇는다.
+        // Items taken one by one from the same list go back into one list.
         if (next && isList(next) && next.dataset.pdfList && next.dataset.pdfList === unit[0].dataset.pdfList) {
             next.prepend(...unit[0].children);
             if (next.tagName === "OL") next.start = unit[0].start;
@@ -227,16 +227,16 @@ function composeSheets(isLandscape) {
         return copy;
     }
 
-    // 한 쪽보다 긴 표: 있던 자리에서 줄과 줄 사이로 나누고 쪽마다 닫는다. 줄인 간격을 돌려주고, 한 줄도 담지 못하면 null.
+    // A table longer than a page: split it between rows where it stands, and close it on each page. Returns the spacing it took away, or null when not one row fits.
     function splitLongTable(section, table, title) {
-        const firstSheet = sheet;
+        const firstPage = page;
         fixColumnWidths(table);
         const allRows = [...table.tBodies[0].rows];
         const layOut = (pixels) => {
             table.tBodies[0].append(...allRows);
-            while (sheets.lastElementChild !== firstSheet) sheets.lastElementChild.remove();
-            sheet = firstSheet;
-            flow = sheet.querySelector(".pdf-flow");
+            while (pageContainer.lastElementChild !== firstPage) pageContainer.lastElementChild.remove();
+            page = firstPage;
+            flow = page.querySelector(".pdf-flow");
             tighten(section, pixels);
             let current = table;
             while (!fits()) {
@@ -249,7 +249,7 @@ function composeSheets(isLandscape) {
                     rest.tBodies[0].prepend(current.tBodies[0].lastElementChild);
                 }
                 const next = sectionLike(section, [rest]);
-                openSheet();
+                openPage();
                 flow.append(next);
                 tighten(next, pixels);
                 current = rest;
@@ -257,40 +257,40 @@ function composeSheets(isLandscape) {
             return current.tBodies[0].rows.length;
         };
         const leftover = layOut(0);
-        const usedSheets = sheetNumber();
+        const usedPages = pageNumber();
         if (!leftover) return null;
         if (leftover > LEFTOVER_ROWS) return 0;
         for (let pixels = 1; pixels <= MAXIMUM_TIGHTENING; pixels += 1) {
-            if (layOut(pixels) && sheetNumber() < usedSheets) {
-                const firstNumber = [...sheets.children].indexOf(firstSheet) + 1;
-                adjustments.push(`${firstNumber}~${sheetNumber()}쪽 "${title}": 표 간격을 ${pixels}px 줄임`);
+            if (layOut(pixels) && pageNumber() < usedPages) {
+                const firstNumber = [...pageContainer.children].indexOf(firstPage) + 1;
+                adjustments.push(`Pages ${firstNumber} to ${pageNumber()}, "${title}": table spacing ${pixels}px smaller`);
                 return pixels;
             }
         }
         layOut(0);
-        adjustments.push(`${sheetNumber()}쪽 "${title}": 표의 마지막 ${leftover}줄만 남음`);
+        adjustments.push(`Page ${pageNumber()}, "${title}": only the last ${leftover} rows of the table`);
         return 0;
     }
 
-    // 꼭지 하나를 지금 쪽에 담고, 넘치면 간격 줄이기, 단위째 넘기기, 긴 표 나누기 순으로 푼다.
+    // Puts one section on the current page. When it does not fit: less spacing first, then moving whole units, then splitting a long table.
     function placeSection(section, title, startPixels = 0) {
         for (let pixels = startPixels; pixels <= MAXIMUM_TIGHTENING; pixels += 1) {
             tighten(section, pixels);
             if (!fits()) continue;
-            if (pixels > startPixels) adjustments.push(`${sheetNumber()}쪽 "${title}": 간격을 ${pixels}px 줄임`);
+            if (pixels > startPixels) adjustments.push(`Page ${pageNumber()}, "${title}": spacing ${pixels}px smaller`);
             return;
         }
         tighten(section, startPixels);
 
         const content = contentOf(section);
-        [...content.children].filter(isList).forEach((list, index) => { list.dataset.pdfList = `${sheetNumber()}-${index}`; });
+        [...content.children].filter(isList).forEach((list, index) => { list.dataset.pdfList = `${pageNumber()}-${index}`; });
         const moved = [];
         while (!fits()) {
             const table = tableIn([...content.children].filter((child) => !child.matches(".pdf-footnotes")).at(-1));
             if (table?.tBodies[0] && !columnFlowOf(section) && table.getBoundingClientRect().height > flow.clientHeight) {
                 const pixels = splitLongTable(section, table, title);
                 if (pixels !== null) {
-                    // 표 뒤의 글은 표가 끝난 쪽에 이어서 담는다.
+                    // The text after a table goes on the page where the table ends.
                     if (!moved.length) return;
                     const lastSection = flow.lastElementChild;
                     contentOf(lastSection).append(...moved);
@@ -300,14 +300,14 @@ function composeSheets(isLandscape) {
             }
             const unit = takeLastUnit(content);
             if (!unit) {
-                failures.push(`${sheetNumber()}쪽 "${title}": 한 쪽에 들어가지 않음`);
+                failures.push(`Page ${pageNumber()}, "${title}": does not fit on one page`);
                 return;
             }
             prependUnit(moved, unit);
         }
-        adjustments.push(`${sheetNumber()}쪽 "${title}": "${nameOf(moved[0])}"부터 다음 쪽으로 넘김`);
+        adjustments.push(`Page ${pageNumber()}, "${title}": moved to the next page from "${nameOf(moved[0])}"`);
         const rest = sectionLike(section, moved);
-        openSheet();
+        openPage();
         flow.append(rest);
         placeSection(rest, title);
     }
@@ -319,25 +319,25 @@ function composeSheets(isLandscape) {
             columns.classList.add("pdf-column-flow");
         }
     });
-    const startsOnNewSheet = new Set(sections.filter((section) => /^(page|always)$/.test(getComputedStyle(section).breakBefore)));
+    const startsOnNewPage = new Set(sections.filter((section) => /^(page|always)$/.test(getComputedStyle(section).breakBefore)));
 
-    document.body.replaceChildren(sheets);
-    openSheet();
+    document.body.replaceChildren(pageContainer);
+    openPage();
     for (const section of sections) {
         const isColumns = columnFlowOf(section) !== null;
-        if (flow.children.length && (isColumns || startsOnNewSheet.has(section) || flow.querySelector(".pdf-column-flow"))) openSheet();
+        if (flow.children.length && (isColumns || startsOnNewPage.has(section) || flow.querySelector(".pdf-column-flow"))) openPage();
         flow.append(section);
         if (flow.children.length > 1) {
             if (fits()) continue;
             section.remove();
             fits();
-            openSheet();
+            openPage();
             flow.append(section);
         }
         placeSection(section, nameOf(section.querySelector("h1, h2, h3") || section));
     }
 
-    [...sheets.children].forEach((page, index) => {
+    [...pageContainer.children].forEach((page, index) => {
         const number = document.createElement("div");
         number.className = "pdf-page-number";
         number.textContent = index + 1;
@@ -345,22 +345,22 @@ function composeSheets(isLandscape) {
         page.querySelectorAll(".pdf-footnotes li").forEach((item) => usedFootnotes.add(item.id));
         const right = page.getBoundingClientRect().right;
         const wide = [...page.querySelectorAll("*")].find((element) => element.getBoundingClientRect().right > right + 1);
-        if (wide) failures.push(`${index + 1}쪽: 쪽 폭을 넘는 내용 "${wide.textContent.trim().slice(0, 30)}"`);
+        if (wide) failures.push(`Page ${index + 1}: wider than the page, "${wide.textContent.trim().slice(0, 30)}"`);
     });
-    footnoteItems.forEach((item, id) => { if (!usedFootnotes.has(id)) failures.push(`본문에 번호가 없는 각주: ${item.textContent.trim().slice(0, 40)}`); });
+    footnoteItems.forEach((item, id) => { if (!usedFootnotes.has(id)) failures.push(`Footnote with no number in the text: ${item.textContent.trim().slice(0, 40)}`); });
 
-    // PDF로 내보낸 화면에는 링크가 남지 않아 자리를 따로 넘긴다.
-    const pages = [...sheets.children].map((page) => {
+    // The exported page keeps no links, so their places are passed on.
+    const pages = [...pageContainer.children].map((page) => {
         const frame = page.getBoundingClientRect();
         const links = [...page.querySelectorAll("a[href]")].flatMap((link) => {
             const id = link.getAttribute("href").startsWith("#") ? decodeURIComponent(link.hash.slice(1)) : null;
             const target = id && (page.querySelector(`[id="${CSS.escape(id)}"]`) || document.getElementById(id));
-            const targetPage = target && target.closest(".pdf-sheet");
+            const targetPage = target && target.closest(".pdf-page");
             if (id !== null && !target) return [];
             return [...link.getClientRects()].map((box) => ({
                 left: box.left - frame.left, top: box.top - frame.top, width: box.width, height: box.height,
                 address: target ? null : link.href,
-                targetPage: target ? [...sheets.children].indexOf(targetPage) : null,
+                targetPage: target ? [...pageContainer.children].indexOf(targetPage) : null,
                 targetTop: target ? target.getBoundingClientRect().top - targetPage.getBoundingClientRect().top : null,
             }));
         });

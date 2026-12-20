@@ -1,5 +1,5 @@
 // Floating TOC: made from h2 and h3, and shown on the right. design.css decides from which width.
-// It is apart from design.js, because a page that loads design.js does not always want a table of contents.
+// It is apart from design.js, because a page that loads design.js does not always want a floating TOC.
 // It also runs without type="module", so it has no import or export, and its outermost names must not clash with those in design.js.
 //
 // The current section is the last heading past the reading line. The reading line is scroll-padding-top below the top
@@ -25,7 +25,7 @@ function addToc() {
         const link = document.createElement("a");
         link.href = "#" + heading.id;
         link.textContent = heading.textContent;
-        link.className = heading.tagName === "H3" ? "toc-h3" : "toc-h2";
+        if (heading.tagName === "H3") link.className = "toc-h3";
         toc.append(link);
         tocLinks.set(heading, link);
     }

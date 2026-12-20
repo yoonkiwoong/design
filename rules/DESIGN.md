@@ -8,11 +8,11 @@
 - Minimal HTML: use only what maps to a standard element
 - Minimal CSS: add an element only when a real document uses it
 - Minimal ECMAScript: use only small scripts written by hand. Do not use outside libraries or a CDN. A document must stay whole without ECMAScript, losing only the extras
-- Standards: the HTML standard carries the features. Write down every widened meaning and every exception with its reason. The body must come through clean in Safari Reader
+- Standards: the HTML standard carries the features. Write down every widened meaning and every exception with its reason. Main must come through whole in Safari Reader
 
 ## Layout
 
-- The body is at most 700px wide, with 20px padding, in the center. This keeps a line near 65 characters, a width the eye can follow
+- Main is at most 700px wide, with 20px padding, in the center. This keeps a line near 65 characters, a width the eye can follow
 - Do not use gradients or hero headers. They hold the same information as the h1 and the meta line, and only add weight to the first look
 - Do not use a vertical timeline. It holds the same information as an ordered list and is only longer. A horizontal timeline holds the same information too, but it folds the whole flow into one line that you see at a glance, so it is in
 - Round the corners only in the Information group, so that information you look at on its own stands apart from the text. Keep the Text and Navigation groups square, so that text sits straight as on paper. The radius has one value, 5px, and diagram boxes use it too
@@ -21,20 +21,20 @@
 
 ## Color
 
-- Use as few colors as you can. For a new use, reuse a token instead of adding a color: Info uses the link blue, the four code token colors reuse the visited link, fail, link and muted colors, and the Floating TOC uses the muted color. Adding to the palette is the last resort
+- Use as few colors as you can. For a new use, reuse a color instead of adding one: Info uses the link blue, the four code token colors reuse the visited link, fail, link and secondary colors, and the floating TOC uses the secondary color. Adding to the palette is the last resort
 - Take the palette from the iOS system colors. Their light and dark pairs are already tested, and they look at home next to the system UI on Apple devices
 - The theme follows the system setting (`prefers-color-scheme`). Each medium decides whether to add a manual switch
 - Base colors, light/dark:
   - Background #FFFFFF/#000000, text #000000/#FFFFFF
   - Link #007AFF/#0A84FF, visited link #AF52DE/#BF5AF2
   - Border #C6C6C8/#38383A, quote and code background #F2F2F7/#1C1C1E, quote and code border #D1D1D6/#3A3A3C
-  - Muted text #8E8E93 (systemGray, the same in light and dark)
-  - Every color except the category colors, which are derived, must be a value from Apple's standard colors
+  - Secondary text #8E8E93 (systemGray, the same in light and dark)
+  - Every color except the color cycle, which is derived, must be a value from Apple's standard colors
 - Meaning colors, light/dark: Green = Success #34C759/#30D158, Orange = Warning #FF9500/#FF9F0A, Red = Fail #FF3B30/#FF453A, Blue = Info #007AFF/#0A84FF
   - They are the system colors as they are, and they mean a state only
   - Info is the same blue as links. A link also signals "there is more to see", so the meanings do not clash
   - Write color names and state names in English
-- Category colors are seven soft tones that tell series apart in charts and diagrams. They are the only derived layer in the palette: fixed values that start from Apple's colors and were adjusted with a checker for color vision separation, lightness band and contrast with the background
+- The color cycle is seven soft tones that tell series apart in charts and diagrams. It is the only derived part of the palette: fixed values that start from Apple's colors and were adjusted with a checker for color vision separation, lightness band and contrast with the background
   - The order of use is a visual contrast cycle: start from Blue, then each time take the color farthest from the colors already used. Light/dark: Blue #2689FF (both) → Orange #E68600/#D47B00 → Purple #C27CE6/#B372D4 → Green #44CB66/#35AC52 → Teal #4DBBCF/#279CB8 → Pink #FF5F7E/#EB5774 → Amber #D9AD00/#B08C00. Dark is the same hue moved into the lightness band of a dark background
   - On white they have less than 3:1 contrast, so a visible label must go with them. The rule to always show the number next to a progress bar or a chart is the fix
   - Past seven, start again from Blue. Before that, first try to group the series or turn them into a table: with color alone, eight or more series do not read anyway
@@ -44,11 +44,11 @@
 ## Typography
 
 - IBM Plex Sans and IBM Plex Sans KR for text, IBM Plex Mono for code. Each medium loads the fonts in its own way, and only PDF uses other fonts
-- Code highlighting colors four tokens only: keywords systemPurple (#AF52DE/#BF5AF2), strings systemRed (#FF3B30/#FF453A), numbers systemBlue (#007AFF/#0A84FF), comments systemGray (#8E8E93). Do not color function or type names, to keep color noise down. Token colors are the same in every language: a fixed color for each category is the usual way of highlighters
+- Code highlighting colors four tokens only: keywords systemPurple (#AF52DE/#BF5AF2), strings systemRed (#FF3B30/#FF453A), numbers systemBlue (#007AFF/#0A84FF), comments systemGray (#8E8E93). Do not color function or type names, to keep color noise down. Token colors are the same in every language: a fixed color for each sort of token is the usual way of highlighters
   - A small script written by hand (about 40 lines, no outside library) finds `pre[data-lang]` and adds the spans when the page runs. Without ECMAScript the code shows in one color
-- Give a code block a language label. Take it from the info string of the Markdown fence (```python) and show it at the top right in the muted color. It tells which syntax to read, so it is information, not decoration. The label has an absolute position and would cover the first line of code, so `padding-top` on `pre` makes room for it
-- Line breaks: set `word-break: keep-all` on the body so that Korean does not break between syllables. By default the browser treats every Korean syllable as a break point. That rule comes from Chinese and Japanese, where one character is one word, and it does not fit Korean: "문서" breaks into 문 and 서
-  - Pair it with `overflow-wrap: break-word`. With keep-all alone, a long run with no spaces goes past the body width, such as an identifier in inline code or a URL. This property breaks only when there is no other way. Code blocks scroll sideways, so it does not apply to them
+- Give a code block a language label. Take it from the info string of the Markdown fence (```python) and show it at the top right in the secondary color. It tells which syntax to read, so it is information, not decoration. The label has an absolute position and would cover the first line of code, so `padding-top` on `pre` makes room for it
+- Line breaks: set `word-break: keep-all` on `body` so that Korean does not break between syllables. By default the browser treats every Korean syllable as a break point. That rule comes from Chinese and Japanese, where one character is one word, and it does not fit Korean: "문서" breaks into 문 and 서
+  - Pair it with `overflow-wrap: break-word`. With keep-all alone, a long run with no spaces goes past the width of main, such as an identifier in inline code or a URL. This property breaks only when there is no other way. Code blocks scroll sideways, so it does not apply to them
   - The cost is a more uneven right edge. It comes with not breaking words, and for Korean text it is easier to read
   - Rejected: `text-wrap: pretty`. It shares out lines better, but Safari added it late, so it looks different from browser to browser
 
@@ -67,7 +67,7 @@
 ### Checklist
 
 - Do not use the native widget of a GFM checkbox (`- [x]`). The OS draws it, so it does not match the type of the document
-- Mark a done item with GFM strikethrough (`~~ ~~`, mapped to `del`) in the muted color. Leave an open item plain
+- Mark a done item with GFM strikethrough (`~~ ~~`, mapped to `del`) in the secondary color. Leave an open item plain
 
 ### Code
 
@@ -87,11 +87,11 @@
 - Colors: the background and text are as in a blockquote, and only the 4px left line takes a meaning color. Success: resolved or confirmed. Warning: needs care or waits for a check. Fail: a reproduced defect or a blocker. Info: background, schedule or assumptions that do not affect a verdict. Do not make colors only for callouts
 - GFM alerts mapping: `[!NOTE]` and `[!TIP]` → Info, `[!WARNING]` and `[!IMPORTANT]` → Warning, `[!CAUTION]` → Fail. Success is a type that GFM does not have, for recording "resolved" in QA documents
 - Do not make a fifth type (the place of purple). Traffic lights plus blue, four colors, is the common practice everywhere, and beyond that the ecosystem has no agreement
-- Use callouts sparingly. Do not stack them, and use them only for content where a reader who skims must stop. When callouts multiply, they have all become body text
+- Use callouts sparingly. Do not stack them, and use them only for content where a reader who skims must stop. When callouts multiply, they have all become plain text
 
-### Muted
+### Secondary
 
-- Document meta (the date and status line), side notes and footnotes step back one level in the muted color (#8E8E93)
+- Document meta (the date and status line), side notes and footnotes step back one level in the secondary color (#8E8E93)
 - The renderer adds it to fixed places such as the meta line. For a side note in the middle of the text, use `<small>`: the HTML standard uses it for side comments, so it fits the second principle
 
 ### Label
@@ -121,7 +121,7 @@
 ### Chip
 
 - A state chip (pass, fail and the like) is a pill with text in a meaning color and a 1px border in the same color. Colored text alone carries the same information, but the pill matches how team tools such as Jira show states
-- A category chip (tag, platform, environment, version) has a border in the border color and text in the muted color. It uses no meaning color, so it is not mistaken for a state
+- A category chip (tag, platform, environment, version) has a border in the border color and text in the secondary color. It uses no meaning color, so it is not mistaken for a state
 - No standard HTML element matches it, so it is an exception to the second principle
 - Give it 2px of vertical margin, so that chips that wrap onto several lines on a narrow screen do not touch
 
@@ -137,25 +137,25 @@
 
 ### Progress Bar
 
-- Use the standard `progress` element. Strip the native widget look with `appearance: none` and the vendor pseudo-elements (`::-webkit-progress-value`, `::-moz-progress-bar`), and paint it with system tokens: the track in the quote background, the fill in soft tone Blue #2689FF, corners of 5px. The vendor pseudo-elements are not standard, but every browser supports them, and they are the only way to control the look while keeping the standard element
+- Use the standard `progress` element. Strip the native widget look with `appearance: none` and the vendor pseudo-elements (`::-webkit-progress-value`, `::-moz-progress-bar`), and paint it with our own colors: the track in the quote background, the fill in soft tone Blue #2689FF, corners of 5px. The vendor pseudo-elements are not standard, but every browser supports them, and they are the only way to control the look while keeping the standard element
 - Always show the number next to it, for example 42/86 or 49%. The bar alone cannot tell the value
 - Put the bar and the number in one flex line. On a narrow screen the number does not wrap, and the bar gets shorter instead
-- The bar fills the body width, as a chart does. The longer the bar, the easier the same difference in ratio is to see, and it shares the visual grammar of charts
+- The bar fills the width of main, as a chart does. The longer the bar, the easier the same difference in ratio is to see, and it shares the visual grammar of charts
 
 ### Chart
 
 - A chart in this system is a set of progress bars. Each row is "label + bar + number", and the bar length is the ratio to the largest value
 - Mark it up as `dl` (`dt` label, `dd` bar, `dd` value), and line up the columns with grid so that the bars start at the same place whatever the label length
 - Do not use a table: grid lines get in the way of comparing bar lengths
-- Put the title above in bold, with the unit in muted text
-- Several series change the fill color in the order of the category colors, with a legend
-- Trend lines, pies and other pictures that are not bars are outside the scope. Discuss them when they are needed
+- Put the title above in bold, with the unit in secondary text
+- Several series change the fill color in the order of the color cycle, with a legend
+- Trend lines, pies and other charts that are not bars are outside the scope. Discuss them when they are needed
 - Rejected: bars drawn by hand in SVG. Standard elements put together carry the same information
 
 ### Timeline
 
 - Points or periods in order, laid out across, as an ordered list (`ol`) with `time` elements
-- Split the body width equally by the number of items, and put a dot in soft tone Blue at the left end of each cell. It is the same blue as the default fill of Progress Bar and Chart. Do not use the link blue: it makes the dot look like something to press
+- Split the width of main equally by the number of items, and put a dot in soft tone Blue at the left end of each cell. It is the same blue as the default fill of Progress Bar and Chart. Do not use the link blue: it makes the dot look like something to press
 - Under the dot, write the date in bold (year, year.month, or a full date), and under that a short text
 - Draw the line only from the first dot to the last. Both ends must be closed, so that the first dot reads as the start and the last as the end. Say that something is still going in words (2023.08–present)
 - The spacing is equal, not to scale. The order of cells reads as the order of time, so do not put overlapping periods in one line
@@ -168,10 +168,10 @@
 - Rejected: mermaid. It places and sizes things itself, so a flow that should be one line bends, lines that go back curve and cross, and the box width changes with each text length
 - Rejected: building a tool that draws for you. Making lines go around each other is close to building mermaid again
 - Markup: put an `svg` inside `<figure class="diagram">`. Add `role="img"` and an `aria-label` that puts the flow into words. `elements/design.css` adds the colors and fonts, so do not write them in the SVG: the SVG is inside the page, so one copy serves light and dark. The live example is `elements/examples/diagram.html`
-- Size: draw at real size. Give `width`, `height` and `viewBox` the same values, and do not stretch or shrink it. The width is at most 660px, the 700px body minus the left and right padding. When it overflows, do not make the text smaller: reduce the box width, the spacing or the descriptions, or split the line. On a narrower screen it scrolls sideways like a table
+- Size: draw at real size. Give `width`, `height` and `viewBox` the same values, and do not stretch or shrink it. The width is at most 660px, the 700px of main minus the left and right padding. When it overflows, do not make the text smaller: reduce the box width, the spacing or the descriptions, or split the line. On a narrower screen it scrolls sideways like a table
 - Boxes: boxes with the same role have the same width and height in one diagram. Place the main flow on one row or one column with equal gaps, and line up both ends of stacked boxes. Corner 5, line width 1. A step (`step`) has the background color with the border color, and an input or a reference (`reference`) has the quote background with the quote border color
-- Text in a box: centered. The name (`name`) is 12px bold, with a description under it in 11px muted text
-- Lines: draw only across and down, and turn at right angles. Start and end at a box border. A solid line (`flow`) is the main flow. A dashed line (`side-flow`) is a flow that goes back, an exception, or a reference. Muted color, width 1.2
+- Text in a box: centered. The name (`name`) is 12px bold, with a description under it in 11px secondary text
+- Lines: draw only across and down, and turn at right angles. Start and end at a box border. A solid line (`flow`) is the main flow. A dashed line (`side-flow`) is a flow that goes back, an exception, or a reference. Secondary color, width 1.2
 - Lines that go back: do not pass between boxes; go around outside them. When there are several, do not put them all on one side; split them above and below or left and right, and keep parallel lines more than 16px apart
 - Branching lines: stack the next boxes lined up in one row, and write the condition on each line
 - Text on a line (`line-text`): set it on the middle of the line. A border in the background color hides the line behind it, so the line looks cut. Space the boxes wide enough that the line shows on both sides of the text. Write the text after the line behind it
@@ -180,32 +180,32 @@
 
 ### Image
 
-- `![description](path)` mapped to `img`. Shrink it to the body width (`max-width: 100%`) and keep its ratio (`height: auto`), so that a large image does not push the page sideways on a phone
-- A photo inside a paragraph shrinks to at most 480px high and sits in the center, so that a tall photo does not take a whole screen. Space opens on both sides as it shrinks
+- `![description](path)` mapped to `img`. Shrink it to the width of main (`max-width: 100%`) and keep its ratio (`height: auto`), so that a large image does not push the page sideways on a phone
+- An image inside a paragraph shrinks to at most 480px high and sits in the center, so that a tall one does not take a whole screen. Space opens on both sides as it shrinks
 - Do not leave the alt text (`[description]`) empty. Screen readers, and screens that cannot load the image, read only this
 - No caption: Markdown syntax has none
 
 ### Floating TOC
 
-- The blog, artifacts and the wiki have a table of contents of h2 and h3 to the right of the body, on screens 1200px wide or wider. `elements/toc.js` makes it when the page runs. It is not printed
+- The blog, artifacts and the wiki have a floating TOC of h2 and h3 to the right of main, on screens 1200px wide or wider. `elements/toc.js` makes it when the page runs. It is not printed
 - Show it when the page has two or more h2, or any h3. A page with a single h2 has none
-- The section being read, or the one the reader pressed, is in the body text color. The other items are in muted text, and the line on the left stays in the border color. When the whole page fits on the screen, nothing is marked until the reader presses an item
-- Do not put a table of contents in the body. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
+- The section being read, or the one the reader pressed, is in the text color. The other items are in secondary text, and the line on the left stays in the border color. When the whole page fits on the screen, nothing is marked until the reader presses an item
+- Do not put a list of the headings in main. On a narrow screen or without ECMAScript, the reader scrolls without one
 
 ### Heading Anchor
 
 - Hybrid. The standard path is a real link next to the heading, an icon `<a href="#id">` that shows on hover: keyboard focus, screen readers and right-click copy work through it
-- The heading itself is the large click target: click or tap it to go to its section (an ECMAScript enhancement, `cursor: pointer`)
-- Do not wrap the heading text in a link: Safari Reader would render the heading as a link and look messy. A separate icon is dropped in Reader, so the heading stays clean. That is why the icon exists
+- The heading itself is the large area to press: press it to go to its section (an ECMAScript enhancement, `cursor: pointer`)
+- Do not wrap the heading text in a link: Safari Reader would render the heading as a link. A separate icon is dropped in Reader. That is why the icon exists
 - The icon is always in the DOM and shows only by opacity: adding and removing it shakes the underline. It does not take the visited color: it is a tool, not a content link
-- Pressing the icon goes to the section and puts its address on the clipboard, then the icon turns into a check in a circle for 1.5 seconds to show that it was copied. The color stays the same; only the shape changes
-- The icon is one muted color in every state: visited, hover and focus. On devices with a mouse, the underline on the heading text shows that it can be pressed. Screen readers hear the same through a status area. What they hear is in English on an English page (`lang`), and in Korean on any other page
-- Pressing a heading goes to it and keeps its icon visible, so on a phone with no hover a second tap copies in the same way. It is a mark on the pressed heading, not a hover rule, so hover does not eat the first tap
+- Pressing the icon goes to the section and puts its URL on the clipboard, then the icon turns into a check in a circle for 1.5 seconds to show that it was copied. The color stays the same; only the shape changes
+- The icon is one secondary color in every state: visited, hover and focus. On devices with a mouse, the underline on the heading text shows that it can be pressed. Screen readers hear the same through a status area. What they hear is in English on an English page (`lang`), and in Korean on any other page
+- Pressing a heading goes to it and keeps its icon visible, so on a phone with no hover a second press copies in the same way. It is a mark on the pressed heading, not a hover rule, so hover does not take the first press
 
 ## Media
 
 - Four media carry the same rules: the blog, artifacts, the wiki and PDF. The sections above apply to all four, and this section holds only what differs by medium
-- The shared layer that makes the elements is `elements/`. What a medium adds has its own folder: `blog/`, `artifact/` and `pdf/`
+- The shared layer that makes the elements is `elements/`. What a medium adds has its own directory: `blog/`, `artifact/` and `pdf/`
 - GitHub is not a medium made with these rules. It is where people read the Markdown source of a repository, so it has a section of its own
 - Do not keep a copy of this document anywhere else
 
@@ -213,9 +213,9 @@
 
 - Host the woff2 files that IBM splits and ships itself. Rejected: a CDN, which is an outside dependency. Do not make subsets yourself, because of the Reserved Font Name "Plex" of IBM Plex: a changed file cannot be shipped again under that name. How to make the files again is at the top of `elements/fonts/fonts.css`
 - The theme follows the system setting only. There is no switch: a switch needs saved state, and that would be the only state this site has
-- The header (the site menu and the line under it) stays at the top of the screen while you scroll. `scroll-padding-top` stops a heading reached by a link just below the header, so the header does not hide it, and the Floating TOC uses the same value as its line for the current section
+- The header (the site menu and the line under it) stays at the top of the screen while you scroll. `scroll-padding-top` stops a heading reached by a link just below the header, so the header does not hide it, and the floating TOC uses the same value as its line for the current section
 - The menu stands in the same place on every page. A scroll bar takes room only on a long page, so `scrollbar-gutter: stable` keeps that room on every page. Without it, the menu and the text move sideways when you go from a long page to a short one
-- The menu is in muted text, so it does not look like a link in the body. The current place is in the body text color with a link blue line under it. Mark it with `aria-current`, not a class: `page` on the page the menu points to, `true` on the pages below it
+- The menu is in secondary text, so it does not look like a link in main. The current item is in the text color with a link blue line under it. Mark it with `aria-current`, not a class: `page` on the page the menu points to, `true` on the pages below it
 - The language chip stands at the right end of the menu line. It is a Chip with the border color and link blue text, because it is a link, and it names only the language you can change to
 - On screens 350px wide or narrower, the space between the menu items gets smaller, so that four items and the chip stay on one line
 - Print gives the same look as the screen. A reader who prints is that interested, so the text must read fully on paper too
@@ -223,7 +223,7 @@
   - Leave out the menu, the footer, the previous and next post links, and heading anchors: they are for pressing, and of no use on paper
   - Do not split cards, tables, callouts, code blocks or diagrams across pages, and keep a heading on the same page as what follows it. Anything longer than a page is cut
   - Wrap long code lines so that they all print: paper cannot scroll sideways
-  - Write the address next to an outside link, even next to a link whose text already shows the address: CSS cannot compare the text with the address
+  - Write the URL next to an outside link, even next to a link whose text already shows the URL: CSS cannot compare the text with the URL
 
 ### Artifact
 
@@ -237,21 +237,21 @@
 - It defines four new elements. Deck is the sideways scroller that holds the slides, Slide is one slide, Eyebrow is the position line at the top of a slide, and Deck Bar is the band fixed to the bottom of the screen. The band holds a list of Segments, one for each slide, and the page number, and each Segment is a link to its slide. The markup is an ordered list with `aria-current` on the current segment: it is a list of slides with the current one marked, so the meaning fits
 - A two-column comparison box is not a new element but a Card Grid fixed to two columns. Do not give it a name of its own
 - Fix the band to the screen. Page numbers placed on each slide with an absolute position would move sideways with the slides and fly around on every turn
-- The current segment uses the link token. The segment really is a link, so there is no reason for a new color. Do not use the category colors: they tell chart series apart, and the current segment is not a series
+- The current segment uses the link color. The segment really is a link, so there is no reason for a new color. Do not use the color cycle: it tells chart series apart, and the current segment is not a series
 - On narrow screens (below 640px), hide the segments and keep only the current slide name and the page number. Past ten slides, one segment becomes too narrow for any text
 - In print, undo the sideways layout, put one slide on each page, and leave out the band
 - It breaks only two base rules. Every other rule applies as it is:
-  - It breaks the 700px body width of Layout. A slide uses the full screen width and only the inner box is 980px, but paragraphs keep 65ch, so a line stays a width the eye can follow, which was the aim of the original rule
-  - The ban on hero headers in Layout does not cover the cover slide. In a medium where one slide is one screen, that is what the first slide does, and it holds no more than the h1 and the meta line. Once a picture or a gradient goes on it, it is a hero
-- ECMAScript only builds the band, follows the current slide, and turns slides with keys and the wheel. The band is not written in HTML: slide names would then be written in two places, the slide and the band, and there would be two sources. Read from the slides, there is one source. CSS alone cannot do it: scroll-driven animation gives only a ratio, and `:target` reacts only to clicks and misses swipes. Without ECMAScript there is no band, and the position line at the top of each slide and scrolling sideways by hand keep the document readable
+  - It breaks the 700px width of main in Layout. A slide uses the full screen width and only the inner box is 980px, but paragraphs keep 65ch, so a line stays a width the eye can follow, which was the aim of the original rule
+  - The ban on hero headers in Layout does not cover the cover slide. In a medium where one slide is one screen, that is what the first slide does, and it holds no more than the h1 and the meta line. Once an image or a gradient goes on it, it is a hero
+- ECMAScript only builds the band, follows the current slide, and turns slides with keys and the wheel. The band is not written in HTML: slide names would then be written in two places, the slide and the band, and there would be two sources. Read from the slides, there is one source. CSS alone cannot do it: scroll-driven animation gives only a ratio, and `:target` reacts only to a press and misses swipes. Without ECMAScript there is no band, and the position line at the top of each slide and scrolling sideways by hand keep the document readable
 - How much goes on one slide is not set here. When a slide overflows, it scrolls down inside the slide, and that is as far as this document goes. The amount is judged where the briefing is made
 
 ### Wiki
 
-- The header is the same as on the blog: the menu at the top, with the current place marked. There is no list of pages next to the body. The Floating TOC of the page stays on the right
-- The menu holds the top folders and pages. A folder is a link to a page that lists what is in it
-- When a page is two or more folders deep, the path of its folders stands above the title in muted text, with `>` between the folders. With one folder, the menu already shows the place, so there is no path
-- Folders go at most three levels deep, the same limit as List
+- The header is the same as on the blog: the menu at the top, with the current item marked. There is no list of pages next to main. The floating TOC of the page stays on the right
+- The menu holds the top directories and pages. A directory is a link to a page that lists what is in it
+- When a page is two or more directories deep, the path of its directories stands above the title in secondary text, with `>` between them. With one directory, the menu already shows the place, so there is no path
+- Directories go at most three levels deep, the same limit as List
 
 ### PDF
 
@@ -263,9 +263,9 @@
 - Sizes and spacing are the same in every PDF. Do not change them with a document's CSS: when each document is a little smaller, they stop looking made by the same person
   - Page margins: top 12mm, left and right 12.4mm, bottom 14mm. The page number goes at the right of the bottom margin
   - Headings: h1 28px, h2 24px, h3 17px
-  - Body and lists: text 14px, line height 22px
+  - Paragraphs and lists: text 14px, line height 22px
   - Tables: text 12px, line height 18px, cell padding 6px
-  - Muted text, footnotes, timelines: text 11px, line height 17px
+  - Secondary text, footnotes, timelines: text 11px, line height 17px
 - Print light colors and light diagrams even when the system uses the dark theme
 
 #### Diagrams
@@ -276,10 +276,10 @@
 
 #### Page breaks
 
-A unit is one `section` directly under the body. These steps keep the first line of a unit from staying alone at the bottom of a page, and its last line or two from falling alone onto the next page.
+A unit is one `section` directly under `main` or `body`. These steps keep the first line of a unit from staying alone at the bottom of a page, and its last line or two from falling alone onto the next page.
 
 1. Do not cut a unit that fits on one page. When it does not fit in the space left, move the whole unit to the next page.
-2. When a unit is a little longer than a page, shrink the spacing of that unit only, 1px at a time, and stop as soon as it fits. Shrink at most 2px: more, and the lines look stuck together. Body text shrinks its line height, and tables shrink their line height and the top and bottom cell padding together. Do not shrink the text size, letter spacing, scale or page margins.
+2. When a unit is a little longer than a page, shrink the spacing of that unit only, 1px at a time, and stop as soon as it fits. Shrink at most 2px: more, and the lines look stuck together. Paragraphs shrink their line height, and tables shrink their line height and the top and bottom cell padding together. Do not shrink the text size, letter spacing, scale or page margins.
 3. When it still does not fit, go back to the default spacing and move whole tables or paragraphs to the next page one at a time, starting from the last. A list counts each top item as one paragraph. A heading, and a bold name line above a table or a list, moves together with what is right under it. Rejected: moving the large blocks grouped by headings first, because the earlier page can end up nearly empty.
 4. Close tables on every page. Split only a table longer than a page, between rows where it stands, and repeat the header row on the next page. When only a row or two are left on the last page, try to pull them onto the page before by shrinking the spacing of the whole table as in the second step.
 5. Two columns fill the left column first, then move on to the right column. Do not move content out of the left column even when the right column is empty. Write a table that continues as one table in HTML: the tool splits and closes it where the column breaks.
@@ -287,7 +287,7 @@ A unit is one `section` directly under the body. These steps keep the first line
 
 #### Footnotes
 
-- Put footnotes in one column at the bottom of the same page as the numbered text. Do not attach them right after the text. On a portrait page they go on the left, and on a landscape page in the place of the right column, even when the body has one column
+- Put footnotes in one column at the bottom of the same page as the numbered text. Do not attach them right after the text. On a portrait page they go on the left, and on a landscape page in the place of the right column, even when the text has one column
 - Number them in order of appearance from 1 on each page. The tool numbers them again after it breaks the pages, whatever the numbers in the HTML
 - Do not add links back to the text (↩)
 
@@ -295,7 +295,7 @@ A unit is one `section` directly under the body. These steps keep the first line
 
 ```sh
 swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
-swift pdf/CheckPDF.swift <PDF> <page count> <portrait|landscape> <folder for images>
+swift pdf/CheckPDF.swift <PDF> <page count> <portrait|landscape> <directory for images>
 ```
 
 - `ExportPDF.swift` reads `elements/design.css` and `pdf/pdf.css` from this repository and applies them. The HTML does not need to load them, and a repository that uses them keeps no copy. A layout that only one document uses stays in that repository's CSS
@@ -308,13 +308,13 @@ swift pdf/CheckPDF.swift <PDF> <page count> <portrait|landscape> <folder for ima
 
 ### GitHub
 
-- GitHub removes the `style` and `class` attributes when it renders Markdown. So the whole visual layer becomes GitHub's: the body and code fonts are GitHub's system stack, and light and dark are GitHub's themes. IBM Plex and the iOS system colors have no place, and only structure and meaning remain. The results below were checked on the HTML that the GitHub Markdown API actually returned
+- GitHub removes the `style` and `class` attributes when it renders Markdown. So the whole visual layer becomes GitHub's: the text and code fonts are GitHub's system stack, and light and dark are GitHub's themes. IBM Plex and the iOS system colors have no place, and only structure and meaning remain. The results below were checked on the HTML that the GitHub Markdown API actually returned
 - Kept as they are: blockquote, callout (GFM alerts), table (with colspan and align), strikethrough for done items, Highlight `mark`, Label `kbd`, mermaid diagrams, Details, heading anchors (GitHub makes them), footnotes, dividers, images (GitHub wraps them in a link to the original). Code blocks are kept too, but the highlighting uses GitHub's palette and the language label does not show
 - Five elements step down:
   - Progress Bar: the `progress` tag is removed, so keep only the number. The rule already says to show the number, so no information is lost
   - Chart: becomes a table of labels and numbers. The reason a table was rejected, that grid lines get in the way of comparing bars, goes away when there are no bars
-  - Muted: `small` is removed, so move it to a footnote. The aim, stepping back one level, is the same
+  - Secondary: `small` is removed, so move it to a footnote. The aim, stepping back one level, is the same
   - Tile Grid: `dl` survives, and only the box goes
   - Timeline: stays an ordered list with dates
-- Cannot be used: Chip, Card Grid (`article` is removed), the category and meaning colors in general, and the line break rule in Typography: there is no way to stop GitHub from breaking Korean between syllables. Rejected: shields.io badge images in place of chips, because they are an outside dependency, which the principles rule out
+- Cannot be used: Chip, Card Grid (`article` is removed), the color cycle and the meaning colors in general, and the line break rule in Typography: there is no way to stop GitHub from breaking Korean between syllables. Rejected: shields.io badge images in place of chips, because they are an outside dependency, which the principles rule out
 - It is no accident that the elements that follow the principles nearly all pass. GitHub's filter removes made-up classes, inline styles and extensions outside the standard, which points the same way as the two principles in Document elements. That is also why the chip, the one accepted exception, is the first to drop

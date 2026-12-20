@@ -25,7 +25,7 @@ Ordered lists go decimal → lower-alpha → lower-roman, and unordered lists go
 
 ### Checklist
 
-A done item is the rendering of GFM strikethrough `~~done~~`: it maps to the standard `del` element and takes the muted color. An open item stays plain. Rejected: the native widget of a GFM checkbox (`- [ ]`). The OS draws it, so it does not match the type of the document.
+A done item is the rendering of GFM strikethrough `~~done~~`: it maps to the standard `del` element and takes the secondary color. An open item stays plain. Rejected: the native widget of a GFM checkbox (`- [ ]`). The OS draws it, so it does not match the type of the document.
 
 - ~~Check the staging deploy~~
 - ~~Prepare eight test accounts~~
@@ -69,9 +69,9 @@ Use it to give a state by putting a meaning-color line on the blockquote shape. 
 - Rejected: going back to a `div`, as GitHub renders it. The standard mapping of the `>` syntax is blockquote, so the first principle wins. A callout may hold your own sentences without misuse, because the `[!TYPE]` marker declares the meaning in a dialect structure
 - There are no colors only for callouts: they reuse the meaning colors. GFM mapping: NOTE and TIP → Info, WARNING and IMPORTANT → Warning, CAUTION → Fail
 - Do not make a fifth type (the place of purple). Four colors is the common practice everywhere, and colors stay minimal
-- Use them sparingly. When they multiply, they have all become body text
+- Use them sparingly. When they multiply, they have all become plain text
 
-### Muted
+### Secondary
 
 Information that you may read or skip steps back one level. The renderer adds it to the document meta line, and in the middle of the text you write it with the `small` element, <small>like this: the HTML standard element for side comments.</small>
 
@@ -117,19 +117,19 @@ The element used most. 1px cell borders, the header row in the quote background,
 
 | Case | Platform | Result | Note |
 |---|---|---|---|
-| Sign-up — email verification | <span class="chip tag">iOS</span> <span class="chip tag">Android</span> | <span class="chip ok">PASS</span> | — |
-| Screen shown when entering without login | <span class="chip tag">Web</span> | <span class="chip warn">Needs check</span> | Spec 1-4 and 2-5 disagree (G-009) |
+| Sign-up — email verification | <span class="chip tag">iOS</span> <span class="chip tag">Android</span> | <span class="chip success">PASS</span> | — |
+| Screen shown when entering without login | <span class="chip tag">Web</span> | <span class="chip warning">Needs check</span> | Spec 1-4 and 2-5 disagree (G-009) |
 | Receipt for the switch to a subscription | <span class="chip tag">qa</span> | <span class="chip fail">FAIL</span> | `receipt_id` null |
 
 - Cell padding is 8–12px
-- Wrap a wide table in `table-scroll` so that it does not go past the body width
+- Wrap a wide table in `table-scroll` so that it does not go past the width of main
 - The outer corners follow the radius rule of the Information group. `border-collapse: collapse` ignores the radius, so the table uses `separate`, and the inner lines are drawn only on the right and bottom of each cell
 
 ### Chip
 
-A state chip has text in a meaning color with a border in the same color, and a category chip (tag, platform, environment, version) is gray. It is the only body element with no matching standard HTML element.
+A state chip has text in a meaning color with a border in the same color, and a category chip (tag, platform, environment, version) is gray. It is the only element with no matching standard HTML element.
 
-State: <span class="chip ok">PASS</span> <span class="chip warn">Needs check</span> <span class="chip fail">FAIL</span> <span class="chip info">Note</span>
+State: <span class="chip success">PASS</span> <span class="chip warning">Needs check</span> <span class="chip fail">FAIL</span> <span class="chip info">Note</span>
 
 Category: <span class="chip tag">iOS</span> <span class="chip tag">Android</span> <span class="chip tag">Web</span> <span class="chip tag">qa</span> <span class="chip tag">v5.2.0</span>
 
@@ -159,12 +159,12 @@ For independent units of content side by side. It maps to `article`. Data where 
 <article>
 <p class="card-title"><strong>Sign-up</strong></p>
 <p>Email, social login, invite link</p>
-<p><span class="chip ok">PASS</span></p>
+<p><span class="chip success">PASS</span></p>
 </article>
 <article>
 <p class="card-title"><strong>Payment</strong></p>
 <p>Adding a card, retry, receipts</p>
-<p><span class="chip warn">Needs check</span></p>
+<p><span class="chip warning">Needs check</span></p>
 </article>
 <article>
 <p class="card-title"><strong>Notifications</strong></p>
@@ -182,9 +182,9 @@ The progress of one value. It is the standard `progress` element itself, and it 
 
 <p class="progress-line"><progress value="42" max="86"></progress> <span>42/86 run <small>(49%)</small></span></p>
 
-- Strip the native widget look and paint it with system tokens. The vendor pseudo-elements are not standard, but they are the only way to keep the standard element
+- Strip the native widget look and paint it with our own colors. The vendor pseudo-elements are not standard, but they are the only way to keep the standard element
 - Put the bar and the number in one flex line, so that the number does not wrap on a phone
-- The bar fills the body width, as a chart does: the longer the bar, the easier the ratio is to read
+- The bar fills the width of main, as a chart does: the longer the bar, the easier the ratio is to read
 - Corners of 5px, the one radius of the system
 
 ### Chart
@@ -199,27 +199,27 @@ A chart is a set of progress bars. Each row is "label + bar + number", and the b
 <dt>P2</dt><dd><progress value="8" max="63"></progress></dd><dd>8</dd>
 </dl>
 
-When the rows are different series, use the Color Cycle in its order. Below, all seven cycle colors are used. Bars for the categories of one measure, like P0, P1 and P2 above, use one color by default. Coloring each bar differently is the "rainbow bar" mistake, where color adds no information: split the colors only when each row is a series of its own.
+When the rows are different series, use the color cycle in its order. Below, all seven colors are used. Bars for the parts of one measure, like P0, P1 and P2 above, use one color by default. Coloring each bar differently is the "rainbow bar" mistake, where color adds no information: split the colors only when each row is a series of its own.
 
 **QA work by platform** <small>unit: items</small>
 
 <dl class="chart">
 <dt>iOS</dt><dd><progress value="32" max="32"></progress></dd><dd>32</dd>
-<dt>Android</dt><dd><progress class="s2" value="27" max="32"></progress></dd><dd>27</dd>
-<dt>Web</dt><dd><progress class="s3" value="21" max="32"></progress></dd><dd>21</dd>
-<dt>Desktop</dt><dd><progress class="s4" value="17" max="32"></progress></dd><dd>17</dd>
-<dt>API</dt><dd><progress class="s5" value="12" max="32"></progress></dd><dd>12</dd>
-<dt>Admin</dt><dd><progress class="s6" value="9" max="32"></progress></dd><dd>9</dd>
-<dt>Infra</dt><dd><progress class="s7" value="5" max="32"></progress></dd><dd>5</dd>
+<dt>Android</dt><dd><progress class="series-2" value="27" max="32"></progress></dd><dd>27</dd>
+<dt>Web</dt><dd><progress class="series-3" value="21" max="32"></progress></dd><dd>21</dd>
+<dt>Desktop</dt><dd><progress class="series-4" value="17" max="32"></progress></dd><dd>17</dd>
+<dt>API</dt><dd><progress class="series-5" value="12" max="32"></progress></dd><dd>12</dd>
+<dt>Admin</dt><dd><progress class="series-6" value="9" max="32"></progress></dd><dd>9</dd>
+<dt>Infra</dt><dd><progress class="series-7" value="5" max="32"></progress></dd><dd>5</dd>
 </dl>
 
-- Several series take the Color Cycle in its order, with a legend. Trend lines and pies are outside the scope
+- Several series take the color cycle in its order, with a legend. Trend lines and pies are outside the scope
 - Rejected: inline SVG drawn by hand, and a table. Grid lines get in the way of comparing bar lengths, and standard elements carry the same information
 - Rejected: `meter`. Browsers paint it green and yellow on their own, which clashes with the meaning colors
 
 ### Timeline
 
-Points or periods in order, laid out across. It is an ordered list (`ol`) with `time` elements. The body width is split equally by the number of items, with a dot at the left end of each cell. The line runs only from the first dot to the last.
+Points or periods in order, laid out across. It is an ordered list (`ol`) with `time` elements. The width of main is split equally by the number of items, with a dot at the left end of each cell. The line runs only from the first dot to the last.
 
 <ol class="timeline">
 <li><time datetime="2026-10">2026.10</time>Plan fixed</li>
@@ -237,20 +237,20 @@ Points or periods in order, laid out across. It is an ordered list (`ol`) with `
 
 Draw flows and state changes by writing the positions of boxes, lines and text directly in SVG. The live example is [elements/examples/diagram.html](../elements/examples/diagram.html). When you finish drawing, run `swift elements/CheckDiagram.swift <file>` to find overlapping text.
 
-- Put it inside the page and take the colors from tokens: one copy serves light and dark, and it follows the fonts of the page
+- Put it inside the page and take the colors from the page: one copy serves light and dark, and it follows the fonts of the page
 - On a narrow screen it scrolls sideways. Shrunk to fit the width, its text cannot be read on a phone
 - Rejected: mermaid. Lines that go back curve and cross, and the blog had to draw it in a browser at deploy time and embed the fonts
 - Rejected: a tool that draws for you. A check tool finds only the overlaps that come from coordinates written by hand
 
 ### Image
 
-Insert it with `![description](path)`. When it is wider than the body, it shrinks and keeps its ratio. The height is at most 480px, in the center. Do not leave the alt text empty.
+Insert it with `![description](path)`. When it is wider than main, it shrinks and keeps its ratio. The height is at most 480px, in the center. Do not leave the alt text empty.
 
 ![Toby looks out through the round door of a quilted dog house](../elements/examples/toby.jpg)
 
 - It is the standard `img` mapping (`max-width: 100%`, `height: auto`)
 - No caption: Markdown syntax has none
-- The 480px limit keeps a tall photo from taking a whole screen. Space opens on both sides as it shrinks. Corners of 5px
+- The 480px limit keeps a tall image from taking a whole screen. Space opens on both sides as it shrinks. Corners of 5px
 
 ## Navigation
 
@@ -267,32 +267,32 @@ Fold long appendices, logs and sources with `<details>`. It is a standard HTML e
 
 ### Floating TOC
 
-On wide screens a table of contents of h2 and h3 stays to the right of the body. The live example shows in the artifact made from this document, in a wide window: `elements/toc.js` makes it and `elements/design.css` places it. The section being read is marked, and pressing an item goes to that section. The text is Muted, the line is Border, and the mark is Text: all reused, so there is no new color.
+On wide screens a floating TOC of h2 and h3 stays to the right of main. The live example shows in the artifact made from this document, in a wide window: `elements/toc.js` makes it and `elements/design.css` places it. The section being read is marked, and pressing an item goes to that section. The text is Secondary, the line is Border, and the mark is Text: all reused, so there is no new color.
 
 - It shows only on screens 1200px wide or wider, and not on paper
 - It shows when the page has two or more h2, or any h3
-- ECMAScript makes it from h2 and h3. Without ECMAScript there is no table of contents, and the body stays whole
-- It has its own file, apart from `design.js`: a document that loads `design.js` does not always want a table of contents
-- There is no table of links at the top of the body. On a narrow screen or without ECMAScript, the reader scrolls with no table of contents
+- ECMAScript makes it from h2 and h3. Without ECMAScript there is none, and main stays whole
+- It has its own file, apart from `design.js`: a document that loads `design.js` does not always want a floating TOC
+- There is no list of links at the top of main. On a narrow screen or without ECMAScript, the reader scrolls without one
 - The current section is the last heading past the reading line. The reading line is `scroll-padding-top` below the top of the screen, so it also works on the blog, where the header stays at the top. At the end of the page the mark stays on that heading. A pressed heading that cannot reach the line is marked too, until the reader scrolls away from the end. Back at the top, nothing is marked. When the whole page fits on the screen, only a pressed heading is marked
 - Rejected: IntersectionObserver. It tells only the order in which headings came into the top quarter of the screen, so pressing an h2 marked the h3 that came in with it
 
 ### Heading Anchor
 
-The live example is the h2 and h3 of the artifact made from this document, where `elements/design.js` adds the behavior. Hovering over a heading shows an icon (a real link), and clicking or tapping anywhere on the heading goes to that section.
+The live example is the h2 and h3 of the artifact made from this document, where `elements/design.js` adds the behavior. Hovering over a heading shows an icon (a real link), and pressing anywhere on the heading goes to that section.
 
-- Hybrid: the real link carries the standard path (keyboard, screen readers, right-click copy), and the heading carries the large click target (an ECMAScript enhancement). The heading is not wrapped in a link, because Reader mode would render the heading as a link
+- Hybrid: the real link carries the standard path (keyboard, screen readers, right-click copy), and the heading carries the large area to press (an ECMAScript enhancement). The heading is not wrapped in a link, because Reader mode would render the heading as a link
 - The icon is an inline SVG, not a CDN icon
 - The icon is always in the DOM and shows by opacity. Adding and removing it on hover shook the underline
-- Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first tap as a hover and needed two taps
-- Pressing the icon goes to the section and copies its address to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
+- Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first press as a hover and needed two
+- Pressing the icon goes to the section and copies its URL to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
 - Rejected: a square check, which reads as a form checkbox. Apple's SF Symbols are licensed for Apple platforms only and cannot be used on the web, so only their shape was a reference
-- Pressing a heading goes to it and keeps its icon visible, so a second tap copies on a phone too, as on a computer. It is a mark on the pressed heading, not a hover rule, so the two-tap problem does not come back
-- The icon is one Muted color in every state, and the focus ring takes the icon color too. The underline on the heading text shows that it can be pressed: the heading itself is the large click target, and an SVG icon gets no text underline
+- Pressing a heading goes to it and keeps its icon visible, so a second press copies on a phone too, as on a computer. It is a mark on the pressed heading, not a hover rule, so the problem of two presses does not come back
+- The icon is one Secondary color in every state, and the focus ring takes the icon color too. The underline on the heading text shows that it can be pressed: the heading itself is the large area to press, and an SVG icon gets no text underline
 
 ## Colors
 
-Use as few colors as you can. For a new use, reuse a token from the layers below instead of adding a color. Adding to the palette is the last resort. There are four layers: the base, four gray roles, six Apple primaries, and seven soft tones, the only derived layer.
+Use as few colors as you can. For a new use, reuse a color from the groups below instead of adding one. Adding to the palette is the last resort. There are four groups: the base, four gray roles, six Apple primaries, and seven soft tones, the only derived group.
 
 ### Base
 
@@ -307,7 +307,7 @@ There are four roles. Surface, line and text are different jobs on different gro
 
 | Name | Job | Light | Dark |
 |---|---|---|---|
-| Muted | secondary text (meta, table of contents, category chips, done items) | `#8E8E93` | `#8E8E93` |
+| Secondary | text that matters less (meta, floating TOC, category chips, done items) | `#8E8E93` | `#8E8E93` |
 | Border | line on the background (hr, table cells) | `#C6C6C8` | `#38383A` |
 | Fill | surface (quote, code, callout, tile) | `#F2F2F7` | `#1C1C1E` |
 | Fill Border | line on a surface | `#D1D1D6` | `#3A3A3C` |

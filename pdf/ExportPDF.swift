@@ -1,5 +1,5 @@
-// HTML 한 벌을 A4 PDF 하나로 뽑는다. 규칙은 rules/DESIGN.md 'PDF', 쪽을 나누는 일은 pdf.js.
-// 사용법: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
+// Exports one HTML file as one A4 PDF. The rules are in rules/DESIGN.md 'PDF', and pdf.js breaks the pages.
+// Usage: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
 
 import AppKit
 import PDFKit
@@ -31,22 +31,22 @@ func fail(_ message: String) -> Never {
 
 let arguments = CommandLine.arguments
 guard arguments.count == 4, ["portrait", "landscape"].contains(arguments[3]) else {
-    fail("사용법: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>")
+    fail("Usage: swift pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>")
 }
 let htmlURL = URL(fileURLWithPath: arguments[1])
 let pdfURL = URL(fileURLWithPath: arguments[2])
 let isLandscape = arguments[3] == "landscape"
 
-let pdfFolder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-let designFolder = pdfFolder.deletingLastPathComponent()
+let pdfDirectory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+let designDirectory = pdfDirectory.deletingLastPathComponent()
 
-// CSS의 1px은 1/96인치, PDF의 1pt는 1/72인치다.
+// 1px in CSS is 1/96 inch, and 1pt in PDF is 1/72 inch.
 let pointsPerPixel = 72.0 / 96.0
 let portraitSize = CGSize(width: 210 / 25.4 * 72, height: 297 / 25.4 * 72)
 let paperSize = isLandscape ? CGSize(width: portraitSize.height, height: portraitSize.width) : portraitSize
 
 func read(_ url: URL) -> String {
-    guard let text = try? String(contentsOf: url, encoding: .utf8) else { fail("읽지 못함: \(url.path)") }
+    guard let text = try? String(contentsOf: url, encoding: .utf8) else { fail("Cannot read: \(url.path)") }
     return text
 }
 
@@ -54,9 +54,9 @@ func designCommit() -> String {
     let git = Process()
     let output = Pipe()
     git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
-    git.arguments = ["-C", designFolder.path, "describe", "--always", "--dirty", "--exclude", "*"]
+    git.arguments = ["-C", designDirectory.path, "describe", "--always", "--dirty", "--exclude", "*"]
     git.standardOutput = output
-    guard (try? git.run()) != nil else { fail("git을 실행하지 못함") }
+    guard (try? git.run()) != nil else { fail("Cannot run git") }
     let data = output.fileHandleForReading.readDataToEndOfFile()
     git.waitUntilExit()
     return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -76,16 +76,16 @@ func exportPDF(from webView: WKWebView) async throws {
         await document.fonts.ready;
         await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
         """,
-        arguments: ["designCSS": read(designFolder.appending(path: "elements/design.css")), "pdfCSS": read(pdfFolder.appending(path: "pdf.css"))],
+        arguments: ["designCSS": read(designDirectory.appending(path: "elements/design.css")), "pdfCSS": read(pdfDirectory.appending(path: "pdf.css"))],
         contentWorld: .page)
     let result = try await webView.callAsyncJavaScript(
-        read(pdfFolder.appending(path: "pdf.js")) + "\nreturn composeSheets(isLandscape);",
+        read(pdfDirectory.appending(path: "pdf.js")) + "\nreturn composePages(isLandscape);",
         arguments: ["isLandscape": isLandscape], contentWorld: .page)
     let composition = try JSONDecoder().decode(Composition.self, from: Data((result as! String).utf8))
 
     composition.adjustments.forEach { print($0) }
     guard composition.failures.isEmpty, let pages = composition.pages else {
-        fail(composition.failures.joined(separator: "\n") + "\nPDF를 만들지 않음")
+        fail(composition.failures.joined(separator: "\n") + "\nNo PDF was made")
     }
 
     let data = NSMutableData()
@@ -119,19 +119,19 @@ func exportPDF(from webView: WKWebView) async throws {
             document.page(at: index)!.addAnnotation(annotation)
         }
     }
-    guard document.write(to: pdfURL) else { fail("쓰지 못함: \(pdfURL.path)") }
-    print("\(pages.count)쪽, design \(designCommit())")
+    guard document.write(to: pdfURL) else { fail("Cannot write: \(pdfURL.path)") }
+    print("Pages: \(pages.count), design \(designCommit())")
 }
 
 final class PDFExporter: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         Task { @MainActor in
-            do { try await exportPDF(from: webView) } catch { fail("뽑지 못함: \(error)") }
+            do { try await exportPDF(from: webView) } catch { fail("Cannot export: \(error)") }
             exit(0)
         }
     }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        fail("열지 못함: \(htmlURL.path)")
+        fail("Cannot open: \(htmlURL.path)")
     }
 }
 
@@ -141,9 +141,9 @@ let frame = CGRect(x: 0, y: 0, width: (paperSize.width / pointsPerPixel).rounded
 let webView = WKWebView(frame: frame)
 let exporter = PDFExporter()
 webView.navigationDelegate = exporter
-// 시스템이 다크 테마여도 밝은 색과 밝은 다이어그램으로 찍는다.
+// Light colors and light diagrams, also when the system is in a dark theme.
 webView.appearance = NSAppearance(named: .aqua)
 webView.mediaType = "print"
-// HTML이 부르는 css, 글꼴, 그림이 어느 폴더에 있어도 읽게 한다.
+// The CSS, fonts and images that the HTML loads may be in any directory.
 webView.loadFileURL(htmlURL, allowingReadAccessTo: URL(fileURLWithPath: "/"))
 application.run()

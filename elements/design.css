@@ -1,90 +1,90 @@
-/* 블로그, 아티팩트, 위키가 함께 쓰는 공통 층. 규칙은 rules/DESIGN.md가 원본이다.
-   매체마다 더하는 것은 이 파일에 섞지 않는다 — 아티팩트는 artifact/artifact.css, 폰트 파일은 fonts/. */
+/* The shared layer of the blog, artifacts and the wiki. The rules are in rules/DESIGN.md.
+   Do not mix in what one medium adds: artifacts have artifact/artifact.css, and the font files are in fonts/. */
 
 :root {
     color-scheme: light dark;
-    --bg: #FFFFFF;
+    --background: #FFFFFF;
     --text: #000000;
-    --muted: #8E8E93;
+    --secondary: #8E8E93;
     --link: #007AFF;
     --link-visited: #AF52DE;
     --border: #C6C6C8;
-    --quote-bg: #F2F2F7;
+    --quote-background: #F2F2F7;
     --quote-border: #D1D1D6;
-    --code-bg: #F2F2F7;
+    --code-background: #F2F2F7;
     --code-border: #D1D1D6;
-    --ok: #34C759;
-    --warn: #FF9500;
+    --success: #34C759;
+    --warning: #FF9500;
     --fail: #FF3B30;
     --info: #007AFF;
-    /* 소프트 톤 7 (Color Cycle 절 참조). Blue는 공용, 나머지는 다크 블록에서 재정의. */
-    --cat-blue: #2689FF;
-    --cat-orange: #E68600;
-    --cat-purple: #C27CE6;
-    --cat-green: #44CB66;
-    --cat-teal: #4DBBCF;
-    --cat-pink: #FF5F7E;
-    --cat-amber: #D9AD00;
-    --tok-kw: #AF52DE;
-    --tok-str: #FF3B30;
-    --tok-num: #007AFF;
-    --tok-comment: #8E8E93;
+    /* The color cycle. Blue is the same in light and dark, and the dark block below sets the others again. */
+    --color-cycle-blue: #2689FF;
+    --color-cycle-orange: #E68600;
+    --color-cycle-purple: #C27CE6;
+    --color-cycle-green: #44CB66;
+    --color-cycle-teal: #4DBBCF;
+    --color-cycle-pink: #FF5F7E;
+    --color-cycle-amber: #D9AD00;
+    --token-keyword: #AF52DE;
+    --token-string: #FF3B30;
+    --token-number: #007AFF;
+    --token-comment: #8E8E93;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #000000;
+        --background: #000000;
         --text: #FFFFFF;
         --link: #0A84FF;
         --link-visited: #BF5AF2;
         --border: #38383A;
-        --quote-bg: #1C1C1E;
+        --quote-background: #1C1C1E;
         --quote-border: #3A3A3C;
-        --code-bg: #1C1C1E;
+        --code-background: #1C1C1E;
         --code-border: #3A3A3C;
-        --ok: #30D158;
-        --warn: #FF9F0A;
+        --success: #30D158;
+        --warning: #FF9F0A;
         --fail: #FF453A;
         --info: #0A84FF;
-        --tok-kw: #BF5AF2;
-        --tok-str: #FF453A;
-        --tok-num: #0A84FF;
-        --cat-orange: #D47B00;
-        --cat-purple: #B372D4;
-        --cat-green: #35AC52;
-        --cat-teal: #279CB8;
-        --cat-pink: #EB5774;
-        --cat-amber: #B08C00;
+        --token-keyword: #BF5AF2;
+        --token-string: #FF453A;
+        --token-number: #0A84FF;
+        --color-cycle-orange: #D47B00;
+        --color-cycle-purple: #B372D4;
+        --color-cycle-green: #35AC52;
+        --color-cycle-teal: #279CB8;
+        --color-cycle-pink: #EB5774;
+        --color-cycle-amber: #B08C00;
     }
 }
 
 body {
-    background-color: var(--bg);
+    background-color: var(--background);
     color: var(--text);
     font-family: 'IBM Plex Sans', 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     max-width: 700px;
     margin: 0 auto;
     padding: 20px;
     line-height: 1.6;
-    /* 한글은 음절마다 끊지 않는다. break-word는 띄어쓰기 없이 긴 것이 폭을 넘을 때만 끊는 짝. */
+    /* Korean does not break between syllables. break-word is its pair: it breaks only a long run with no spaces that goes past the width. */
     word-break: keep-all;
     overflow-wrap: break-word;
 }
 
 h1 { text-wrap: balance; }
-/* h2에 밑줄을 긋지 않는다 — 절은 위 여백으로 나뉘고, 선은 구분선(hr)만 맡는다. GitHub은 자기 CSS로 밑줄을 다시 긋는다. */
+/* No line under h2: the space above splits sections, and only the divider (hr) draws lines. GitHub draws its own line with its CSS. */
 h2 { text-wrap: balance; margin-top: 2.5em; }
 h3 { text-wrap: balance; margin-top: 2em; }
 
 hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
 
-/* 본문 폭을 넘는 이미지가 좁은 화면에서 페이지를 옆으로 밀지 않게 줄이고, 비율은 지킨다. */
+/* Shrinks an image wider than main, so that it does not push the page sideways on a narrow screen. Its shape stays. */
 img { max-width: 100%; height: auto; }
-/* 문단 속 사진은 높이 480px까지 — 세로 사진이 한 화면을 다 차지하지 않게. 줄어든 만큼 가운데로 모여 좌우 여백이 생긴다.
-   p 안으로 한정한다: picture로 부른 그림까지 줄이면 넓은 흐름도의 글자가 작아진다. */
+/* An image in a paragraph is at most 480px tall, so that a tall one does not take the whole screen. Space opens on both sides as it shrinks.
+   Only inside p: if an image called with picture shrank too, the text of a wide flow chart would get too small. */
 p > img { display: block; max-height: 480px; width: auto; margin: 0.5em auto; border-radius: 5px; }
 
-small { color: var(--muted); }
+small { color: var(--secondary); }
 
 ol { list-style-type: decimal; }
 ol ol { list-style-type: lower-alpha; }
@@ -100,7 +100,7 @@ a:visited { color: var(--link-visited); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 blockquote {
-    background-color: var(--quote-bg);
+    background-color: var(--quote-background);
     border-left: 4px solid var(--quote-border);
     margin: 15px 0;
     padding: 12px;
@@ -108,14 +108,14 @@ blockquote {
 blockquote p { margin: 0; }
 
 code {
-    background-color: var(--code-bg);
+    background-color: var(--code-background);
     padding: 2px 4px;
     font-family: 'IBM Plex Mono', 'IBM Plex Sans KR', monospace;
     font-size: 0.9em;
 }
 
 pre {
-    background-color: var(--code-bg);
+    background-color: var(--code-background);
     border: 1px solid var(--code-border);
     margin: 15px 0;
     padding: 12px;
@@ -123,12 +123,12 @@ pre {
 }
 pre code { background-color: transparent; padding: 0; }
 
-.tok-kw { color: var(--tok-kw); }
-.tok-str { color: var(--tok-str); }
-.tok-num { color: var(--tok-num); }
-.tok-comment { color: var(--tok-comment); }
+.token-keyword { color: var(--token-keyword); }
+.token-string { color: var(--token-string); }
+.token-number { color: var(--token-number); }
+.token-comment { color: var(--token-comment); }
 
-/* 라벨이 코드 첫 줄과 겹치지 않도록 상단 여백으로 자리를 확보한다. */
+/* The space at the top makes room for the language label, so that it does not cover the first line. */
 pre[data-lang] { position: relative; padding-top: 30px; }
 pre[data-lang]::before {
     content: attr(data-lang);
@@ -137,15 +137,15 @@ pre[data-lang]::before {
     right: 10px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.75em;
-    color: var(--muted);
+    color: var(--secondary);
 }
 
-/* 본문 700px은 최대 폭이라 좁은 화면에서는 본문이 줄고, 칸이 많은 표는 그보다 넓어진다.
-   표를 감싸 그 안에서만 가로로 밀리게 한다 — 페이지 전체가 옆으로 밀리지 않게. */
+/* 700px is the most that main takes. On a narrow screen main shrinks, and a table with many columns is wider than that.
+   The wrapper lets only the table scroll sideways, not the whole page. */
 .table-scroll { overflow-x: auto; }
-/* 바깥 모서리 5px. collapse는 border-radius를 무시해서 separate로 두고,
-   바깥 선은 표가, 안쪽 선은 셀의 오른쪽·아래가 긋는다 — 셀마다 사방을 그으면 선이 두 겹이 된다.
-   함정: rowspan이 오른쪽 끝이나 마지막 행에 걸리면 :last-child 판정이 어긋나 선이 빠지거나 겹친다(마크다운 표에는 rowspan이 없다). */
+/* Outer corners of 5px. collapse ignores border-radius, so this is separate. The table draws the outer lines, and each cell only its right
+   and bottom line: lines on all four sides of a cell would show twice.
+   Trap: a rowspan in the last column or row makes :last-child match the wrong cell, and a line goes missing or shows twice. Markdown tables have no rowspan. */
 table {
     border-collapse: separate;
     border-spacing: 0;
@@ -164,11 +164,11 @@ th, td {
 }
 tr > :last-child { border-right: 0; }
 table > :last-child > tr:last-child > * { border-bottom: 0; }
-th { background-color: var(--quote-bg); }
-/* 헤더 배경이 표의 둥근 모서리 밖으로 비어져 나오지 않게 — 5px에서 바깥 선 1px을 뺀 값. */
+th { background-color: var(--quote-background); }
+/* Keeps the background of the header row inside the round corners of the table: 5px less the 1px outer line. */
 thead > tr:first-child > :first-child { border-top-left-radius: 4px; }
 thead > tr:first-child > :last-child { border-top-right-radius: 4px; }
-/* 병합 셀은 가운데 정렬 — 걸친 열들의 한쪽에 붙어 있으면 그 열의 값처럼 오독된다. */
+/* A merged cell is in the center. At the side of one column it would read as a value of that column. */
 td[colspan] { text-align: center; }
 
 .chip {
@@ -179,63 +179,62 @@ td[colspan] { text-align: center; }
     border: 1px solid currentColor;
     border-radius: 999px;
     white-space: nowrap;
-    /* 좁은 화면에서 칩이 여러 줄로 감길 때 위아래가 붙지 않게 */
+    /* Keeps chips from touching when they wrap onto several lines on a narrow screen. */
     margin-block: 2px;
 }
-.chip.ok { color: var(--ok); }
-.chip.warn { color: var(--warn); }
+.chip.success { color: var(--success); }
+.chip.warning { color: var(--warning); }
 .chip.fail { color: var(--fail); }
 .chip.info { color: var(--info); }
-.chip.tag { color: var(--muted); border-color: var(--border); font-weight: 400; }
+.chip.tag { color: var(--secondary); border-color: var(--border); font-weight: 400; }
 
-/* 콜아웃은 blockquote의 변형이라 상자는 blockquote 규칙이 그리고, 여기서는 선 색만 바꾼다. */
-.callout.ok { border-left-color: var(--ok); }
-.callout.warn { border-left-color: var(--warn); }
+/* A callout is a blockquote: the blockquote rules draw the box, and only the line color changes here. */
+.callout.success { border-left-color: var(--success); }
+.callout.warning { border-left-color: var(--warning); }
 .callout.fail { border-left-color: var(--fail); }
 .callout.info { border-left-color: var(--info); }
 .callout p { margin: 0.3em 0 0; }
 .callout strong:first-child { display: block; }
 
-/* 완료 항목: GFM 취소선(~~)의 del 매핑. 색까지 물려서 시각적으로도 한 층 물러난다. */
-del { color: var(--muted); }
+/* A finished item: del, from the GFM strikethrough (~~). The color steps back with it. */
+del { color: var(--secondary); }
 
-/* 제목 앵커(하이브리드): 표준 경로는 진짜 링크(아이콘)가, 큰 클릭 목표는 제목 자체가 담당.
-   제목 텍스트를 링크로 감싸지 않는 이유 — 사파리 리더 모드가 제목을 링크로 렌더링해
-   지저분해진다. 별도 아이콘은 리더 모드에서 걷혀 제목이 깨끗하게 남는다. */
+/* Heading anchor: a real link (the icon) carries the standard path, and the heading itself is the large area to press.
+   The text of the heading is not a link, because Safari Reader would show the heading as a link. Reader drops a separate icon. */
 h2[id], h3[id] { cursor: pointer; }
 .anchor-link {
-    /* 줄의 폭과 높이를 차지하지 않는다 — 페이지가 열린 뒤 스크립트가 넣어도 제목이 커지거나 줄이 바뀌지 않는다.
-       아이콘 폭 16px은 왼쪽 여백으로 먼저 뺀다. 오른쪽 음수 여백으로 빼면 줄 끝까지 찬 제목에서 줄이 먼저 바뀐다.
-       글자와의 간격은 4px이다. 더 벌리면 휴대폰에서 본문의 오른쪽 여백 20px을 넘는다. */
+    /* Takes no width or height in the line, so the heading does not grow or wrap when the script adds it after the page opens.
+       The left margin takes back the 16px of the icon first. A negative right margin would wrap a heading that fills its line.
+       The gap to the text is 4px. A wider one would go past the 20px on the right of main on a phone. */
     position: relative;
     left: 20px;
     margin-left: -16px;
     line-height: 0;
-    color: var(--muted);
+    color: var(--secondary);
     text-decoration: none;
-    /* 항상 DOM에 두고 opacity로만 나타난다 — 넣었다 빼면 줄 높이가 변해 밑줄이 흔들린다. */
+    /* Always in the DOM, and shown only by opacity: adding and removing it would change the line height and move the underline. */
     opacity: 0;
     transition: opacity 0.15s;
 }
 .anchor-link svg { width: 16px; height: 16px; vertical-align: -2px; }
 .anchor-link:focus-visible, .anchor-link.shown, .anchor-link.copied { opacity: 1; }
-/* 호버 노출은 호버가 있는 기기에만 건다 — 터치 기기에 :hover 노출 규칙이 있으면
-   iOS(WebKit)가 첫 탭을 호버로 소비해서 두 번 탭해야 클릭이 된다.
-   누를 수 있다는 표시는 아이콘 색이 아니라 제목 글자의 밑줄이 한다. */
+/* Show on hover only on a device that has hover. With a :hover rule on a touch device,
+   iOS (WebKit) takes the first press as a hover, and the link needs two.
+   The underline of the heading, not the color of the icon, says that it can be pressed. */
 @media (hover: hover) {
     h2:hover .anchor-link, h3:hover .anchor-link { opacity: 1; }
     h2[id]:hover, h3[id]:hover { text-decoration: underline; }
 }
-/* 아이콘은 어떤 상태에서도 보조 텍스트 색 하나다 — 방문 색도, 초점 테두리의 링크 파랑도 물려받지 않는다. */
-.anchor-link:visited { color: var(--muted); }
+/* The icon is in the secondary color in every state: it takes neither the visited color nor the link blue of the focus ring. */
+.anchor-link:visited { color: var(--secondary); }
 .anchor-link:focus-visible { outline-color: currentColor; }
 .anchor-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* 타일 그리드: dl(라벨-값 쌍의 표준 요소)로 매핑.
-   dt→dd 순서는 HTML 규칙이라 값을 위에 보이려면 column-reverse로 뒤집는다. */
+/* Tile grid: dl, the standard element for pairs of a label and a value.
+   HTML needs dt before dd, so column-reverse puts the value on top. */
 .stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 15px 0; }
 .stat-tiles > div {
-    background: var(--quote-bg);
+    background: var(--quote-background);
     border: 1px solid var(--quote-border);
     border-radius: 5px;
     padding: 14px 16px;
@@ -243,39 +242,39 @@ h2[id], h3[id] { cursor: pointer; }
     flex-direction: column-reverse;
 }
 .stat-tiles dd { margin: 0; font-size: 1.6em; font-weight: 700; font-variant-numeric: tabular-nums; }
-.stat-tiles dt { color: var(--muted); font-size: 0.9em; }
+.stat-tiles dt { color: var(--secondary); font-size: 0.9em; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 15px 0; }
 .cards article { border: 1px solid var(--border); border-radius: 5px; padding: 14px 16px; }
 .cards .card-title { font-weight: 700; margin: 0; }
 .cards p { margin: 6px 0 0; font-size: 0.95em; }
 
-/* 진행 바: 네이티브 위젯 껍데기를 벗기고 시스템 토큰으로 다시 칠한다.
-   벤더 의사요소는 표준이 아니지만 전 브라우저가 지원 — progress라는
-   표준 요소를 유지하면서 모양을 통제하는 유일한 길이다.
-   appearance는 접두사 없는 표준 표기만 쓴다(2022년부터 전 브라우저 지원). */
+/* Progress bar: takes off the native look and paints it with the colors above.
+   The vendor pseudo-elements are not standard, but every browser has them, and they are
+   the only way to set the look and keep progress, the standard element.
+   appearance is written without a prefix (every browser since 2022). */
 progress {
     width: 100%;
     height: 12px;
     appearance: none;
     border: none;
-    background-color: var(--quote-bg);
+    background-color: var(--quote-background);
     border-radius: 5px;
     overflow: hidden;
     vertical-align: middle;
 }
-progress::-webkit-progress-bar { background-color: var(--quote-bg); border-radius: 5px; }
-progress::-webkit-progress-value { background-color: var(--cat-blue); border-radius: 5px; }
-progress::-moz-progress-bar { background-color: var(--cat-blue); border-radius: 5px; }
+progress::-webkit-progress-bar { background-color: var(--quote-background); border-radius: 5px; }
+progress::-webkit-progress-value { background-color: var(--color-cycle-blue); border-radius: 5px; }
+progress::-moz-progress-bar { background-color: var(--color-cycle-blue); border-radius: 5px; }
 
-/* 바 + 숫자를 flex 한 줄로 묶는다 — 좁은 화면에서 숫자가 감기지 않고 바가 대신 줄어든다. */
+/* One flex line for the bar and the number: on a narrow screen the bar shrinks, and the number does not wrap. */
 .progress-line { display: flex; align-items: center; gap: 10px; }
 .progress-line progress { flex: 1; min-width: 0; }
 .progress-line span { white-space: nowrap; }
 
-/* 차트: 한 행이 "라벨 + 막대 + 숫자". dl 매핑(dt 라벨, dd 막대, dd 값)이고,
-   라벨 길이가 제각각이어도 막대 시작점이 맞도록 grid로 열을 정렬한다.
-   표를 쓰지 않는 이유 — 격자선은 막대 길이 비교를 방해하는 노이즈다. */
+/* Chart: one row is "label + bar + number". It is a dl (dt label, dd bar, dd value), and
+   grid lines up the columns, so that the bars start at one place when the labels differ in length.
+   Not a table: the lines between its cells get in the way of comparing the bars. */
 .chart {
     display: grid;
     grid-template-columns: max-content 1fr max-content;
@@ -286,22 +285,22 @@ progress::-moz-progress-bar { background-color: var(--cat-blue); border-radius: 
 .chart dt, .chart dd { margin: 0; }
 .chart > *:nth-child(3n) { text-align: right; font-variant-numeric: tabular-nums; }
 .chart progress { height: 16px; }
-/* 시리즈별 채움: Color Cycle의 배정 순서. 기본(s1 생략 시)은 Blue. */
-.s2::-webkit-progress-value { background-color: var(--cat-orange); }
-.s2::-moz-progress-bar { background-color: var(--cat-orange); }
-.s3::-webkit-progress-value { background-color: var(--cat-purple); }
-.s3::-moz-progress-bar { background-color: var(--cat-purple); }
-.s4::-webkit-progress-value { background-color: var(--cat-green); }
-.s4::-moz-progress-bar { background-color: var(--cat-green); }
-.s5::-webkit-progress-value { background-color: var(--cat-teal); }
-.s5::-moz-progress-bar { background-color: var(--cat-teal); }
-.s6::-webkit-progress-value { background-color: var(--cat-pink); }
-.s6::-moz-progress-bar { background-color: var(--cat-pink); }
-.s7::-webkit-progress-value { background-color: var(--cat-amber); }
-.s7::-moz-progress-bar { background-color: var(--cat-amber); }
+/* The color of each series, in the order of the color cycle. The first series has no class and is blue. */
+.series-2::-webkit-progress-value { background-color: var(--color-cycle-orange); }
+.series-2::-moz-progress-bar { background-color: var(--color-cycle-orange); }
+.series-3::-webkit-progress-value { background-color: var(--color-cycle-purple); }
+.series-3::-moz-progress-bar { background-color: var(--color-cycle-purple); }
+.series-4::-webkit-progress-value { background-color: var(--color-cycle-green); }
+.series-4::-moz-progress-bar { background-color: var(--color-cycle-green); }
+.series-5::-webkit-progress-value { background-color: var(--color-cycle-teal); }
+.series-5::-moz-progress-bar { background-color: var(--color-cycle-teal); }
+.series-6::-webkit-progress-value { background-color: var(--color-cycle-pink); }
+.series-6::-moz-progress-bar { background-color: var(--color-cycle-pink); }
+.series-7::-webkit-progress-value { background-color: var(--color-cycle-amber); }
+.series-7::-moz-progress-bar { background-color: var(--color-cycle-amber); }
 
-/* 타임라인: ol + time. 항목 수만큼 본문 폭을 똑같이 나누고 칸 왼쪽 끝에 점을 찍는다 — 칸 수를 적지 않아도 grid가 나눈다.
-   선은 첫 점에서 마지막 점까지만 긋는다(양 끝 닫힘). 진행 중이라는 뜻은 선이 아니라 글(2023.08–현재)이 진다. */
+/* Timeline: ol + time. grid splits the width of main evenly between the items, without a number of columns, and each item has a dot at its left end.
+   The line goes only from the first dot to the last. The text (2023.08–now), not the line, says that something still goes on. */
 .timeline {
     list-style: none;
     padding: 0;
@@ -313,29 +312,29 @@ progress::-moz-progress-bar { background-color: var(--cat-blue); border-radius: 
 .timeline li { position: relative; min-width: 0; padding: 20px 10px 0 0; font-size: 0.85em; line-height: 1.5; }
 .timeline li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; border-top: 1px solid var(--border); }
 .timeline li:last-child::before { display: none; }
-.timeline li::after { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background-color: var(--cat-blue); }
+.timeline li::after { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background-color: var(--color-cycle-blue); }
 .timeline time { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
-/* 좁은 화면에서는 두 칸씩 접는다. 줄 끝 칸의 선을 지워야 다음 줄 첫 점으로 선이 넘어가 보이지 않는다. */
+/* Two items in a row on a narrow screen. The last item of a row has no line, or it would seem to go on to the first dot of the next row. */
 @media (max-width: 600px) {
     .timeline { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
     .timeline li:nth-child(even)::before { display: none; }
 }
 
-/* 다이어그램: 위치는 SVG가, 색과 글자는 여기서 정한다. 줄이면 글자를 읽을 수 없어서 좁은 화면에서는 표처럼 옆으로 민다. */
+/* Diagram: the SVG sets the places, and this sets the colors and the text. Shrunk, the text could not be read, so it scrolls sideways on a narrow screen, as a table does. */
 figure.diagram { margin: 15px 0; overflow-x: auto; }
 figure.diagram svg { display: block; margin: 0 auto; }
 figure.diagram rect { rx: 5px; stroke-width: 1; }
-figure.diagram .step { fill: var(--bg); stroke: var(--border); }
-figure.diagram .reference { fill: var(--quote-bg); stroke: var(--quote-border); }
+figure.diagram .step { fill: var(--background); stroke: var(--border); }
+figure.diagram .reference { fill: var(--quote-background); stroke: var(--quote-border); }
 figure.diagram .group { fill: none; stroke: var(--border); stroke-dasharray: 4 3; }
-figure.diagram .flow, figure.diagram .side-flow { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+figure.diagram .flow, figure.diagram .side-flow { fill: none; stroke: var(--secondary); stroke-width: 1.2; }
 figure.diagram .side-flow { stroke-dasharray: 4 3; }
-figure.diagram marker { fill: var(--muted); }
-figure.diagram text { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+figure.diagram marker { fill: var(--secondary); }
+figure.diagram text { font-size: 11px; fill: var(--secondary); text-anchor: middle; }
 figure.diagram .name { font-size: 12px; font-weight: 700; fill: var(--text); }
 figure.diagram .group-name { text-anchor: start; }
-/* 글자 둘레를 바탕색으로 먼저 칠해 뒤의 선을 끊는다 — 가리는 사각형을 따로 그리면 글자를 고칠 때마다 너비를 맞춰야 한다. */
-figure.diagram .line-text { paint-order: stroke; stroke: var(--bg); stroke-width: 8px; stroke-linejoin: round; }
+/* Paints the background color around the text first, which cuts the line behind it. A covering box would need its width set again with every change of the text. */
+figure.diagram .line-text { paint-order: stroke; stroke: var(--background); stroke-width: 8px; stroke-linejoin: round; }
 
 details {
     border: 1px solid var(--border);
@@ -348,21 +347,21 @@ details[open] summary { margin-bottom: 8px; }
 kbd {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.85em;
-    background-color: var(--code-bg);
+    background-color: var(--code-background);
     border: 1px solid var(--code-border);
     border-bottom-width: 2px;
     border-radius: 5px;
     padding: 1px 5px;
 }
 
-/* mark: systemYellow 원색 고정(두 테마 공용) + 검정 글자.
-   형광펜의 강조는 색상이 아니라 명도로 전달되어 색각 이상에도 보인다. */
+/* mark: the systemYellow itself, the same in light and dark, with black text.
+   A highlight stands out by lightness, not by hue, so it also shows with a color vision deficiency. */
 mark { background-color: #FFCC00; color: #000000; padding: 0 2px; }
 
-.footnote { color: var(--muted); font-size: 0.9em; }
+.footnote { color: var(--secondary); font-size: 0.9em; }
 
-/* Floating TOC: toc.js makes it. It stands in the right margin, so it shows only where the 700px body and both margins fit.
-   A narrower screen and paper have no table of contents. One at the top of the body would be a second one. */
+/* Floating TOC: toc.js makes it. It stands in the right margin, so it shows only where the 700px of main and both margins fit.
+   A narrower screen and paper have none. */
 .toc {
     display: none;
     position: fixed;
@@ -379,7 +378,7 @@ mark { background-color: #FFCC00; color: #000000; padding: 0 2px; }
 }
 .toc a {
     display: block;
-    color: var(--muted);
+    color: var(--secondary);
     text-decoration: none;
     padding: 2px 0 2px 10px;
     border-left: 2px solid var(--border);

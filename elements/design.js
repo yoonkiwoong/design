@@ -14,10 +14,10 @@ const TOKEN_PATTERNS = {
 };
 
 function tokenClass([, comment, string, number, word], keywords) {
-    if (comment) return "tok-comment";
-    if (string) return "tok-str";
-    if (number) return "tok-num";
-    return keywords.has(word) ? "tok-kw" : null;
+    if (comment) return "token-comment";
+    if (string) return "token-string";
+    if (number) return "token-number";
+    return keywords.has(word) ? "token-keyword" : null;
 }
 
 for (const code of document.querySelectorAll("pre[data-lang] > code")) {

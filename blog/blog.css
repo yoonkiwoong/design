@@ -1,4 +1,4 @@
-/* 블로그 층 — design.css 뒤에 싣는다. rules/DESIGN.md 'Blog'. */
+/* The blog layer. Load it after design.css. rules/DESIGN.md 'Blog'. */
 
 .profile-container {
     margin-bottom: 2rem;
@@ -13,28 +13,28 @@
     border: 2px solid var(--border);
 }
 
-/* 머리는 아래 선까지 화면 위에 붙어 있다. 선이 머리 안에 있어야 함께 붙는다.
-   body의 위 여백 20px을 머리 안으로 옮긴다 — body에 두면 붙은 머리 위 20px 틈으로 본문이 비쳐 지나간다.
-   z-index가 없으면 본문에서 position을 가진 요소(타임라인 점, 코드 언어 라벨)가 머리 위로 그려진다.
-   글의 <article> 안에도 header가 있어서 body > header로 좁힌다. */
+/* The header, with the line under it, stays at the top of the screen. The line must be inside the header to stay with it.
+   The 20px above body moves into the header: left on body, the text would show through a 20px gap above the header.
+   Without z-index, an element in main that has a position (the dots of a timeline, the language label of code) is drawn over the header.
+   The <article> of a post has a header too, so this is only for body > header. */
 body { padding-top: 0; }
 body > header {
     position: sticky;
     top: 0;
     z-index: 1;
     padding-top: 20px;
-    background-color: var(--bg);
+    background-color: var(--background);
 }
 
-/* 링크로 이동한 제목이 붙은 머리 밑에 가려지지 않게, 머리 높이(약 80px)보다 조금 아래에 세운다.
-   머리는 브라우저의 글자 크기를 따라 커져서, 글자만큼 커지는 3.6em과 커지지 않는 32.4px의 합으로 적는다.
-   em을 rem으로 바꾸지 않는다 — WebKit은 html의 이 값에 적은 rem을 커진 글자가 아니라 16px로 계산한다. */
+/* Stops a heading reached by a link just below the header, so the header does not cover it.
+   The header grows with the browser text size: 3.6em is the part that grows and 32.4px is the part that does not.
+   Keep em, not rem: for this property on html, WebKit takes 1rem as 16px even when the text is larger. */
 html { scroll-padding-top: calc(3.6em + 32.4px); }
 
-/* 스크롤 막대는 긴 페이지에만 생긴다. 그 자리를 늘 비워 두지 않으면 짧은 페이지로 옮길 때 메뉴와 본문이 옆으로 움직인다. */
+/* A scroll bar is only on a long page. Without this room on every page, the menu and main move sideways when you go to a short one. */
 html { scrollbar-gutter: stable; }
 
-/* 왼쪽은 블로그 자체, 오른쪽은 이 블로그에서 보여주는 만든 것. 메뉴가 늘어 한 줄을 넘으면 오른쪽이 다음 줄로 내려간다. */
+/* The menu is on the left, and the language chip on the right. When they do not fit on one line, the right side goes to the next line. */
 .site-nav {
     display: flex;
     flex-wrap: wrap;
@@ -59,7 +59,7 @@ html { scrollbar-gutter: stable; }
 .site-nav li a {
     padding-bottom: 4px;
     border-bottom: 2px solid transparent;
-    color: var(--muted);
+    color: var(--secondary);
 }
 
 .site-nav li a[aria-current] {
@@ -83,7 +83,7 @@ html { scrollbar-gutter: stable; }
 
 .post-meta {
     margin-top: 0.5rem;
-    color: var(--muted);
+    color: var(--secondary);
 }
 
 .post-meta ul {
@@ -140,25 +140,25 @@ html { scrollbar-gutter: stable; }
     text-align: center;
 }
 
-/* 인쇄: 화면과 같은 인상으로 찍는다. 밝은 색은 정하지 않는다 — 다크 테마에서도 브라우저가 밝게 찍는다. */
+/* Print: the same look as on the screen. No light colors are set here, because the browser prints light in a dark theme too. */
 @media print {
-    /* 브라우저는 기본으로 바탕색을 빼고 찍는다. */
+    /* Browsers leave out background colors by default. */
     :root { print-color-adjust: exact; }
 
-    /* 눌러야 쓰는 것과 그 사이 선은 종이에서 쓸모가 없다. article > footer에는 이전·다음 글 링크만 있다. */
+    /* What is there to be pressed, and the lines between, have no use on paper. article > footer holds only the links to the previous and the next post. */
     body > header, body > hr, body > footer, article > footer, .anchor-link { display: none; }
 
-    /* 종이에서는 옆으로 스크롤할 수 없다. */
+    /* Paper cannot scroll sideways. */
     pre { white-space: pre-wrap; }
     figure.diagram { overflow: visible; }
 
     pre, table, blockquote, picture, img, figure.diagram, .cards article { break-inside: avoid; }
 
-    /* 제목만 쪽 끝에 남지 않게 한다. 사파리는 break-after: avoid를 따르지 않아서, 제목이 아래 두세 줄 자리까지 차지한 것으로 만든다.
-       음수 여백이 그 자리를 되돌려서 간격은 그대로다. Chrome은 이것만으로는 긴 코드 앞의 제목을 남겨서 둘 다 둔다. */
+    /* Keeps a heading from standing alone at the end of a page. Safari does not follow break-after: avoid, so the heading takes the room of two or three more lines.
+       The negative margin gives that room back, so the space does not change. In Chrome this alone still leaves a heading before long code, so both are here. */
     h2, h3 { break-inside: avoid; break-after: avoid; }
     h2::after, h3::after { content: ""; display: block; height: 5rem; margin-bottom: -5rem; }
 
-    /* 사이트 안의 링크는 /로 시작해서 걸리지 않는다. */
+    /* A link inside the site starts with /, so it is not here. */
     main a[href^="http"]::after { content: " (" attr(href) ")"; }
 }
