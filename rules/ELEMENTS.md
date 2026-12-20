@@ -105,7 +105,7 @@ Draw it with `---` where the context changes in a long text. 1px in the border c
 
 - It is the standard `hr` mapping
 - Use it only where a boundary between pieces of information is really needed. Do not use it between list items: the items already split the information
-- No line under h2. Sections are split by the space above them, and only the divider draws lines
+- No line under h2. Sections are split by the space above them, and only the divider draws lines. A PDF is the exception: the heading of each section has a line under it
 
 ## Information
 
