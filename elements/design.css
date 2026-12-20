@@ -199,6 +199,13 @@ td[colspan] { text-align: center; }
 /* A finished item: del, from the GFM strikethrough (~~). The color steps back with it. */
 del { color: var(--secondary); }
 
+/* Icon: an SVG from elements/icons/ in the HTML. The originals of Ionicons have the class ionicon.
+   They are from Ionicons 7.1.0 and are not changed. To get one again or to add one:
+   curl -sfO --output-dir elements/icons https://unpkg.com/ionicons@7.1.0/dist/svg/<name>.svg
+   The drawing takes the color of the text, because its lines are in currentColor.
+   0.35em is half the height of a capital letter, so the middle of the icon is at the middle of the letters at any text size. */
+.ionicon { width: 1rem; height: 1rem; vertical-align: calc(0.35em - 0.5rem); }
+
 /* Heading anchor: a real link (the icon) carries the standard path, and the heading itself is the large area to press.
    The text of the heading is not a link, because Safari Reader would show the heading as a link. Reader drops a separate icon. */
 /* design.js adds the icon and the pressing together, so a heading without the icon must not look like one that can be pressed. */

@@ -97,6 +97,13 @@ Use it to point at a phrase in a source, with the `mark` element, as in <mark>se
 
 - Rejected: pastel yellow #FFE373. Its lightness contrast with white was 1.24:1, faint for everyone. Reusing the system color #FFCC00 also leaves one less derived value
 
+### Icon
+
+A small drawing before a short piece of information, such as <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><rect x="48" y="96" width="416" height="320" rx="40" ry="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M112 160l144 112 144-112"/></svg> an email address or <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><rect fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32" x="48" y="80" width="416" height="384" rx="48"/><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="32" stroke-linecap="round" d="M128 48v32M384 48v32M464 160H48"/></svg> a date. It is the standard `svg` element, with an original from `elements/icons/` written into the HTML. The live example shows in the artifact made from this document, because GitHub removes `svg`.
+
+- It is 1rem and takes the color of the text
+- `aria-hidden` hides it from screen readers: the text next to it says the same thing
+
 ### Divider
 
 Draw it with `---` where the context changes in a long text. 1px in the border color, with 2em of space above and below. The line below is the live example.
