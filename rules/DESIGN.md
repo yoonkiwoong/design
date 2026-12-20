@@ -108,6 +108,7 @@
 ### Icon
 
 - The icons are from Ionicons, and the originals are in `elements/icons/`. Do not redraw or change them
+  - Exception: the blog draws the hands of `time-outline` next to Published again, so that the clock shows when the post was first committed
 - Put the SVG in the HTML as it is, and add `aria-hidden="true"`: the text next to it says the same thing to a screen reader
 - `elements/design.css` sets the size, the color and the position. An icon is 1rem, takes the color of the text, and stands at the middle of the letters. A medium or a document decides only where an icon goes
 
