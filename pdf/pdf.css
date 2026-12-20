@@ -1,6 +1,6 @@
-/* PDF 층 — design.css 뒤, 문서의 css보다도 뒤에 싣는다. rules/DESIGN.md 'PDF'.
-   글자 크기와 간격은 모든 PDF에서 같아야 해서 !important로 문서의 css를 이긴다.
-   --line, --row, --cell은 한두 줄이 넘칠 때 pdf.js가 꼭지마다 1px씩 줄이는 값이다. */
+/* The PDF layer. Load it after design.css, and after the CSS of the document too. rules/DESIGN.md 'PDF'.
+   Text sizes and spacing must be the same in every PDF, so !important wins over the CSS of the document.
+   --line, --row and --cell are the values that pdf.js makes 1px smaller for one section when a line or two does not fit. */
 
 body {
     max-width: none !important;
@@ -10,8 +10,8 @@ body {
 }
 code, kbd { font-family: ui-monospace, 'Apple SD Gothic Neo', monospace !important; }
 
-/* 쪽 */
-.pdf-sheet {
+/* Page */
+.pdf-page {
     box-sizing: border-box;
     width: 210mm;
     height: 297mm;
@@ -20,11 +20,11 @@ code, kbd { font-family: ui-monospace, 'Apple SD Gothic Neo', monospace !importa
     display: flex;
     flex-direction: column;
 }
-.pdf-sheet.landscape { width: 297mm; height: 210mm; }
+.pdf-page.landscape { width: 297mm; height: 210mm; }
 .pdf-flow { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.pdf-page-number { position: absolute; right: 12.4mm; bottom: 7mm; font-size: 8pt; line-height: 1; color: var(--muted); }
+.pdf-page-number { position: absolute; right: 12.4mm; bottom: 7mm; font-size: 8pt; line-height: 1; color: var(--secondary); }
 
-/* 꼭지 */
+/* Section */
 .pdf-flow > section {
     --line: 22px;
     --row: 18px;
@@ -37,36 +37,36 @@ code, kbd { font-family: ui-monospace, 'Apple SD Gothic Neo', monospace !importa
 }
 .pdf-flow > section + section { margin-top: 24px !important; }
 .pdf-flow > section.pdf-columns { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-/* 두 단 밖의 것은 줄어들지 않게 한다. 줄어들면 .table-scroll 같은 스크롤 상자가 넘친 내용을 안에 감춰 pdf.js가 넘침을 알지 못하고, 잘린 PDF가 만들어진다. */
+/* What is outside the two columns must not shrink. If it did, a scroll box such as .table-scroll would hide what does not fit, pdf.js would not see it, and the PDF would be cut. */
 .pdf-flow > section.pdf-columns > :not(.pdf-column-flow) { flex: none; }
 .pdf-columns > .pdf-column-flow { flex: 1; min-height: 0; column-fill: auto; }
 .pdf-flow > section > :first-child, .pdf-column-flow > :first-child { margin-top: 0 !important; }
 
-/* 글 */
+/* Text */
 .pdf-flow h1 { font-size: 28px !important; line-height: 1.4 !important; margin: 0 0 12px !important; }
 .pdf-flow h2 { font-size: 24px !important; line-height: 1.4 !important; margin: 24px 0 12px !important; }
 .pdf-flow h3 { font-size: 17px !important; line-height: 1.4 !important; margin: 16px 0 8px !important; }
 .pdf-flow p, .pdf-flow li { font-size: 14px !important; line-height: var(--line) !important; }
 .pdf-flow p, .pdf-flow ul, .pdf-flow ol { margin: 8px 0 !important; }
 .pdf-flow li ul, .pdf-flow li ol, .pdf-flow li + li { margin: 0 !important; }
-/* 각주 번호가 있는 줄만 높아지지 않게 한다. */
+/* Keeps only the lines with a footnote number from growing taller. */
 .pdf-flow sup { line-height: 0; }
 .pdf-flow small, .pdf-flow .timeline li { font-size: 11px !important; line-height: 17px !important; }
-/* 종이에서는 옆으로 스크롤할 수 없다. */
+/* Paper cannot scroll sideways. */
 .pdf-flow pre { white-space: pre-wrap; overflow: visible; }
 .pdf-flow figure.diagram { overflow: visible; }
 
-/* 표 */
+/* Table */
 .pdf-flow table { margin: 8px 0 12px !important; }
 .pdf-flow th, .pdf-flow td, .pdf-flow td li, .pdf-flow td p { font-size: 12px !important; line-height: var(--row) !important; }
 .pdf-flow th, .pdf-flow td { padding: var(--cell) 6px !important; }
 .pdf-flow td ul, .pdf-flow td ol, .pdf-flow td p { margin: 0 !important; }
 
-/* 각주: 쪽 맨 아래에 한 열. 가로 쪽은 오른쪽 단 자리에 둔다. */
+/* Footnotes: one column at the bottom of the page. On a landscape page they stand under the right column. */
 .pdf-footnotes { margin-top: 8px; break-inside: avoid; }
-.pdf-sheet.landscape > .pdf-footnotes { margin-left: calc(50% + 14px); }
+.pdf-page.landscape > .pdf-footnotes { margin-left: calc(50% + 14px); }
 .pdf-footnotes ol { margin: 0 !important; column-count: 1 !important; }
 .pdf-footnotes li { font-size: 11px !important; line-height: 17px !important; }
 
-/* 제목 앵커는 눌러야 쓰는 도구라 종이에서는 뺀다. */
+/* A heading anchor is there to be pressed, so it is not on paper. */
 .anchor-link, .anchor-status { display: none !important; }

@@ -1,15 +1,15 @@
-/* IBM Plex Sans / Sans KR / Mono — IBM이 직접 배포한 분할 woff2 (SIL OFL 1.1, OFL.txt).
-   파일은 손대지 않았다. IBM Plex에는 Reserved Font Name "Plex"가 걸려 있어서, 서브셋처럼
-   고친 파일은 그 이름으로 다시 배포할 수 없다 — 그래서 IBM이 직접 나눈 파일만 담는다.
+/* IBM Plex Sans / Sans KR / Mono: the split woff2 files that IBM ships itself (SIL OFL 1.1, OFL.txt).
+   The files are not changed. IBM Plex has the Reserved Font Name "Plex": a changed file, such as a subset,
+   cannot be shipped again under that name. So only files that IBM split itself are here.
 
-   다시 만드는 법: npm pack @ibm/plex-sans@1.1.0 @ibm/plex-mono@2.5.0 @ibm/plex-sans-kr@1.1.0
-   을 풀고, 각 패키지 fonts/split/woff2(Sans KR은 hinted/) 아래의 면별 CSS에서 아래 조각을 모은다.
-   원본 CSS에 더한 것은 font-display: swap 한 줄뿐이다.
+   To make it again: unpack npm pack @ibm/plex-sans@1.1.0 @ibm/plex-mono@2.5.0 @ibm/plex-sans-kr@1.1.0,
+   and collect the pieces below from the CSS of each face under fonts/split/woff2 of each package (hinted/ for Sans KR).
+   The only thing added to the CSS is the line font-display: swap.
 
-     Sans: Regular, Italic, Bold, BoldItalic / Mono: Regular, Italic, Bold — Latin1, Latin2, Pi 조각만
-     Sans KR: Regular, Bold — 조각 전부
+     Sans: Regular, Italic, Bold, BoldItalic / Mono: Regular, Italic, Bold — only the pieces Latin1, Latin2, Pi
+     Sans KR: Regular, Bold — every piece
 
-   일부러 뺀 조각: Sans와 Mono의 Cyrillic, Greek, Latin3(베트남어) — 여기서 쓰지 않는다. */
+   Left out: Cyrillic, Greek and Latin3 (Vietnamese) of Sans and Mono. Nothing here uses them. */
 
 @font-face {
     font-family: 'IBM Plex Sans';
