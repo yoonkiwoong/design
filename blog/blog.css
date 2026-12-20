@@ -26,13 +26,14 @@ body > header {
     background-color: var(--background);
 }
 
-/* Stops a heading reached by a link just below the header, so the header does not cover it.
-   The header grows with the browser text size: 3.6em is the part that grows and 32.4px is the part that does not.
-   Keep em, not rem: for this property on html, WebKit takes 1rem as 16px even when the text is larger. */
-html { scroll-padding-top: calc(3.6em + 32.4px); }
-
-/* A scroll bar is only on a long page. Without this room on every page, the menu and main move sideways when you go to a short one. */
-html { scrollbar-gutter: stable; }
+html {
+    /* Stops a heading reached by a link just below the header, so the header does not cover it.
+       The header grows with the browser text size: 3.6em is the part that grows and 32.4px is the part that does not.
+       Keep em, not rem: for this property on html, WebKit takes 1rem as 16px even when the text is larger. */
+    scroll-padding-top: calc(3.6em + 32.4px);
+    /* A scroll bar is only on a long page. Without this room on every page, the menu and main move sideways when you go to a short one. */
+    scrollbar-gutter: stable;
+}
 
 /* The menu is on the left, and the language chip on the right. When they do not fit on one line, the right side goes to the next line. */
 .site-nav {
@@ -67,7 +68,7 @@ html { scrollbar-gutter: stable; }
     color: var(--text);
 }
 
-/* The language chip. Blue text says it can be pressed.
+/* The language chip. Blue text says it can be pressed. Without a color here, the chip takes the color of a visited link after it is pressed.
    The negative margin keeps the chip from making the header taller than the menu does. */
 .site-nav .chip {
     margin-block: -2px;

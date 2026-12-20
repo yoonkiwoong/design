@@ -201,7 +201,8 @@ del { color: var(--secondary); }
 
 /* Heading anchor: a real link (the icon) carries the standard path, and the heading itself is the large area to press.
    The text of the heading is not a link, because Safari Reader would show the heading as a link. Reader drops a separate icon. */
-h2[id], h3[id] { cursor: pointer; }
+/* design.js adds the icon and the pressing together, so a heading without the icon must not look like one that can be pressed. */
+:is(h2, h3):has(> .anchor-link) { cursor: pointer; }
 .anchor-link {
     /* Takes no width or height in the line, so the heading does not grow or wrap when the script adds it after the page opens.
        The left margin takes back the 16px of the icon first. A negative right margin would wrap a heading that fills its line.
@@ -223,7 +224,7 @@ h2[id], h3[id] { cursor: pointer; }
    The underline of the heading, not the color of the icon, says that it can be pressed. */
 @media (hover: hover) {
     h2:hover .anchor-link, h3:hover .anchor-link { opacity: 1; }
-    h2[id]:hover, h3[id]:hover { text-decoration: underline; }
+    :is(h2, h3):has(> .anchor-link):hover { text-decoration: underline; }
 }
 /* The icon is in the secondary color in every state: it takes neither the visited color nor the link blue of the focus ring. */
 .anchor-link:visited { color: var(--secondary); }
