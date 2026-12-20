@@ -97,6 +97,13 @@ Use it to point at a phrase in a source, with the `mark` element, as in <mark>se
 
 - Rejected: pastel yellow #FFE373. Its lightness contrast with white was 1.24:1, faint for everyone. Reusing the system color #FFCC00 also leaves one less derived value
 
+### Icon
+
+A small drawing before a short piece of information, such as <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><rect x="48" y="96" width="416" height="320" rx="40" ry="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M112 160l144 112 144-112"/></svg> an email address or <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path d="M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M256 128v144h96"/></svg> the day a post was published. It is the standard `svg` element, with an original from `elements/icons/` written into the HTML. The live example shows in the artifact made from this document, because GitHub removes `svg`.
+
+- It is 1rem and takes the color of the text
+- `aria-hidden` hides it from screen readers: the text next to it says the same thing
+
 ### Divider
 
 Draw it with `---` where the context changes in a long text. 1px in the border color, with 2em of space above and below. The line below is the live example.
@@ -285,7 +292,7 @@ The live example is the h2 and h3 of the artifact made from this document, where
 - The icon is an inline SVG, not a CDN icon
 - The icon is always in the DOM and shows by opacity. Adding and removing it on hover shook the underline
 - Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first press as a hover and needed two
-- Pressing the icon goes to the section and copies its URL to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
+- Pressing the icon goes to the section and copies its URL to the clipboard. Once it is copied, the icon turns into a check in a circle (Ionicons `checkmark-circle-outline`) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
 - Rejected: a square check, which reads as a form checkbox. Apple's SF Symbols are licensed for Apple platforms only and cannot be used on the web, so only their shape was a reference
 - Pressing a heading goes to it and keeps its icon visible, so a second press copies on a phone too, as on a computer. It is a mark on the pressed heading, not a hover rule, so the problem of two presses does not come back
 - The icon is one Secondary color in every state, and the focus ring takes the icon color too. The underline on the heading text shows that it can be pressed: the heading itself is the large area to press, and an SVG icon gets no text underline

@@ -105,6 +105,13 @@
 - A highlighter carries stress through lightness, not hue, so it shows fully for color vision differences too. That is why real highlighters are yellow
 - Rejected: pastel yellow #FFE373. Its lightness contrast with white was 1.24:1, faint for everyone whatever their color vision. Reusing the system color also leaves one less derived value
 
+### Icon
+
+- The icons are from Ionicons, and the originals are in `elements/icons/`. Do not redraw or change them
+  - Exception: the blog draws the hands of `time-outline` next to Published again, so that the clock shows when the post was first committed
+- Put the SVG in the HTML as it is, and add `aria-hidden="true"`: the text next to it says the same thing to a screen reader
+- `elements/design.css` sets the size, the color and the position. An icon is 1rem, takes the color of the text, and stands at the middle of the letters. A medium or a document decides only where an icon goes
+
 ### Divider
 
 - `---` mapped to `hr`. 1px in the border color, with 2em of space above and below
@@ -319,5 +326,5 @@ swift pdf/CheckPDF.swift <PDF> <page count> <portrait|landscape> <directory for 
   - Secondary: `small` is removed, so move it to a footnote. The aim, stepping back one level, is the same
   - Tile Grid: `dl` survives, and only the box goes
   - Timeline: stays an ordered list with dates
-- Cannot be used: Chip, Card Grid (`article` is removed), the color cycle and the meaning colors in general, and the line break rule in Typography: there is no way to stop GitHub from breaking Korean between syllables. Rejected: shields.io badge images in place of chips, because they are an outside dependency, which the principles rule out
+- Cannot be used: Chip, Icon (`svg` is removed), Card Grid (`article` is removed), the color cycle and the meaning colors in general, and the line break rule in Typography: there is no way to stop GitHub from breaking Korean between syllables. Rejected: shields.io badge images in place of chips, because they are an outside dependency, which the principles rule out
 - It is no accident that the elements that follow the principles nearly all pass. GitHub's filter removes made-up classes, inline styles and extensions outside the standard, which points the same way as the two principles in Document elements. That is also why the chip, the one accepted exception, is the first to drop
