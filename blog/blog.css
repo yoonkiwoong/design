@@ -102,11 +102,6 @@ html {
     gap: 0.3rem;
 }
 
-.post-meta svg {
-    width: 1rem;
-    height: 1rem;
-}
-
 .post-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
