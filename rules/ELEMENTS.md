@@ -292,7 +292,7 @@ The live example is the h2 and h3 of the artifact made from this document, where
 - The icon is an inline SVG, not a CDN icon
 - The icon is always in the DOM and shows by opacity. Adding and removing it on hover shook the underline
 - Hover shows the icon only under `@media (hover: hover)`. Touch devices (iOS WebKit) took the first press as a hover and needed two
-- Pressing the icon goes to the section and copies its URL to the clipboard. Once it is copied, the icon turns into a check in a circle (Lucide circle-check) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
+- Pressing the icon goes to the section and copies its URL to the clipboard. Once it is copied, the icon turns into a check in a circle (Ionicons `checkmark-circle-outline`) for 1.5 seconds, and screen readers hear "Link copied" on an English page and "링크 복사됨" on any other page. The color stays the icon color: the change of shape alone says it was copied
 - Rejected: a square check, which reads as a form checkbox. Apple's SF Symbols are licensed for Apple platforms only and cannot be used on the web, so only their shape was a reference
 - Pressing a heading goes to it and keeps its icon visible, so a second press copies on a phone too, as on a computer. It is a mark on the pressed heading, not a hover rule, so the problem of two presses does not come back
 - The icon is one Secondary color in every state, and the focus ring takes the icon color too. The underline on the heading text shows that it can be pressed: the heading itself is the large area to press, and an SVG icon gets no text underline

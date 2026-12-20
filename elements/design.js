@@ -44,12 +44,11 @@ for (const code of document.querySelectorAll("pre[data-lang] > code")) {
 // The icon of a pressed heading stays visible, so a second tap can copy on a touch device, which has no hover.
 // It is a mark on the pressed heading, not a hover rule, so the first tap is not lost to a hover.
 //
-// CHECK_ICON is Lucide circle-check. ISC License, Copyright (c) 2026 Lucide Icons and Contributors.
-// Permission to use, copy, modify, and/or distribute this software for any purpose with or without
-// fee is hereby granted, provided that the above copyright notice and this permission notice appear
-// in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES.
-const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
-const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>';
+// The two icons are link-outline and checkmark-circle-outline from elements/icons/. They are written here, not read
+// from the files, because the script draws them in the page. Keep them the same as the files.
+// Ionicons 7.1.0. MIT License, Copyright (c) 2015-present Ionic (http://ionic.io/). The license is in elements/icons/LICENSE.
+const LINK_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path d="M208 352h-64a96 96 0 010-192h64M304 160h64a96 96 0 010 192h-64M163.29 256h187.42" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="36"/></svg>';
+const CHECK_ICON = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><path d="M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192 192-86 192-192z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M352 176L217.6 336 160 272"/></svg>';
 const COPIED_MILLISECONDS = 1500;
 const isEnglishPage = document.documentElement.lang.startsWith("en");
 
