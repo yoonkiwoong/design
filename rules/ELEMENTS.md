@@ -88,7 +88,7 @@ Move sources and long side notes into footnotes.[^1] The form has the same struc
 
 Use it when the text names something seen in the UI, such as a key, a button or a menu: <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>Turn On Notifications</kbd>.
 
-- It is the standard `kbd` element, with its definition widened to every UI label: a button on screen is, like a key cap, "the name of a thing you press". In Korean, write "라벨", not "레이블"
+- It is the standard `kbd` element, with its definition widened to every UI label: a button on screen is, like a key cap, "the name of a thing you press".
 - Corners of 5px, the one radius of the system
 
 ### Highlight
