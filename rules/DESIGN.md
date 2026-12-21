@@ -183,6 +183,7 @@
 - Lines that go back: do not pass between boxes; go around outside them. When there are several, do not put them all on one side; split them above and below or left and right, and keep parallel lines more than 16px apart
 - Branching lines: stack the next boxes lined up in one row, and write the condition on each line
 - Text on a line (`line-text`): set it on the middle of the line. A border in the background color hides the line behind it, so the line looks cut. Space the boxes wide enough that the line shows on both sides of the text. Write the text after the line behind it
+- Write the text on a line in English, even when the page is in Korean. The text in the boxes may stay in Korean
 - Groups (`group`): a dashed border in the border color, with the name (`group-name`) at the top left on the border
 - Check: after drawing, run `swift elements/CheckDiagram.swift <file>` to find overlapping text and fix it, then look at light and dark with your own eyes. The tool does not check alignment or the paths of lines
 
