@@ -1,7 +1,6 @@
 # Glossary
 
 - Terms that only the design uses, in documents, code and CSS
-- The capital letters of a term are only for sentences. In code, CSS and file names, keep the words of the term, and write capitals, spaces and hyphens as the naming rules of that language say
 
 | Term | Meaning | Standard |
 |---|---|---|
