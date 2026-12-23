@@ -44,6 +44,7 @@
 ## Typography
 
 - IBM Plex Sans and IBM Plex Sans KR for text, IBM Plex Mono for code. Each medium loads the fonts in its own way, and only PDF uses other fonts
+- Use a character that is in the IBM Plex fonts. For a character that IBM Plex does not have, use the Apple system font. PDF uses its own fonts.
 - Code highlighting colors four tokens only: keywords systemPurple (#AF52DE/#BF5AF2), strings systemRed (#FF3B30/#FF453A), numbers systemBlue (#007AFF/#0A84FF), comments systemGray (#8E8E93). Do not color function or type names, to keep color noise down. Token colors are the same in every language: a fixed color for each sort of token is the usual way of highlighters
   - A small script written by hand (about 40 lines, no outside library) finds `pre[data-lang]` and adds the spans when the page runs. Without ECMAScript the code shows in one color
 - Give a code block a language label. Take it from the info string of the Markdown fence (```python) and show it at the top right in the secondary color. It tells which syntax to read, so it is information, not decoration. The label has an absolute position and would cover the first line of code, so `padding-top` on `pre` makes room for it
