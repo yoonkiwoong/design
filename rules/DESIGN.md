@@ -76,7 +76,7 @@
 ### Blockquote
 
 - A background color and a 4px line on the left
-- Three uses are allowed: quoting a source (its real meaning), a callout, and the meta block at the top of a document (facts from other documents, such as the source spec or the code it is based on).
+- Three uses are allowed: quoting a source (its real meaning), a callout, and the meta block at the top of a document (facts from other documents).
 - Do not use a pull quote to stress your own sentence. Use `strong`, Highlight or Callout.
 
 ### Callout
@@ -92,11 +92,11 @@
 ### Secondary
 
 - Document meta (the date and status line), side notes and footnotes step back one level in the secondary color (#8E8E93).
-- The renderer adds it to fixed places such as the meta line. For a side note in the middle of the text, use `<small>`.
+- The renderer adds it to fixed places. For a side note in the middle of the text, use `<small>`.
 
 ### Label
 
-- Use `kbd` when the text names something seen in the UI, such as a key, a button or a menu.
+- Use `kbd` when the text names something seen in the UI.
 - `kbd` covers every UI label. This widens its standard meaning, "user input from a keyboard".
 
 ### Highlight
@@ -114,7 +114,7 @@
 ### Divider
 
 - `---` mapped to `hr`. 1px in the border color, with 2em of space above and below
-- Use it only where a boundary between pieces of information is really needed, such as a change of context in a long text.
+- Use it only where a boundary between pieces of information is really needed.
 - Do not use it between list items.
 - Do not draw a line under a heading. Sections are split by the space above them.
   - Exception: in a PDF, the heading of each section has a line under it.
@@ -126,7 +126,7 @@
 
 ### Chip
 
-- A state chip (pass, fail and the like) is a pill with text in a meaning color and a 1px border in the same color.
+- A state chip is a pill with text in a meaning color and a 1px border in the same color.
 - A category chip (tag, platform, environment, version) has a border in the border color and text in the secondary color. It uses no meaning color.
 - It is an exception to the second principle.
 - Give it 2px of vertical margin.
@@ -144,7 +144,7 @@
 ### Progress Bar
 
 - Use the standard `progress` element. Strip the native widget look with `appearance: none` and the vendor pseudo-elements (`::-webkit-progress-value`, `::-moz-progress-bar`), and paint it with our own colors: the track in the quote background, the fill in soft tone Blue #2689FF, corners of 5px.
-- Always show the number next to it, for example 42/86 or 49%.
+- Always show the number next to it.
 - Put the bar and the number in one flex line. On a narrow screen the number does not wrap, and the bar gets shorter instead.
 - The bar fills the width of main, as a chart does.
 

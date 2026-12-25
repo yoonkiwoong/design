@@ -33,7 +33,7 @@ A done item is the rendering of GFM strikethrough `~~done~~`: it maps to the sta
 
 ### Code
 
-Inline code such as `verify_email_token()` has a background color only, and a block has a background color and a 1px border. Highlighting colors four tokens only (keywords, strings, numbers, comments), and the language label comes from the info string of the fence and shows at the top right.
+Inline code has a background color only, and a block has a background color and a 1px border. Highlighting colors four tokens only (keywords, strings, numbers, comments), and the language label comes from the info string of the fence and shows at the top right.
 
 The live highlighting shows in the artifact made from this document. `elements/design.js` adds it when the page runs, with no outside library. The source has only `data-lang` and plain code. With ECMAScript off, the code falls back to one color.
 
@@ -52,7 +52,7 @@ def can_retry(elapsed_seconds):
 
 ### Blockquote
 
-A background color and a 4px line on the left. Three uses are allowed: quoting a source (its real meaning), a callout (the version in a meaning color), and the meta block at the top of a document (facts from other documents, such as the source spec or the code it is based on). Do not use it to stress your own sentence (a pull quote). Use `strong`, Highlight or Callout.
+A background color and a 4px line on the left. Three uses are allowed: quoting a source (its real meaning), a callout (the version in a meaning color), and the meta block at the top of a document (facts from other documents). Do not use it to stress your own sentence (a pull quote). Use `strong`, Highlight or Callout.
 
 > Spec 4.2 — "When a payment fails, the user can retry with another method up to three times on the same screen."
 
@@ -86,7 +86,7 @@ Move sources and long side notes into footnotes.[^1] The form has the same struc
 
 ### Label
 
-Use it when the text names something seen in the UI, such as a key, a button or a menu: <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>Turn On Notifications</kbd>.
+Use it when the text names something seen in the UI: <kbd>Space</kbd>, <kbd>Esc</kbd>, <kbd>Turn On Notifications</kbd>.
 
 - It is the standard `kbd` element, with its definition widened to every UI label.
 - Corners of 5px, the one radius of the system
@@ -116,7 +116,7 @@ Draw it with `---` where the context changes in a long text. 1px in the border c
 
 ## Information
 
-Elements that show information that reads faster as a shape than as a sentence, such as numbers, states and flows.
+Elements that show information that reads faster as a shape than as a sentence.
 
 ### Table
 
@@ -205,7 +205,7 @@ A chart is a set of progress bars. Each row is "label + bar + number", and the b
 <dt>P2</dt><dd><progress value="8" max="63"></progress></dd><dd>8</dd>
 </dl>
 
-When the rows are different series, use the color cycle in its order. Below, all seven colors are used. Bars for the parts of one measure, like P0, P1 and P2 above, use one color by default. Split the colors only when each row is a series of its own.
+When the rows are different series, use the color cycle in its order. Below, all seven colors are used. Bars for the parts of one measure use one color by default. Split the colors only when each row is a series of its own.
 
 **QA work by platform** <small>unit: items</small>
 

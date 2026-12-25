@@ -30,4 +30,4 @@ swift ~/Developer/design/elements/CheckDiagram.swift <HTML or Markdown>
 ## Report
 
 - The file, and what the diagram shows
-- What you could not look at, such as the dark theme
+- What you could not look at
