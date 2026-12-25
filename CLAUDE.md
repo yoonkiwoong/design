@@ -5,4 +5,4 @@
 - **Before naming anything**: `rules/GLOSSARY.md`, and `rules/ELEMENTS.md` for the names of elements
 - **Before drawing a diagram**: `skills/diagram/SKILL.md`
 - **Before making a PDF**: `skills/pdf/SKILL.md`
-- A merge to main deploys the blog. Do not merge another pull request of design or the blog until that deployment ends
+- A merge to main deploys the blog. Do not merge another pull request of design or the blog until that deployment ends.
