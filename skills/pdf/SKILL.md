@@ -1,5 +1,5 @@
 ---
-description: Makes one A4 PDF from one HTML file with the design repository's tools, and checks it. Use when an HTML document must become a PDF, or when such a PDF must be made again
+description: Makes one A4 PDF from one HTML file with the design repository's tools, and checks it. Use when an HTML document must become a PDF, or when such a PDF must be made again.
 argument-hint: <HTML> <PDF> <portrait|landscape>
 ---
 
@@ -13,7 +13,7 @@ Run the tools from `~/Developer/design`, not from the plugin directory. The plug
 
 ### Read the rules
 
-- Read `~/Developer/design/rules/DESIGN.md` to the end. "PDF" holds the rules for the HTML and the pages
+- Read `~/Developer/design/rules/DESIGN.md` to the end. "PDF" holds the rules for the HTML and the pages.
 
 ### Make the PDF
 
@@ -21,7 +21,7 @@ Run the tools from `~/Developer/design`, not from the plugin directory. The plug
 swift ~/Developer/design/pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
 ```
 
-- When it stops, no PDF is made. Fix the place it names in the HTML, and run it again
+- When it stops, no PDF is made. Fix the place it names in the HTML, and run it again.
 
 ### Check the PDF
 
@@ -29,9 +29,9 @@ swift ~/Developer/design/pdf/ExportPDF.swift <HTML> <PDF> <portrait|landscape>
 swift ~/Developer/design/pdf/CheckPDF.swift <PDF> <page count> <portrait|landscape> <image directory>
 ```
 
-- Take the page count from the rules of the repository you work in. If they do not give one, use the count the export printed
-- Use a temporary directory for the images, outside the repository
-- Open every page image and look at it. The tool does not see a page that breaks in a bad place
+- Take the page count from the rules of the repository you work in. If they do not give one, use the count the export printed.
+- Use a temporary directory for the images, outside the repository.
+- Open every page image and look at it. The tool does not see a page that breaks in a bad place.
 
 ## Report
 
